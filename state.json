@@ -1,4 +1,1859 @@
 {
- "prices": {},
+ "prices": {
+  "amsterdam/tap.price": {
+   "labels": []
+  },
+  "amsterdam/tap.cap": {
+   "labels": [
+    "for Max € ",
+    "more than € ",
+    "pay Max € ",
+    "a Max € ",
+    "maximum of €",
+    "for Max €",
+    "GVB Max €",
+    "the Max €",
+    "Max of €"
+   ]
+  },
+  "amsterdam/h1": {
+   "labels": [
+    "# hour € "
+   ]
+  },
+  "amsterdam/g1": {
+   "labels": [
+    "Day ticket € "
+   ]
+  },
+  "amsterdam/g2": {
+   "labels": [
+    "Rate # # days (# hours) € "
+   ]
+  },
+  "amsterdam/g3": {
+   "labels": [
+    "Rate # # days (# hours) € #,# # days (# hours) € "
+   ]
+  },
+  "amsterdam/t1": {
+   "labels": [
+    "# day € ",
+    "day € #,# € "
+   ]
+  },
+  "amsterdam/t3": {
+   "labels": [
+    "days € #,# € #,# # days € ",
+    "days € #,# € #,# # days € #,# € "
+   ]
+  },
+  "amsterdam/g7": {
+   "labels": [
+    "#,# # days (# hours) € #,# # days (# hours) € #,# # days (# hours) € #,# # days (# hours) € #,# # days (# hours) € "
+   ]
+  },
+  "amsterdam/air.Schiphol": {
+   "labels": []
+  },
+  "andorra-la-vella/z1": {
+   "labels": [
+    "zones. Tarifes des de l'# de setembre Zona # Zona # Tarifa senzilla: "
+   ]
+  },
+  "andorra-la-vella/z2": {
+   "labels": [
+    "il?lim. Tarifes des de l'# de setembre Zona # Zona # Tarifa senzilla: "
+   ]
+  },
+  "andorra-la-vella/z3": {
+   "labels": [
+    "# Tarifes des de l'# de setembre Zona # Zona # Tarifa senzilla: "
+   ]
+  },
+  "andorra-la-vella/m": {
+   "labels": []
+  },
+  "athens/tap.price": {
+   "labels": [
+    "#-minute ticket €"
+   ]
+  },
+  "athens/tap.cap": {
+   "labels": [
+    "#-hour ticket €",
+    "ticket (€"
+   ]
+  },
+  "athens/s": {
+   "labels": [
+    "SINGLE TICKET Full price: ",
+    "#-minute €"
+   ]
+  },
+  "athens/h24": {
+   "labels": [
+    "DAILY TICKET Full price: ",
+    "&bull;#-hour €",
+    "amounting to "
+   ]
+  },
+  "athens/g5": {
+   "labels": [
+    "#-DAY TICKET Full price: "
+   ]
+  },
+  "athens/t3": {
+   "labels": [
+    "TOURIST TICKET Full price: "
+   ]
+  },
+  "athens/m": {
+   "labels": [
+    "station) TRAINOSE (Suburban Railway): Route part of Magoula - Piraeus - Koropi # DAY PASS Full price: "
+   ]
+  },
+  "athens/air.Metro line 3": {
+   "labels": [
+    "€#.#, Metro €"
+   ]
+  },
+  "athens/air.Express bus": {
+   "labels": [
+    "(valued €"
+   ]
+  },
+  "barcelona/s": {
+   "labels": [
+    "senzill* "
+   ]
+  },
+  "barcelona/tc": {
+   "labels": [
+    "T-casual "
+   ]
+  },
+  "barcelona/h1": {
+   "labels": [
+    "spot. From €"
+   ]
+  },
+  "barcelona/h2": {
+   "labels": []
+  },
+  "barcelona/h3": {
+   "labels": []
+  },
+  "barcelona/h4": {
+   "labels": []
+  },
+  "barcelona/h5": {
+   "labels": []
+  },
+  "barcelona/tu": {
+   "labels": [
+    "T-usual "
+   ]
+  },
+  "barcelona/air.El Prat": {
+   "labels": [
+    "for # is €"
+   ]
+  },
+  "belgrade/air.Bus 72": {
+   "labels": []
+  },
+  "belgrade/air.Minibus A1": {
+   "labels": [
+    "Cena karte: "
+   ]
+  },
+  "berlin/s": {
+   "labels": [
+    "Berlin AB "
+   ]
+  },
+  "berlin/q4": {
+   "labels": [
+    "Berlin AB ",
+    "#.#.#) Alle Angaben in Euro und ohne Gewähr. Ticket Regeltarif Ermäßigt #-Fahrten-Karte Einzelfahrausweis Potsdam AB #,# #,# #-Fahrten-Karte Einzelfahrausweis Potsdam ABC "
+   ]
+  },
+  "berlin/abc": {
+   "labels": [
+    "Berlin ABC "
+   ]
+  },
+  "berlin/h24": {
+   "labels": [
+    "Berlin AB "
+   ]
+  },
+  "berlin/habc": {
+   "labels": [
+    "Berlin ABC "
+   ]
+  },
+  "berlin/d": {
+   "labels": [
+    "Deutschlandtickets auf ",
+    "Januar # für ",
+    "Deutschlandticket kostet "
+   ]
+  },
+  "berlin/m": {
+   "labels": [
+    "Berlin AB "
+   ]
+  },
+  "berlin/air.BER Brandenburg": {
+   "labels": [
+    "Berlin ABC "
+   ]
+  },
+  "bern/s": {
+   "labels": [
+    "#-# # Min. #.# #.# ",
+    "#-# # Min. #.# #.# #.# #.# # # Min. #.# #.# #.# #.# # # Min. "
+   ]
+  },
+  "bern/g": {
+   "labels": [
+    "Min. #.# #.# "
+   ]
+  },
+  "bern/m": {
+   "labels": [
+    "Monatsabo Bern Zone #. Klasse #. Klasse #. Klasse #-# "
+   ]
+  },
+  "bratislava/tap.price": {
+   "labels": [
+    "eTicket - prices from # Jun # Validity (zone / time) Basic Reduced # regio zones or #+# / # minutes "
+   ]
+  },
+  "bratislava/tap.cap": {
+   "labels": [
+    "app - prices from # Jun # Validity (zone/time) Basic Reduced zones # + # / # hours "
+   ]
+  },
+  "bratislava/m30": {
+   "labels": [
+    "ticket - prices from # Jun # Validity (zone / time) Basic Reduced # regio zones or #+# / # minutes ",
+    "ticket - prices from # Jun # Validity (zone / time) Basic Reduced # regio zones or #+# / # minutes #,# € #,# € # regio zones or #+# / # minutes #,# € #,# € # zones / # minutes #,# € "
+   ]
+  },
+  "bratislava/m60": {
+   "labels": [
+    "eTicket - prices from # Jun # Validity (zone / time) Basic Reduced # regio zones or #+# / # minutes #,# € #,# € # regio zones or #+# / # minutes "
+   ]
+  },
+  "bratislava/h24": {
+   "labels": [
+    "app - prices from # Jun # Validity (zone/time) Basic Reduced zones # + # / # hours "
+   ]
+  },
+  "bratislava/h72": {
+   "labels": [
+    "app - prices from # Jun # Validity (zone/time) Basic Reduced zones # + # / # hours #,# € #,# € zones # + # / # hours "
+   ]
+  },
+  "bratislava/g7": {
+   "labels": [
+    "€ zones # + # / # hours #,# € #,# € zones # + # / # hours "
+   ]
+  },
+  "bratislava/g30": {
+   "labels": [
+    "ŤZP #+# #,# € #,# € #,# € #,# € ",
+    "regio zóna #,# € #,# € #,# € #,# € ",
+    "nároku na #,# € "
+   ]
+  },
+  "bratislava/air.M. R. Štefánik": {
+   "labels": [
+    "eTicket - prices from # Jun # Validity (zone / time) Basic Reduced # regio zones or #+# / # minutes #,# € #,# € # regio zones or #+# / # minutes "
+   ]
+  },
+  "brussels/tap.price": {
+   "labels": [
+    "you pay € ",
+    "least € "
+   ]
+  },
+  "brussels/tap.cap": {
+   "labels": [
+    "maximum of € "
+   ]
+  },
+  "brussels/c10": {
+   "labels": [
+    "Fare € #,# € "
+   ]
+  },
+  "brussels/s": {
+   "labels": [
+    "card Fare € "
+   ]
+  },
+  "brussels/g": {
+   "labels": [
+    "papier) ",
+    "inbegrepen) "
+   ]
+  },
+  "brussels/gb": {
+   "labels": [
+    "Fare € #,# € #,# € "
+   ]
+  },
+  "brussels/m": {
+   "labels": [
+    "T.V.A.C. STIB # mois ",
+    "T.V.A.C. Abo. + # mois ",
+    "MIVB # maand ",
+    "+ # maand "
+   ]
+  },
+  "brussels/mb": {
+   "labels": [
+    "online Fare € "
+   ]
+  },
+  "brussels/air.Zaventem": {
+   "labels": [
+    "cost you €",
+    "card for €",
+    "payment: € ",
+    "card : € "
+   ]
+  },
+  "bucharest/s": {
+   "labels": [
+    "journey and subway / # minutes "
+   ]
+  },
+  "bucharest/c10": {
+   "labels": [
+    "journeys and subway / # minutes #,# # metropolitan journeys and subway / # minutes "
+   ]
+  },
+  "bucharest/sup": {
+   "labels": [
+    "journey / # minutes "
+   ]
+  },
+  "bucharest/h24": {
+   "labels": [
+    "minutes #,# Metropolitan and subway subscription / # hours "
+   ]
+  },
+  "bucharest/h72": {
+   "labels": [
+    "hours #,# Metropolitan and subway subscription / # hours "
+   ]
+  },
+  "bucharest/m": {
+   "labels": [
+    "# month "
+   ]
+  },
+  "bucharest/air.Otopeni, bus 100": {
+   "labels": [
+    "journey / # minutes "
+   ]
+  },
+  "bucharest/air.Otopeni, train": {
+   "labels": [
+    "PO The price of a ticket is "
+   ]
+  },
+  "budapest/s": {
+   "labels": [
+    "Single ticket ",
+    "types Suburban railway ticket (# km) # Ft Read more Suburban railway ticket (# km) # Ft Read more Suburban railway ticket (# km) ",
+    "vehicle "
+   ]
+  },
+  "budapest/c10": {
+   "labels": [
+    "# tickets "
+   ]
+  },
+  "budapest/m30": {
+   "labels": [
+    "travelcards #-minute ticket ",
+    "more Suburban railway ticket (# km) # Ft Read more Suburban railway ticket (# km) # Ft Read more Suburban railway ticket (# km) # Ft Read more Suburban railway ticket (# km) ",
+    "service single ticket "
+   ]
+  },
+  "budapest/m90": {
+   "labels": [
+    "more #-minute ticket "
+   ]
+  },
+  "budapest/h24": {
+   "labels": [
+    "ticket # Ft Read more #-hour Budapest-travelcard "
+   ]
+  },
+  "budapest/h72": {
+   "labels": [
+    "# # Ft Read more #-hour Budapest-travelcard "
+   ]
+  },
+  "budapest/m": {
+   "labels": [
+    "Monthly Budapest-pass ",
+    "(monthly price) "
+   ]
+  },
+  "budapest/air.Ferihegy": {
+   "labels": [
+    "Airport shuttle bus single ticket "
+   ]
+  },
+  "chisinau/s": {
+   "labels": [
+    "troleibuzul constituie "
+   ]
+  },
+  "chisinau/m": {
+   "labels": [
+    "general constituie "
+   ]
+  },
+  "chisinau/air.Trolleybus 30": {
+   "labels": [
+    "troleibuzul constituie "
+   ]
+  },
+  "copenhagen/s": {
+   "labels": [
+    "Metro # kr. | # zones "
+   ]
+  },
+  "copenhagen/s3": {
+   "labels": [
+    "price. # kr. | # zones ",
+    "and costs "
+   ]
+  },
+  "copenhagen/c1": {
+   "labels": [
+    "#-#) # hours: DKK ",
+    "Children: DKK "
+   ]
+  },
+  "copenhagen/c2": {
+   "labels": [
+    "#-#) # hours: DKK # # hours: DKK "
+   ]
+  },
+  "copenhagen/c3": {
+   "labels": [
+    "#-#) # hours: DKK # # hours: DKK # # hours: DKK "
+   ]
+  },
+  "copenhagen/c4": {
+   "labels": [
+    "#-#) # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK "
+   ]
+  },
+  "copenhagen/c5": {
+   "labels": [
+    "#-#) # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK "
+   ]
+  },
+  "copenhagen/air.Kastrup": {
+   "labels": [
+    "price. # kr. | # zones ",
+    "and costs ",
+    "personal Basiskort for "
+   ]
+  },
+  "dublin/tap.price": {
+   "labels": [
+    "services. Customer Type TFI # Fare Adult €"
+   ]
+  },
+  "dublin/tap.cap": {
+   "labels": [
+    "Dublin Cap Type Adult Young Adult / Student Child Daily Cap €"
+   ]
+  },
+  "dublin/tap.week": {
+   "labels": [
+    "Dublin Cap Type Adult Young Adult / Student Child Daily Cap €#.# €#.# €#.# Weekly Cap €"
+   ]
+  },
+  "dublin/v1": {
+   "labels": [
+    "day (# hours) – €",
+    "jour (# heures): ",
+    "Tag (# Stunden) – ",
+    "giorno (# ore) – €",
+    "dzień (# godziny) – ",
+    "dia (# horas) – ",
+    "día (# horas): "
+   ]
+  },
+  "dublin/v3": {
+   "labels": [
+    "day (# hours) – €#.# # days (# hours) – €",
+    "jour (# heures): #,# € # jours (# heures): ",
+    "Tag (# Stunden) – #,# € # Tage (# Stunden) – ",
+    "giorno (# ore) – €#,# # giorni (# ore) – €",
+    "dni (# godziny) – ",
+    "dia (# horas) – #,# € # dias (# horas) – ",
+    "día (# horas): # € # días (# horas): "
+   ]
+  },
+  "dublin/v7": {
+   "labels": [
+    "days (# hours) – €#.# # days (# hours) – €",
+    "jours (# heures): #,# € # jours (# heures): ",
+    "Tage (# Stunden) – #,# € # Tage (# Stunden) – ",
+    "giorni (# ore) – €#,# # giorni (# ore) – €",
+    "godzin) – ",
+    "dias (# horas) – #,# € # dias (# horas) – ",
+    "días (# horas): # € # días (# horas): "
+   ]
+  },
+  "dublin/air.Dublin": {
+   "labels": [
+    "services. Customer Type TFI # Fare Adult €"
+   ]
+  },
+  "helsinki/tap.price": {
+   "labels": [
+    "app and ",
+    "contactless card, ",
+    "machine ",
+    "the reader ",
+    "contactless price, "
+   ]
+  },
+  "helsinki/tap.cap": {
+   "labels": [
+    "# it is ",
+    "ticket costs ",
+    "Adult, # day ",
+    "counter, against ",
+    "day. Three singles cost #.# against ",
+    "ticket, "
+   ]
+  },
+  "helsinki/s": {
+   "labels": [
+    "single is ",
+    "AB ticket ",
+    "HSL app ",
+    "tickets #.# € # × ",
+    "the app's "
+   ]
+  },
+  "helsinki/g": {
+   "labels": [
+    "# it is ",
+    "ticket costs ",
+    "Adult, # day ",
+    "counter, against ",
+    "day. Three singles cost #.# against ",
+    "ticket, "
+   ]
+  },
+  "helsinki/gabc": {
+   "labels": [
+    "Adult, # day #.# € ",
+    "ABC: from three trips. Three singles cost #.# against ",
+    "means ABC at "
+   ]
+  },
+  "helsinki/m": {
+   "labels": []
+  },
+  "helsinki/air.Vantaa": {
+   "labels": [
+    "single for ",
+    "#.# euros: ",
+    "machine #.# € ",
+    "reader #.# € "
+   ]
+  },
+  "kyiv/tap.price": {
+   "why": "refused"
+  },
+  "kyiv/s": {
+   "why": "refused"
+  },
+  "kyiv/q90": {
+   "labels": [
+    "Він коштує "
+   ]
+  },
+  "kyiv/m": {
+   "why": "refused"
+  },
+  "lisbon/tap.price": {
+   "labels": [
+    "* Metro journey "
+   ]
+  },
+  "lisbon/z": {
+   "labels": [
+    "#€. Metro journey "
+   ]
+  },
+  "lisbon/s": {
+   "labels": [
+    "Carris/Metro Ticket ",
+    "# taxable person+ # dependents # #,# € #,# € # taxable person+ # dependents # #,# € #,# € # taxable person+ # dependents # #,# € #,# € ",
+    "taxable persons # #,# € #,# € ",
+    "dependent # #,# € #,# € ",
+    "persons+ # dependents # #,# € #,# € "
+   ]
+  },
+  "lisbon/h24": {
+   "labels": [
+    "Carris/Metro "
+   ]
+  },
+  "lisbon/mu": {
+   "labels": [
+    "municipal: "
+   ]
+  },
+  "lisbon/me": {
+   "labels": [
+    "metropolitano: ",
+    "Por apenas ",
+    "... até "
+   ]
+  },
+  "lisbon/air.Humberto Delgado": {
+   "labels": [
+    "Carris/Metro Ticket ",
+    "# taxable person+ # dependents # #,# € #,# € # taxable person+ # dependents # #,# € #,# € # taxable person+ # dependents # #,# € #,# € ",
+    "taxable persons # #,# € #,# € ",
+    "dependent # #,# € #,# € ",
+    "persons+ # dependents # #,# € #,# € "
+   ]
+  },
+  "ljubljana/tap.price": {
+   "labels": [
+    "minutes ",
+    "Single fare "
+   ]
+  },
+  "ljubljana/u": {
+   "labels": [
+    "minutes ",
+    "Single fare "
+   ]
+  },
+  "ljubljana/sl1": {
+   "labels": [
+    "Dnevna vozovnica Slovenija : "
+   ]
+  },
+  "ljubljana/sl7": {
+   "labels": [
+    "Tedenska vozovnica Slovenija : "
+   ]
+  },
+  "ljubljana/m": {
+   "labels": [
+    "#,# Adults "
+   ]
+  },
+  "ljubljana/air.Brnik": {
+   "why": "absent"
+  },
+  "london/tap.price": {
+   "labels": [
+    "#.\"},\"cost\":\""
+   ]
+  },
+  "london/tap.cap": {
+   "labels": [
+    "Annual Zone # only £",
+    "Annual Zone # only £#.# £",
+    "Annual Zone # only £#.# £#.# £#.# £#.# £#.# £#.# £#.# £#,# Zones #-# £",
+    "Annual Zone # only £#.# £#.# £#.# £#.# £#.# £#.# £#.# £#,# Zones #-# £#.# £"
+   ]
+  },
+  "london/tap.week": {
+   "labels": [
+    "Annual Zone # only £#.# £#.# £",
+    "Annual Zone # only £#.# £#.# £#.# £#.# £#.# £",
+    "Annual Zone # only £#.# £#.# £#.# £#.# £#.# £#.# £#.# £#,# Zones #-# £#.# £#.# £",
+    "Annual Zone # only £#.# £#.# £#.# £#.# £#.# £#.# £#.# £#,# Zones #-# £#.# £#.# £#.# £#.# £#.# £"
+   ]
+  },
+  "london/bus": {
+   "labels": []
+  },
+  "london/air.Heathrow, Tube": {
+   "labels": [
+    "go\"},\"ticketTime\":{\"$type\":\"Tfl.Api.Presentation.Entities.Fares.TicketTime, Tfl.Api.Presentation.Entities\",\"type\":\"Anytime\",\"description\":\"At any time.\"},\"cost\":\""
+   ]
+  },
+  "london/air.Heathrow, Elizabeth line": {
+   "labels": [
+    "time.\"},\"cost\":\""
+   ]
+  },
+  "luxembourg/p2": {
+   "labels": [
+    "trains from €",
+    "border from €",
+    "#-hour ticket €"
+   ]
+  },
+  "luxembourg/pg": {
+   "labels": [
+    "tickets €# #-day ticket €"
+   ]
+  },
+  "luxembourg/pm": {
+   "labels": [
+    "tickets €# Monthly pass €"
+   ]
+  },
+  "luxembourg/air.Findel": {
+   "labels": []
+  },
+  "madrid/tap.price": {
+   "labels": [
+    "(including ML#) ",
+    "(*) T.F.M. TFM network. Line # stations, section: Puerta de Arganda - Arganda del Rey (Zones B#, B# and B#) #,# MetroNorte Line # stations, section: La Granja - Hospital Infanta Sofía (Zone B#) ",
+    "price of €",
+    "Line #) €"
+   ]
+  },
+  "madrid/s": {
+   "labels": [
+    "(including ML#) ",
+    "(*) T.F.M. TFM network. Line # stations, section: Puerta de Arganda - Arganda del Rey (Zones B#, B# and B#) #,# MetroNorte Line # stations, section: La Granja - Hospital Infanta Sofía (Zone B#) ",
+    "price of €",
+    "Line #) €"
+   ]
+  },
+  "madrid/c10": {
+   "labels": [
+    "(incluido ML#) #,#-#,#*€ ",
+    "Y ML# #,# € ",
+    "B# Y B#). #,# € ",
+    "TransBus #,# € ",
+    "servicio. #.# € "
+   ]
+  },
+  "madrid/t1": {
+   "labels": [
+    "# días A "
+   ]
+  },
+  "madrid/t2": {
+   "labels": [
+    "días A #,# € "
+   ]
+  },
+  "madrid/t3": {
+   "labels": [
+    "días A #,# € #,# € "
+   ]
+  },
+  "madrid/t5": {
+   "labels": [
+    "días A #,# € #,# € #,# € #,# € "
+   ]
+  },
+  "madrid/t7": {
+   "labels": [
+    "días A #,# € #,# € #,# € #,# € #,# € ",
+    "días A #,# € #,# € #,# € #,# € #,# € #,# € T #,# € #,# € #,# € "
+   ]
+  },
+  "madrid/m": {
+   "labels": [
+    "E# E# Normal ",
+    "Normal #,# € "
+   ]
+  },
+  "madrid/air.Barajas": {
+   "labels": [
+    "Aeropuerto T# stations "
+   ]
+  },
+  "marseille/tap.price": {
+   "labels": [
+    "Métropole #,#€ #,#€ "
+   ]
+  },
+  "marseille/c10": {
+   "labels": [
+    "conserver. "
+   ]
+  },
+  "marseille/h24": {
+   "labels": [
+    "intra-muros). "
+   ]
+  },
+  "marseille/g30": {
+   "labels": [
+    "zone BLEUE. "
+   ]
+  },
+  "marseille/air.Marseille Provence": {
+   "labels": [
+    "Aix-en-Provence) ",
+    "Aéroport - Marseille St Charles) "
+   ]
+  },
+  "milan/tap.price": {
+   "labels": [
+    "apply the €",
+    "different days: "
+   ]
+  },
+  "milan/tap.cap": {
+   "labels": [
+    "daily fare? "
+   ]
+  },
+  "milan/ord": {
+   "labels": [
+    "works . € "
+   ]
+  },
+  "milan/c10": {
+   "labels": [
+    "carnet € "
+   ]
+  },
+  "milan/g24": {
+   "labels": [
+    "Single-day ticket € "
+   ]
+  },
+  "milan/g3": {
+   "labels": [
+    "#-Day ticket € "
+   ]
+  },
+  "milan/sett": {
+   "labels": [
+    "costs € "
+   ]
+  },
+  "milan/mens": {
+   "labels": [
+    "subscriptions Monthly : € "
+   ]
+  },
+  "milan/ann": {
+   "labels": [
+    "€ #. Valid from the first to the last day of the month Annual : € "
+   ]
+  },
+  "milan/air.Linate": {
+   "labels": [
+    "Linate: "
+   ]
+  },
+  "milan/air.Malpensa": {
+   "labels": [
+    "station is €"
+   ]
+  },
+  "minsk/s": {
+   "labels": [
+    "поездку автобусами, троллейбусами, трамваями "
+   ]
+  },
+  "minsk/me": {
+   "labels": [
+    "#.#. метро "
+   ]
+  },
+  "minsk/g1": {
+   "labels": [
+    "троллейбусами, пассажиром даты, "
+   ]
+  },
+  "minsk/g3": {
+   "labels": [
+    "электропоездами пассажиром даты, "
+   ]
+  },
+  "minsk/m": {
+   "labels": [
+    "электропоездами "
+   ]
+  },
+  "monaco/tap.price": {
+   "labels": [
+    "or more. ",
+    "code each time you board. ",
+    "Validation # trip ",
+    "people. ",
+    "daily limit "
+   ]
+  },
+  "monaco/tap.cap": {
+   "labels": [
+    "validation each time you board. ",
+    "maximum of €",
+    "day (#:#-#:#). "
+   ]
+  },
+  "monaco/tap.week": {
+   "labels": [
+    "weekly pass ",
+    "weekly limit #.# deducted per validation up to a maximum of €",
+    "calendar week. "
+   ]
+  },
+  "monaco/tap.month": {
+   "labels": [
+    "general public Issued on registered card in branch. Reloading possible via the online store. ",
+    "monthly limit #.# deducted per validation up to a maximum of €",
+    "calendar month. "
+   ]
+  },
+  "monaco/c10": {
+   "labels": [
+    "code(s). "
+   ]
+  },
+  "monaco/s": {
+   "labels": [
+    "validation. "
+   ]
+  },
+  "monaco/h24": {
+   "labels": [
+    "validation each time you board. ",
+    "maximum of €",
+    "day (#:#-#:#). "
+   ]
+  },
+  "monaco/air.Nice, bus 80": {
+   "labels": [
+    "simple / One-way trip "
+   ]
+  },
+  "monaco/air.Nice, train": {
+   "labels": []
+  },
+  "moscow/t": {
+   "labels": [
+    "Автобус или трамвай ",
+    "Метро + МЦД ",
+    "списывается ",
+    "составляет # ₽: "
+   ]
+  },
+  "moscow/e": {
+   "labels": [
+    "трамвай # # ₽ # # ₽ ",
+    "&laquo;Единый&raquo; # ₽ # # ₽ ",
+    "МЦД # # ₽ # # ₽ ",
+    "поездка Метро или автобус или трамвай "
+   ]
+  },
+  "moscow/g1": {
+   "labels": [
+    "сутки Метро + МЦД и автобус, трамвай "
+   ]
+  },
+  "moscow/g3": {
+   "labels": [
+    "суток Метро + МЦД и автобус, трамвай "
+   ]
+  },
+  "moscow/g30": {
+   "labels": [
+    "дней Метро + МЦД и автобус, трамвай "
+   ]
+  },
+  "munich/s": {
+   "labels": [
+    "günstiger. ab "
+   ]
+  },
+  "munich/st": {
+   "labels": [
+    "verfügbar. ab "
+   ]
+  },
+  "munich/g": {
+   "labels": [
+    "Jahren, gültig bis # Uhr des Folgetages. Beliebig viele Fahrten im gewählten Geltungsbereich. ab "
+   ]
+  },
+  "munich/g5": {
+   "labels": [
+    "Personen. ab ",
+    "Münchner. ab "
+   ]
+  },
+  "munich/gr": {
+   "labels": [
+    "Flughafen. "
+   ]
+  },
+  "munich/w": {
+   "labels": [
+    "Kindermitnahme. ab "
+   ]
+  },
+  "munich/d": {
+   "labels": [
+    "Deutschlandtickets auf ",
+    "Januar # für ",
+    "Deutschlandticket kostet "
+   ]
+  },
+  "munich/m": {
+   "labels": [
+    "Starttag. ab "
+   ]
+  },
+  "munich/air.Franz Josef Strauss": {
+   "labels": [
+    "Erwachsene #,# #,# #,# #,# #,# #,# #,# "
+   ]
+  },
+  "nicosia/s": {
+   "labels": [
+    "Way €#.# €",
+    "Way €#.# €#.# €",
+    "Card €#.# €#.# / €",
+    "Card €#.# €#.# / €#.# €",
+    "cancellation is €"
+   ]
+  },
+  "nicosia/c": {
+   "labels": [
+    "Discount One Way €",
+    "Fares Single Cyclist €",
+    "Cash €#.# €"
+   ]
+  },
+  "nicosia/g4": {
+   "labels": [
+    "# Trips €"
+   ]
+  },
+  "nicosia/g7": {
+   "labels": [
+    "€#.# €#.# €#.# €#.# # Days - €",
+    "€#.# # Days €#.# # Days €"
+   ]
+  },
+  "nicosia/g30": {
+   "labels": [
+    "- €#.# €#.# €#.# # Days - €"
+   ]
+  },
+  "nicosia/air.Larnaca": {
+   "labels": [
+    "priced at €"
+   ]
+  },
+  "oslo/s": {
+   "labels": [
+    "#V Adult "
+   ]
+  },
+  "oslo/h24": {
+   "labels": []
+  },
+  "oslo/g7": {
+   "labels": []
+  },
+  "oslo/g30": {
+   "labels": [
+    "Voksne betaler ",
+    "# betaler ",
+    "får en reduksjon på # kroner. Månedskortet koster "
+   ]
+  },
+  "oslo/air.Gardermoen, Vy train": {
+   "labels": [
+    "Adult # NOK # NOK # NOK "
+   ]
+  },
+  "oslo/air.Gardermoen, Flytoget": {
+   "labels": [
+    "Adult a "
+   ]
+  },
+  "paris/s": {
+   "labels": [
+    "\"https://www.iledefrance-mobilites.fr/titres-et-tarifs/detail/ticket-a-bord\", \"DURÉE\": null, \"PROFIL\": null, \"TARIF\": \"",
+    "\"https://www.iledefrance-mobilites.fr/titres-et-tarifs/detail/tab-sms\", \"DURÉE\": null, \"PROFIL\": null, \"TARIF\": \"",
+    "\"https://www.iledefrance-mobilites.fr/titres-et-tarifs/detail/ticket-metro-train-rer\", \"DURÉE\": null, \"PROFIL\": null, \"TARIF\": \"",
+    "\"https://www.iledefrance-mobilites.fr/titres-et-tarifs/detail/ticket-train-rer-hors-ile-de-france\", \"DURÉE\": null, \"PROFIL\": null, \"TARIF\": \""
+   ]
+  },
+  "paris/b": {
+   "labels": [
+    "\"https://www.iledefrance-mobilites.fr/titres-et-tarifs/detail/ticket-bus-tram\", \"DURÉE\": null, \"PROFIL\": null, \"TARIF\": \""
+   ]
+  },
+  "paris/j": {
+   "labels": [
+    "\"https://www.iledefrance-mobilites.fr/titres-et-tarifs/detail/forfait-navigo-jour\", \"DURÉE\": null, \"PROFIL\": null, \"TARIF\": \""
+   ]
+  },
+  "paris/w": {
+   "labels": [
+    "\"https://www.iledefrance-mobilites.fr/titres-et-tarifs/detail/forfait-navigo-semaine\", \"DURÉE\": null, \"PROFIL\": null, \"TARIF\": \""
+   ]
+  },
+  "paris/m": {
+   "labels": [
+    "\"https://www.iledefrance-mobilites.fr/titres-et-tarifs/detail/forfait-navigo-annuel\", \"DURÉE\": null, \"PROFIL\": null, \"TARIF\": \"",
+    "\"https://www.iledefrance-mobilites.fr/titres-et-tarifs/detail/forfait-navigo-mois\", \"DURÉE\": null, \"PROFIL\": null, \"TARIF\": \""
+   ]
+  },
+  "paris/air.Charles de Gaulle": {
+   "labels": [
+    "\"https://www.iledefrance-mobilites.fr/titres-et-tarifs/detail/ticket-paris-region-aeroports\", \"DURÉE\": null, \"PROFIL\": null, \"TARIF\": \""
+   ]
+  },
+  "paris/air.Orly": {
+   "labels": [
+    "\"https://www.iledefrance-mobilites.fr/titres-et-tarifs/detail/ticket-paris-region-aeroports\", \"DURÉE\": null, \"PROFIL\": null, \"TARIF\": \""
+   ]
+  },
+  "podgorica/s": {
+   "labels": [
+    "karte košta "
+   ]
+  },
+  "podgorica/m": {
+   "labels": [
+    "pasoš Cijena: "
+   ]
+  },
+  "podgorica/air.Train": {
+   "labels": []
+  },
+  "podgorica/air.Bus": {
+   "why": "about"
+  },
+  "porto/tap.price": {
+   "labels": [
+    "Viagem** Z# #,# #,# #h#m Z# #,# #,# #h#m Z# "
+   ]
+  },
+  "porto/tap.cap": {
+   "labels": [
+    "recarreg&aacute;vel. Andante Tour #............"
+   ]
+  },
+  "porto/z2": {
+   "labels": [
+    "Viagem** Z# "
+   ]
+  },
+  "porto/z3": {
+   "labels": [
+    "Viagem** Z# #,# #,# #h#m Z# "
+   ]
+  },
+  "porto/h24": {
+   "labels": [
+    "adquiridas. Z# "
+   ]
+  },
+  "porto/t1": {
+   "labels": [
+    "recarreg&aacute;vel. Andante Tour #............"
+   ]
+  },
+  "porto/t3": {
+   "labels": [
+    "valida&ccedil;&atilde;o Andante Tour #............"
+   ]
+  },
+  "porto/m": {
+   "labels": [
+    "Metropolitan €",
+    "Municipal IR €"
+   ]
+  },
+  "porto/air.Francisco Sá Carneiro": {
+   "labels": [
+    "Viagem** Z# #,# #,# #h#m Z# #,# #,# #h#m Z# "
+   ]
+  },
+  "prague/m30": {
+   "labels": [
+    "ticket # zones # min. # CZK # CZK # CZK # CZK # zones # min. # CZK # CZK # CZK # CZK # zones # min. # CZK # CZK # CZK # CZK # zones # min. # CZK # CZK # CZK # CZK # zones # min. # CZK # CZK ",
+    "ticket # min. ",
+    "ticket # zones # min. # CZK # CZK # CZK # CZK # zones # min. "
+   ]
+  },
+  "prague/m90": {
+   "labels": [
+    "CZK # min. "
+   ]
+  },
+  "prague/h24": {
+   "labels": [
+    "min. # CZK # CZK # hours "
+   ]
+  },
+  "prague/h72": {
+   "labels": [
+    "hours # CZK # CZK # hours "
+   ]
+  },
+  "prague/m": {
+   "labels": [
+    "osoba Měsíční "
+   ]
+  },
+  "prague/air.Václav Havel": {
+   "labels": [
+    "CZK # min. "
+   ]
+  },
+  "pristina/s": {
+   "labels": [
+    "drejtim kushton "
+   ]
+  },
+  "pristina/g": {
+   "labels": [
+    "ditore digjitale kushton "
+   ]
+  },
+  "pristina/w": {
+   "labels": [
+    "javore digjitale kushton "
+   ]
+  },
+  "pristina/m": {
+   "labels": [
+    "mujore digjitale kushton "
+   ]
+  },
+  "pristina/air.Bus 1A": {
+   "labels": [
+    "SMS njëdrejtimëshe dhe njëpërdorimëshe për linjën e Aeroportit kushton "
+   ]
+  },
+  "reykjavik/tap.price": {
+   "labels": [
+    "card/phone # kr. ",
+    "Adults # kr. ",
+    "bus # kr. ",
+    "card/phone ",
+    "#% Adults ",
+    "Night bus "
+   ]
+  },
+  "reykjavik/tap.cap": {
+   "labels": []
+  },
+  "reykjavik/tap.week": {
+   "labels": []
+  },
+  "reykjavik/g30": {
+   "labels": [
+    "Discou Adults #.# kr. ",
+    "Borgarbyggð # # # # month #.# kr. # krónur #.# kr. # krónur # months #.# kr. # krónur ",
+    "Borgarbyggð # # # # month #.# kr. # krónur #.# kr. # krónur # months #.# kr. # krónur #.# kr. ",
+    "older # month #.# kr. ",
+    "Discou Adults ",
+    "older # month "
+   ]
+  },
+  "reykjavik/air.Keflavík, bus 55": {
+   "labels": [
+    "Adults # kr. # krónur ",
+    "krónur #.# kr. "
+   ]
+  },
+  "reykjavik/air.Keflavík, Flybus": {
+   "labels": [
+    "hotel Adult "
+   ]
+  },
+  "riga/s": {
+   "labels": [
+    "and cost €",
+    "#-minute ticket – €"
+   ]
+  },
+  "riga/h24": {
+   "labels": [
+    "#-hour ticket – €"
+   ]
+  },
+  "riga/g3": {
+   "labels": [
+    "three-day ticket – €"
+   ]
+  },
+  "riga/g5": {
+   "labels": [
+    "five-day ticket – €"
+   ]
+  },
+  "riga/m": {
+   "labels": [
+    "one-month ticket – €",
+    "of €# to €"
+   ]
+  },
+  "riga/air.Bus 22": {
+   "labels": [
+    "card for €"
+   ]
+  },
+  "rome/tap.price": {
+   "labels": [
+    "supplemento di ",
+    "• BIT (€ ",
+    "a Tempo "
+   ]
+  },
+  "rome/tap.cap": {
+   "labels": [
+    "timbratura Roma # H ( € ",
+    "carte Roma # H "
+   ]
+  },
+  "rome/bit": {
+   "labels": [
+    "supplemento di ",
+    "• BIT (€ ",
+    "a Tempo "
+   ]
+  },
+  "rome/r24": {
+   "labels": [
+    "timbratura Roma # H ( € ",
+    "carte Roma # H "
+   ]
+  },
+  "rome/r48": {
+   "labels": [
+    "timbratura Roma # H ( € #,#): valido # ore dalla prima timbratura e per un numero illimitato di viaggi nel territorio di Roma Capitale Roma # H ( € ",
+    "carte Roma # H #.# \",\" Roma # H "
+   ]
+  },
+  "rome/r72": {
+   "labels": [
+    "Capitale Roma # H ( € #,#): valido # ore dalla prima timbratura e per un numero illimitato di viaggi nel territorio di Roma Capitale Roma # H ( € ",
+    "\",\" Roma # H #.# \",\" Roma # H "
+   ]
+  },
+  "rome/cis": {
+   "labels": [
+    "Settimanale (€",
+    "Settimanale # ZONA #.# \",\" # ZONE ",
+    "Integrata Settimanale "
+   ]
+  },
+  "rome/mens": {
+   "labels": [
+    "Abbonamento personale (€ ",
+    "Abbonamento con validità mensile "
+   ]
+  },
+  "rome/ann": {
+   "labels": [
+    "acquisto (€ "
+   ]
+  },
+  "rome/air.Fiumicino": {
+   "labels": [
+    "ticket costs €"
+   ]
+  },
+  "rome/air.Ciampino": {
+   "labels": [
+    "supplemento di ",
+    "• BIT (€ ",
+    "a Tempo "
+   ]
+  },
+  "rotterdam/tap.price": {
+   "labels": []
+  },
+  "rotterdam/h2": {
+   "labels": [
+    "# hour € "
+   ]
+  },
+  "rotterdam/g": {
+   "labels": [
+    "# day € "
+   ]
+  },
+  "rotterdam/t": {
+   "labels": [
+    "Ticket € "
+   ]
+  },
+  "rotterdam/air.Rotterdam The Hague": {
+   "labels": []
+  },
+  "san-marino/s": {
+   "labels": []
+  },
+  "san-marino/c12": {
+   "labels": []
+  },
+  "san-marino/f1": {
+   "labels": [
+    "One-way: € "
+   ]
+  },
+  "san-marino/f2": {
+   "labels": [
+    "Round-trip: € "
+   ]
+  },
+  "san-marino/fg": {
+   "labels": [
+    "Day pass: €"
+   ]
+  },
+  "san-marino/m": {
+   "labels": []
+  },
+  "sarajevo/s": {
+   "labels": [
+    "karata Karta # CIJENA OD "
+   ]
+  },
+  "sarajevo/g": {
+   "labels": [
+    "vožnja Više Karta # CIJENA OD "
+   ]
+  },
+  "sarajevo/g10": {
+   "labels": [
+    "karta Više Karta # CIJENA OD "
+   ]
+  },
+  "sarajevo/air.Airport bus": {
+   "labels": [
+    "fare is "
+   ]
+  },
+  "skopje/s": {
+   "labels": [
+    "електронски ",
+    "#,# сите линии "
+   ]
+  },
+  "skopje/c": {
+   "labels": [
+    "возење сите линии ",
+    "паричник сите линии ",
+    "паричник сите линии #,# ",
+    "сите линии #,# #,# ",
+    "еден правец ",
+    "деца два правци "
+   ]
+  },
+  "skopje/g": {
+   "labels": [
+    "дневен билет сите линии "
+   ]
+  },
+  "skopje/m": {
+   "labels": [
+    "#(еден) Месечен билет градски линии ",
+    "#(еден) Месечен билет градски линии #.#,# "
+   ]
+  },
+  "skopje/air.Airport bus": {
+   "labels": [
+    "ticket price: "
+   ]
+  },
+  "sofia/tap.price": {
+   "labels": [
+    "It costs "
+   ]
+  },
+  "sofia/tap.cap": {
+   "labels": [
+    "price of "
+   ]
+  },
+  "sofia/s60": {
+   "labels": [
+    "route. Ticket # plus (ticket allowing a trip with transfers within the first # minutes) - price "
+   ]
+  },
+  "sofia/g": {
+   "labels": [
+    "network costs ",
+    "pay only "
+   ]
+  },
+  "sofia/h24": {
+   "labels": [
+    "price is "
+   ]
+  },
+  "sofia/h72": {
+   "labels": [
+    "It costs "
+   ]
+  },
+  "sofia/m": {
+   "labels": [
+    "цена от "
+   ]
+  },
+  "sofia/air.Metro M4": {
+   "labels": [
+    "metro Price: ",
+    "#.#.#: Ticket # plus (ticket allowing a trip with transfers within the first # minutes) - price "
+   ]
+  },
+  "stockholm/tap.price": {
+   "labels": [
+    "fare is SEK "
+   ]
+  },
+  "stockholm/s": {
+   "labels": [
+    "Adult fare: SEK ",
+    "fare is SEK "
+   ]
+  },
+  "stockholm/h24": {
+   "labels": [
+    "age. # hours: SEK "
+   ]
+  },
+  "stockholm/h72": {
+   "labels": [
+    "fare) # hours: SEK "
+   ]
+  },
+  "stockholm/g7": {
+   "labels": [
+    "hours: SEK # (adult fare); SEK # (discounted fare) # days: SEK "
+   ]
+  },
+  "stockholm/g30": {
+   "labels": [
+    "days: SEK # (adult fare); SEK # (discounted fare) # days: SEK "
+   ]
+  },
+  "stockholm/air.Arlanda": {
+   "labels": [
+    "fee: SEK "
+   ]
+  },
+  "tallinn/tap.price": {
+   "labels": [
+    "ticket* – €"
+   ]
+  },
+  "tallinn/tap.cap": {
+   "labels": [
+    "ticket* – €# #-day ticket – €",
+    "ticket (€"
+   ]
+  },
+  "tallinn/g1": {
+   "labels": [
+    "ticket* – €# #-day ticket – €",
+    "ticket (€"
+   ]
+  },
+  "tallinn/g3": {
+   "labels": [
+    "€#.# #-day ticket – €"
+   ]
+  },
+  "tallinn/g5": {
+   "labels": [
+    "ticket – €# #-day ticket – €"
+   ]
+  },
+  "tallinn/g30": {
+   "labels": [
+    "# day ticket – €"
+   ]
+  },
+  "tallinn/air.Lennart Meri": {
+   "labels": [
+    "ticket* – €"
+   ]
+  },
+  "tirana/s": {
+   "labels": [
+    "trip is "
+   ]
+  },
+  "tirana/m": {
+   "labels": []
+  },
+  "tirana/air.Rinas Express": {
+   "labels": [
+    "Hour Price : "
+   ]
+  },
+  "vaduz/s": {
+   "labels": [
+    "#.&ndash; # Zone CHF ",
+    "Zones CHF #.&ndash; CHF #.&ndash; CHF "
+   ]
+  },
+  "vaduz/st": {
+   "labels": [
+    "#.&ndash; # Zone CHF #.&ndash; CHF ",
+    "#.&ndash; CHF #.&ndash; CHF #.&ndash; CHF ",
+    "#.&ndash; CHF #.&ndash; CHF #.&ndash; # Zones and more CHF ",
+    "fare is CHF "
+   ]
+  },
+  "vaduz/g": {
+   "labels": [
+    "#.&ndash; # Zone CHF #.&ndash; CHF ",
+    "#.&ndash; CHF #.&ndash; CHF #.&ndash; CHF ",
+    "#.&ndash; CHF #.&ndash; CHF #.&ndash; # Zones and more CHF ",
+    "fare is CHF "
+   ]
+  },
+  "vaduz/gt": {
+   "labels": [
+    "#.&ndash; CHF #.&ndash; CHF #.&ndash; # Zones and more CHF #.&ndash; CHF "
+   ]
+  },
+  "vaduz/m": {
+   "labels": [
+    "Month # Zone CHF ",
+    "#.&ndash; CHF #.&ndash; # Zones CHF #.&ndash; CHF "
+   ]
+  },
+  "vaduz/mt": {
+   "labels": [
+    "Zones CHF #.&ndash; CHF #.&ndash; # Zones and more CHF "
+   ]
+  },
+  "valletta/tap.price": {
+   "labels": [
+    "fare of €",
+    "(Winter) €"
+   ]
+  },
+  "valletta/c12": {
+   "labels": [
+    "Travel Cards €",
+    "card costs €"
+   ]
+  },
+  "valletta/f4": {
+   "labels": [
+    "Started From €",
+    "Offers €"
+   ]
+  },
+  "valletta/e7": {
+   "labels": [
+    "and costs €"
+   ]
+  },
+  "valletta/f7": {
+   "labels": [
+    "Days # days Unlimited Travel – Non-shareable Available through: Sales Offices Ticket Machines Retail Outlets tallinja app Get Started €",
+    "Services €"
+   ]
+  },
+  "valletta/air.Bus X4": {
+   "labels": [
+    "fare of €",
+    "(Winter) €"
+   ]
+  },
+  "valletta/air.TD direct routes": {
+   "labels": [
+    "Routes (N) €",
+    "Services (S) €",
+    "Routes (TD) €"
+   ]
+  },
+  "vienna/s": {
+   "why": "absent"
+  },
+  "vienna/h24": {
+   "why": "refused"
+  },
+  "vienna/g7": {
+   "labels": [
+    "non-transferable): Valid from the time of validation for seven consecutive calendar days: € "
+   ]
+  },
+  "vienna/g31": {
+   "why": "refused"
+  },
+  "vienna/air.Schwechat, train": {
+   "labels": [
+    "Adults: €",
+    "Railjet costs €"
+   ]
+  },
+  "vienna/air.Schwechat, CAT": {
+   "labels": [
+    "Fixed price €",
+    "discounted, €"
+   ]
+  },
+  "vilnius/tap.price": {
+   "labels": [
+    "bilietą už ",
+    "kaina – "
+   ]
+  },
+  "vilnius/m30": {
+   "labels": [
+    "price # min ",
+    "day Ticket price "
+   ]
+  },
+  "vilnius/m60": {
+   "labels": [
+    "price # min #,# € # min "
+   ]
+  },
+  "vilnius/g1": {
+   "labels": [
+    "price # day "
+   ]
+  },
+  "vilnius/g3": {
+   "labels": [
+    "price # day #,# € # days "
+   ]
+  },
+  "vilnius/g30": {
+   "labels": [
+    "price # days Full "
+   ]
+  },
+  "vilnius/air.Vilnius, bus": {
+   "labels": [
+    "price # min #,# € # min "
+   ]
+  },
+  "vilnius/air.Vilnius, train": {
+   "labels": [
+    "Station costs €"
+   ]
+  },
+  "warsaw/m75": {
+   "labels": [
+    "nie obowiązuje na parkingach Park&Ride (P+R) ważny w strefie # bilet normalny "
+   ]
+  },
+  "warsaw/m20": {
+   "labels": [
+    "skasowania nie obowiązuje na parkingach Park&Ride (P+R) ważny w strefie #+# bilet normalny "
+   ]
+  },
+  "warsaw/h24": {
+   "labels": [
+    "liniami w ciągu # godzin od momentu skasowania biletu obowiązuje na parkingach Park&Ride (P+R) ważny w strefie # bilet normalny "
+   ]
+  },
+  "warsaw/h72": {
+   "labels": [
+    "przejazdów w ciągu # godzin od momentu skasowania biletu obowiązuje na parkingach Park&Ride (P+R) ważny w strefie # bilet normalny "
+   ]
+  },
+  "warsaw/we": {
+   "labels": [
+    "poniedziałek obowiązuje na parkingach Park&Ride (P+R) ważny w strefie #+# bilet normalny "
+   ]
+  },
+  "warsaw/g30": {
+   "labels": [
+    "ZTM-KM-WKD . Bilety #-dniowe Ukryj Bilety #-dniowe Pokaż Bilety #-dniowe Bilet Imienny strefa #: normalny "
+   ]
+  },
+  "warsaw/air.Chopin": {
+   "labels": [
+    "nie obowiązuje na parkingach Park&Ride (P+R) ważny w strefie # bilet normalny "
+   ]
+  },
+  "zagreb/m30": {
+   "labels": [
+    "are #,# €. A "
+   ]
+  },
+  "zagreb/m60": {
+   "labels": [
+    "minutes, a "
+   ]
+  },
+  "zagreb/m90": {
+   "labels": [
+    "#minutes cost ",
+    "a #,# € ticket ("
+   ]
+  },
+  "zagreb/g1": {
+   "labels": [
+    "tickets are "
+   ]
+  },
+  "zagreb/g3": {
+   "labels": []
+  },
+  "zagreb/g7": {
+   "labels": []
+  },
+  "zagreb/m": {
+   "labels": []
+  },
+  "zagreb/g30": {
+   "labels": []
+  },
+  "zagreb/air.Bus 290": {
+   "labels": []
+  },
+  "zagreb/air.Pleso shuttle": {
+   "labels": [
+    "(adult): "
+   ]
+  },
+  "zurich/s": {
+   "labels": [
+    "single tickets Adult Child (#–#.# years) / Half-Fare Travelcard Validity in hours #nd class CHF #st class CHF #nd class CHF #st class CHF Local Network ½ #.# #.# #.# #.# #–# Zones # "
+   ]
+  },
+  "zurich/h24": {
+   "labels": [
+    "Fares #h-Tickets Adult Child (#–#.# years) / Half-Fare Travelcard Validity in hours #nd class CHF #st class CHF #nd class CHF #st class CHF Local Network # #.# #.# #.# #.# #–# Zones # "
+   ]
+  },
+  "zurich/m": {
+   "labels": [
+    "network #.# #.# #.# #.# #–# Zones "
+   ]
+  },
+  "zurich/air.Kloten": {
+   "labels": []
+  }
+ },
  "pages": {}
 }
