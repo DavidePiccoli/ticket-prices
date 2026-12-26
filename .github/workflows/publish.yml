@@ -1,0 +1,45 @@
+# At every edit: checks the prices and puts them online, where the app reads them. If something is wrong it stops, and the app keeps the ones it has.
+name: Publish prices
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # also started by "Check prices", when it changes something
+permissions:
+  contents: write # saves data.json and PRICES.md
+  pages: write
+  id-token: write
+concurrency: publish # one at a time
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.online.outputs.page_url }}data.json
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main # the latest edit, even if this run had to wait for the one before
+          fetch-depth: 0 # the descriptions of the edits are read too
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Test the programs
+        run: node --test --test-reporter=dot validate.test.mjs publish.test.mjs
+      - name: Check the prices
+        run: node publish.mjs
+      - name: Save data.json and PRICES.md
+        run: |
+          mkdir site && cp data.json site/
+          git add data.json PRICES.md
+          if git diff --cached --quiet; then exit; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm 'Prices published'
+          git pull -q --no-rebase --no-edit # somebody may have saved another edit in the meantime
+          git push -q
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: online
+        uses: actions/deploy-pages@v5

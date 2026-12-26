@@ -1,0 +1,50 @@
+# Every morning: updates the exchange rates and looks at the official pages. When a price disappears from its page it opens the notice "Prices to check".
+name: Check prices
+on:
+  schedule:
+    - cron: '23 4 * * *' # 5:23 in Italy, 6:23 in summer
+  workflow_dispatch:
+permissions:
+  contents: write # saves rates.json and state.json
+  issues: write # the notice
+  actions: write # starts "Publish prices"
+concurrency: check # one at a time
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Get ready to read PDFs
+        continue-on-error: true # without it only the price lists in PDF stay unread
+        run: which pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+      - name: Test the programs
+        run: node --test --test-reporter=dot rates.test.mjs watch.test.mjs
+      - name: Update the exchange rates
+        run: node rates.mjs
+      - name: Look at the official pages
+        run: node watch.mjs
+      - name: Save and publish
+        if: ${{ !cancelled() }} # the rates are fine even if the pages went wrong
+        run: |
+          git add rates.json state.json
+          if git diff --cached --quiet; then exit; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm 'Daily check'
+          git pull -q --no-rebase --no-edit # somebody may have saved an edit in the meantime
+          git push -q
+          gh workflow run publish.yml
+      - name: Say so if the check has stopped
+        if: failure()
+        run: |
+          title='The price check has stopped'
+          gh issue list --app github-actions --json title --jq '.[].title' | grep -qxF "$title" || gh issue create --title "$title" --assignee "$GITHUB_REPOSITORY_OWNER" \
+            --body "Nobody looked at the official pages today. [Here is what happened]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID). The prices in the app stay as they were."
