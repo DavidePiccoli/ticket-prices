@@ -149,6 +149,11 @@ test('approximate, free or worked-out prices can be followed through the words o
   for(const t of['T-Month: 30.50?','T-Month: 300?','Extra-T-Month: 30?'])assert.equal(passes({price:30,watch:{text:['T-Month: 30']}},[page(t)]).state.prices['rome/x'].why,'absent',t);
   assert.deepEqual(followed(passes({price:5.5,about:1,watch:'https://a.it/app'},[page('Train €5.50')])),['rome/x'],'approximate, but the page has it');
 });
+test('when the price depends on the day, one text or the other will do',()=>{
+  const changed=(...days)=>names(passes({price:4,watch:{text:['Adult 4,00 EUR | Adult 3,00 EUR','28 km']}},days.map(n=>({'https://a.it/app':`07:46 28 km Adult ${n} EUR`}))).changed);
+  assert.deepEqual(changed('4,00','3,00','3,00'),[],'a Friday and the weekend');
+  assert.deepEqual(changed('4,00','4,20','4,20'),['X']);
+});
 
 test('a page that may stay old is watched, but a person is still asked to have a look every three months',()=>{
   const on=today=>compare(one({price:1.5,watch:{url:'https://b.it/news',remind:1}}),NEW,new Map([['https://a.it/app',whole('Welcome')],['https://b.it/news',whole('Single €1.50')]]),today);

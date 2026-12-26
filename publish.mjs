@@ -16,7 +16,7 @@ const cell=s=>s.replaceAll('|','\\|'), link=(text,url)=>`[${text}](${url.replace
 
 // what the daily check says about a price, see watch.mjs
 function followed(x,memory){
-  const{url,text,remind}=target(x), elsewhere=url!==x.url, page=elsewhere?link('this page',url):'the page', words=text&&`“${cell(text.join('”, “'))}”`;
+  const{url,text,remind}=target(x), elsewhere=url!==x.url, page=elsewhere?link('this page',url):'the page', words=text&&`“${cell(text.join('”, “').replaceAll(' | ','” or “'))}”`;
   if(!memory)return'Not yet';
   if(memory.since)return`To check: missing since ${day(memory.since)}`;
   if(memory.labels&&words)return remind?`In part: ${page} still says ${words}, but it may be out of date`:`✓ ${page} still says ${words}`;

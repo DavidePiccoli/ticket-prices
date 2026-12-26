@@ -104,6 +104,8 @@ test('where the check looks for some words instead of the price, the list says w
   assert.match(t,/\| BIT \|.*\| ✓ the page still says “Base rate € 1,21”, “a\\\|b” \|/);
   assert.match(t,/\| Roma 24h \|.*\| ✓ \[this page\]\(https:\/\/www\.trenitalia\.com\/single\) still says “Adult €1\.50” \|/);
   assert.match(t,/2 prices out of 2/);
+  c.items[0].watch.text=['Adult €4 | Adult €3'];
+  assert.match(rows(c),/\| BIT \|.*\| ✓ the page still says “Adult €4” or “Adult €3” \|/);
   c.items[0].watch.remind=c.items[1].watch.remind=1;
   assert.match(rows(c),/\| Roma 24h \|.*\| In part: \[this page\]\(https:\/\/www\.trenitalia\.com\/single\) still says “Adult €1\.50”, but it may be out of date \|/);
 });

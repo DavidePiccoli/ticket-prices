@@ -19,7 +19,7 @@ const span=v=>typeof v==='number'?whole(v):oneOf('week','month','weekend')(v);
 const sentence=v=>!Array.isArray(v)||v.length!==3?'must be made like this: ["text", "https://…", "text of the link"]':text(v[0])||link(v[1])||text(v[2]);
 const extra=v=>Array.isArray(v)&&v.length===1?text(v[0]):sentence(v);
 // what the daily check reads, when it isn't the price on the page the app opens
-const words=v=>Array.isArray(v)&&v.length&&!v.some(text)?'':'must be a list of texts: ["…", "…"]';
+const words=v=>Array.isArray(v)&&v.length&&!v.some(t=>typeof t!=='string'||t.split(' | ').some(text))?'':'must be a list of texts: ["…", "…"]';
 const block=v=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length>0;
 const inside=(rules,v)=>{for(const k in v){const wrong=rules[k]?.(v[k])??'isn’t a field I know';if(wrong)return`: "${k}" ${wrong}`}return''};
 const watch=v=>typeof v==='string'?link(v):block(v)?inside({url:link,link:text,text:words,remind:flag},v):'must be an address, or a block like this: {"url": "https://…", "link": "words in the link to follow", "text": ["words to look for"]}';

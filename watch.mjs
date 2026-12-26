@@ -152,7 +152,7 @@ const valid=(p,today)=>{if(!Array.isArray(p))return[p];const days=daysBetween(p[
 const keyOf=t=>t.link?`${t.url} → ${t.link}`:t.url;
 const followable=x=>x.watch||!x.about&&x.price!==0; // an approximate or free one only if somebody has said what to look for
 const phrase=(text,s)=>{const t=plain(text).replaceAll('"',''), w=plain(s);for(let i=t.indexOf(w);i>=0;i=t.indexOf(w,i+1))if(!/[\p{L}\d-]$/u.test(t.slice(0,i))&&!(/\d$/.test(w)&&/^[.,]?\d/.test(t.slice(i+w.length))))return true;return false};
-const findIn=(text,x,c,today)=>{const words=target(x).text;return words?{there:words.every(w=>phrase(text,w))}:(where=>({where,there:where.size>0}))(new Set(valid(x.price,today).flatMap(n=>places(text,n,c.cur))))};
+const findIn=(text,x,c,today)=>{const words=target(x).text;return words?{there:words.every(w=>w.split(' | ').some(one=>phrase(text,one)))}:(where=>({where,there:where.size>0}))(new Set(valid(x.price,today).flatMap(n=>places(text,n,c.cur))))};
 
 export function toRead({cities},today){
   const pages=new Map, add=(u,w,test)=>{const p=pages.get(u)??pages.set(u,new Map).get(u);if(w||test||!p.size)p.set(w,[...p.get(w)??[],...test?[test]:[]])};

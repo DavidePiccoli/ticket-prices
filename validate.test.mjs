@@ -120,9 +120,9 @@ test('a city may have no other names',()=>{
 // ---------------------------------------------------------------- where the daily check looks
 test('a price can say which page the daily check reads, which link on it to follow and which words to look for',()=>{
   const ok=watch=>assert.deepEqual(edited(c=>{c.items[0].watch=watch;c.air=[{name:'Ciampino',price:1.5,note:'Bus.',url:'https://a.it/air',go:'Stops',watch}]}).errors,[],JSON.stringify(watch));
-  ok('https://a.it/fares');ok({url:'https://a.it/fares'});ok({link:'Price list'});ok({url:'https://a.it/fares',link:'Price list',text:['1,21','0,227'],remind:1});
+  ok('https://a.it/fares');ok({url:'https://a.it/fares'});ok({link:'Price list'});ok({url:'https://a.it/fares',link:'Price list',text:['1,21','0,227'],remind:1});ok({text:['€4 | €3']});
   const no=(watch,...parts)=>refused(edited(c=>{c.items[0].watch=watch}),/BIT.*"watch"/,...parts);
-  no('a.it/fares',/https/);no({},/address/);no([],/address/);no({url:'a.it'},/"url".*https/);no({link:''},/"link"/);no({text:'free'},/"text".*list/);no({text:[]},/"text"/);no({words:['free']},/"words"/);no({remind:true},/"remind".*1/);
+  no('a.it/fares',/https/);no({},/address/);no([],/address/);no({url:'a.it'},/"url".*https/);no({link:''},/"link"/);no({text:'free'},/"text".*list/);no({text:[]},/"text"/);no({text:['€4 | ']},/"text"/);no({words:['free']},/"words"/);no({remind:true},/"remind".*1/);
 });
 test('the card can have a page for each of its prices',()=>{
   const tap={price:1.5,cap:8.5,note:'Tap.',url:'https://a.it/tap'}, card=watch=>edited(c=>{c.tap={...tap,watch}});

@@ -263,7 +263,7 @@ Last checked: 23 December 2026 · [edit](https://github.com/DavidePiccoli/ticket
 | Slovenia pass, 1 day | €18 | [open](https://www.lpp.si/vozovnica-slovenija/) | ✓ |
 | Slovenia pass, 7 days | €36 | [open](https://www.lpp.si/vozovnica-slovenija/) | ✓ |
 | Monthly pass, zone 1 | €37 | [open](https://www.lpp.si/en/public-transport/price-list/) | ✓ |
-| Brnik | €4 | [open](https://www.lju-airport.si/en/transport/bus/) | No: that amount isn’t on [this page](https://arriva.si/en/passenger-transport/price-list/) |
+| Brnik | €4 | [open](https://www.lju-airport.si/en/transport/bus/) | No: the words “Hide full route 4,00 EUR” or “Hide full route 3,00 EUR” aren’t on [this page](https://arriva.si/en/timetables/?departure=Brnik%2Fairport+Ljubljana&departure_id=165195&departure=Brnik%2Fairport+Ljubljana&destination=Ljubljana+AP&destination_id=138922) |
 
 ## London
 

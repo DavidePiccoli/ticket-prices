@@ -61,7 +61,7 @@ The list says why next to each one. This is what you can do:
 
 1. The first one reads another page.
 2. The second one follows the link with those words. It's useful for price lists in PDF, whose address changes every time.
-3. The third one looks for those words instead of the price. It's useful when the page shows how a price is made up, or only a ticket whose price always changes on the same day as this one.
+3. The third one looks for those words instead of the price. It's useful when the page shows how a price is made up, or only a ticket whose price always changes on the same day as this one. If the price depends on the day, write both texts with a bar between them, `"Adult 4,00 EUR | Adult 3,00 EUR"`: one of the two is enough.
 4. The fourth one is for a page that may be out of date, and asks you to have a look every three months.
 
 Choose a page that the company keeps up to date, like a price list. News, press releases and files with a date in their name never change: the program would go on saying that everything is fine. If there's nothing else, use them with `"remind": 1`.

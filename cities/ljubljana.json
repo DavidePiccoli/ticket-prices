@@ -61,9 +61,9 @@
     {
       "name": "Brnik",
       "price": 4,
-      "note": "Regular bus to the main station, few departures in the evening. A little cheaper at weekends and on public holidays. Shared shuttles cost more.",
+      "note": "Regular bus to the main station: €3 at weekends and on public holidays. Few departures in the evening. Shared shuttles cost more.",
       "url": "https://www.lju-airport.si/en/transport/bus/",
-      "watch": {"url": "https://arriva.si/en/passenger-transport/price-list/", "link": "Price list for transports in public intercity line traffic"},
+      "watch": {"url": "https://arriva.si/en/timetables/?departure=Brnik%2Fairport+Ljubljana&departure_id=165195&departure=Brnik%2Fairport+Ljubljana&destination=Ljubljana+AP&destination_id=138922", "text": ["Hide full route 4,00 EUR | Hide full route 3,00 EUR"]},
       "go": "Airport bus"
     }
   ]
