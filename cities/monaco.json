@@ -1,0 +1,71 @@
+{
+  "name": "Monaco",
+  "country": "Principality of Monaco",
+  "alias": "Monte Carlo Montecarlo",
+  "checked": "2026-12-23",
+  "ride": "One ride: a trip on CAM buses.",
+  "where": "On board, your contactless card is all you need. The Monapass app has the 24-hour pass and the 10-ride ticket: you scan a QR code every time you board, so you need an internet connection.",
+  "app": {
+    "name": "Monapass",
+    "ios": 1542802881,
+    "android": "group.flowbird.monaco",
+    "web": "https://www.cam.mc/index.php/en/a-la-une-fr/monapass"
+  },
+  "tap": {
+    "price": 1.50,
+    "cap": 5.50,
+    "week": 15,
+    "month": 22,
+    "url": "https://www.cam.mc/en/commuting",
+    "watch": {"week": "https://www.cam.mc/en/regular%20routes", "month": "https://www.cam.mc/en/regular%20routes"},
+    "note": "Tap your card on the reader as you board. One card per person, and always the same one."
+  },
+  "items": [
+    {
+      "id": "c10",
+      "kind": "ticket",
+      "name": "10-ride ticket",
+      "price": 10,
+      "rides": 10,
+      "note": "Only in the Monapass app.",
+      "url": "https://www.cam.mc/en/commuting"
+    },
+    {
+      "id": "s",
+      "kind": "ticket",
+      "name": "Ticket on board",
+      "price": 2,
+      "rides": 1,
+      "note": "In cash, from the driver.",
+      "url": "https://www.cam.mc/en/commuting"
+    },
+    {
+      "id": "h24",
+      "kind": "day",
+      "name": "24-hour pass",
+      "price": 5.50,
+      "span": 1,
+      "note": "Only in the Monapass app.",
+      "url": "https://www.cam.mc/en/commuting"
+    }
+  ],
+  "air": [
+    {
+      "name": "Nice, bus 80",
+      "price": 21.40,
+      "note": "Direct from the airport, online or by card on board. From the driver, the ticket costs €21.80.",
+      "url": "https://zou.maregionsud.fr/en/timetable-sheets/express",
+      "watch": {"link": "Ligne 80"},
+      "go": "Times and stops"
+    },
+    {
+      "name": "Nice, train",
+      "price": 7,
+      "about": 1,
+      "note": "Regional train, half an hour. Nice Saint-Augustin station is a 10-minute walk from Terminal 1.",
+      "url": "https://www.sncf-connect.com/en-en/train/route/nice/monaco",
+      "watch": {"url": "https://www.visitmonaco.com/en/faq", "text": ["€6.90"], "remind": 1},
+      "go": "Times and tickets"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "name": "Barcelona",
+  "country": "Spain",
+  "alias": "Barcellona Catalonia",
+  "checked": "2026-12-26",
+  "ride": "One ride: a trip by metro, bus or tram. With the T-casual, transfers within 75 minutes are included.",
+  "where": "In the TMB App, which turns your phone into a T-mobilitat card, or at the metro ticket machines.",
+  "app": {
+    "name": "TMB App",
+    "ios": 387847254,
+    "android": "com.geomobile.tmbmobile",
+    "web": "https://www.tmb.cat/en/barcelona-fares-metro-bus"
+  },
+  "items": [
+    {
+      "id": "s",
+      "kind": "ticket",
+      "name": "Single ticket",
+      "price": [2.90, "2027-01-01", 3],
+      "rides": 1,
+      "note": "No transfers between metro and bus. On TMB buses you can also pay for it by tapping your contactless card.",
+      "url": "https://www.tmb.cat/en/barcelona-fares-metro-bus/transport-ticket-fares"
+    },
+    {
+      "id": "tc",
+      "kind": "ticket",
+      "name": "T-casual, 10 trips",
+      "price": [13, "2027-01-01", 13.60],
+      "rides": 10,
+      "note": "For one person only, transfers included. Not valid on the airport metro.",
+      "url": "https://www.tmb.cat/en/barcelona-fares-metro-bus/transport-ticket-fares"
+    },
+    {
+      "id": "h1",
+      "kind": "day",
+      "name": "Hola Barcelona 24 hours",
+      "price": 12.50,
+      "span": 1,
+      "note": "Airport metro included. It costs less online.",
+      "url": "https://www.tmb.cat/en/barcelona-fares-metro-bus/transport-ticket-fares",
+      "watch": "https://www.holabarcelona.com/tickets/hola-bcn-barcelona-travel-card",
+      "shop": "Where to buy"
+    },
+    {
+      "id": "h2",
+      "kind": "day",
+      "name": "Hola Barcelona 48 hours",
+      "price": 18.70,
+      "span": 2,
+      "note": "Airport metro included. It costs less online.",
+      "url": "https://www.tmb.cat/en/barcelona-fares-metro-bus/transport-ticket-fares",
+      "watch": {"url": "https://www.holabarcelona.com/tickets/hola-bcn-barcelona-travel-card", "text": ["€12.50"]},
+      "shop": "Where to buy"
+    },
+    {
+      "id": "h3",
+      "kind": "day",
+      "name": "Hola Barcelona 72 hours",
+      "price": 27.30,
+      "span": 3,
+      "note": "Airport metro included. It costs less online.",
+      "url": "https://www.tmb.cat/en/barcelona-fares-metro-bus/transport-ticket-fares",
+      "watch": {"url": "https://www.holabarcelona.com/tickets/hola-bcn-barcelona-travel-card", "text": ["€12.50"]},
+      "shop": "Where to buy"
+    },
+    {
+      "id": "h4",
+      "kind": "day",
+      "name": "Hola Barcelona 96 hours",
+      "price": 35.60,
+      "span": 4,
+      "note": "Airport metro included. It costs less online.",
+      "url": "https://www.tmb.cat/en/barcelona-fares-metro-bus/transport-ticket-fares",
+      "watch": {"url": "https://www.holabarcelona.com/tickets/hola-bcn-barcelona-travel-card", "text": ["€12.50"]},
+      "shop": "Where to buy"
+    },
+    {
+      "id": "h5",
+      "kind": "day",
+      "name": "Hola Barcelona 120 hours",
+      "price": 43.60,
+      "span": 5,
+      "note": "Airport metro included. It costs less online.",
+      "url": "https://www.tmb.cat/en/barcelona-fares-metro-bus/transport-ticket-fares",
+      "watch": {"url": "https://www.holabarcelona.com/tickets/hola-bcn-barcelona-travel-card", "text": ["€12.50"]},
+      "shop": "Where to buy"
+    },
+    {
+      "id": "tu",
+      "kind": "pass",
+      "name": "T-usual, 30 days",
+      "price": [22.80, "2027-01-01", 23.80],
+      "span": 30,
+      "personal": 1,
+      "note": "Unlimited travel for one person. It's issued in your name: you need an ID document.",
+      "url": "https://www.tmb.cat/en/barcelona-fares-metro-bus/transport-ticket-fares"
+    }
+  ],
+  "doubt": "The 2027 prices for Hola Barcelona aren't out yet: these are the 2026 ones.",
+  "air": [
+    {
+      "name": "El Prat",
+      "price": [5.90, "2027-01-01", 6.15],
+      "note": "Metro L9 Sud, with its own special ticket. On the R2 train and bus 46, you can use the T-casual instead.",
+      "url": "https://www.tmb.cat/en/barcelona-fares-metro-bus/transport-ticket-fares",
+      "go": "Airport ticket"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "name": "Paris",
+  "country": "France",
+  "alias": "Parigi",
+  "checked": "2026-12-26",
+  "ride": "One ride: a trip by metro, train and RER, with its transfers. Buses and trams have a separate ticket.",
+  "where": "In the Île-de-France Mobilités app, which turns your phone into a transport card, or at ticket machines on a Navigo Easy card. Bank cards don't work at the gates.",
+  "app": {
+    "name": "Île-de-France Mobilités",
+    "ios": 484527651,
+    "android": "com.applidium.vianavigo",
+    "web": "https://www.iledefrance-mobilites.fr/en/tarifs-titres-de-transport-en-commun"
+  },
+  "items": [
+    {
+      "id": "s",
+      "kind": "ticket",
+      "name": "Métro-Train-RER ticket",
+      "price": [2.55, "2027-01-01", 2.60],
+      "rides": 1,
+      "note": "The whole region, including Versailles. Airports not included.",
+      "url": "https://www.iledefrance-mobilites.fr/en/titres-et-tarifs/detail/ticket-metro-train-rer",
+      "watch": "https://tabular-api.data.gouv.fr/api/resources/8325bba7-6ff5-44b0-b410-0cafc87da43e/data/?page_size=50"
+    },
+    {
+      "id": "b",
+      "kind": "ticket",
+      "name": "Bus-Tram ticket",
+      "price": [2.05, "2027-01-01", 2.10],
+      "note": "Buses and trams only, transfers between them included.",
+      "url": "https://www.iledefrance-mobilites.fr/en/tarifs-titres-de-transport-en-commun",
+      "watch": "https://tabular-api.data.gouv.fr/api/resources/8325bba7-6ff5-44b0-b410-0cafc87da43e/data/?page_size=50"
+    },
+    {
+      "id": "j",
+      "kind": "day",
+      "name": "Navigo Jour",
+      "price": [12.30, "2027-01-01", 12.60],
+      "span": 1,
+      "note": "Midnight to midnight across the whole region. Airports not included.",
+      "url": "https://www.iledefrance-mobilites.fr/en/tarifs-titres-de-transport-en-commun",
+      "watch": "https://tabular-api.data.gouv.fr/api/resources/8325bba7-6ff5-44b0-b410-0cafc87da43e/data/?page_size=50"
+    },
+    {
+      "id": "w",
+      "kind": "pass",
+      "name": "Navigo Semaine",
+      "price": [32.40, "2027-01-01", 33.40],
+      "span": "week",
+      "personal": 1,
+      "note": "Monday to Sunday, airports included. You need a personal Navigo card.",
+      "url": "https://www.ratp.fr/en/titres-et-tarifs/weekly-navigo-travel-passes",
+      "watch": "https://tabular-api.data.gouv.fr/api/resources/8325bba7-6ff5-44b0-b410-0cafc87da43e/data/?page_size=50"
+    },
+    {
+      "id": "m",
+      "kind": "pass",
+      "name": "Navigo Mois",
+      "price": [90.80, "2027-01-01", 93.40],
+      "span": "month",
+      "personal": 1,
+      "note": "Calendar month, airports included. You need a personal Navigo card.",
+      "url": "https://www.iledefrance-mobilites.fr/en/tarifs-titres-de-transport-en-commun",
+      "watch": "https://tabular-api.data.gouv.fr/api/resources/8325bba7-6ff5-44b0-b410-0cafc87da43e/data/?page_size=50"
+    }
+  ],
+  "air": [
+    {
+      "name": "Charles de Gaulle",
+      "price": [14, "2027-01-01", 14.90],
+      "note": "RER B, with the airport ticket. The normal one isn't valid.",
+      "url": "https://www.iledefrance-mobilites.fr/en/tarifs-titres-de-transport-en-commun",
+      "watch": "https://tabular-api.data.gouv.fr/api/resources/8325bba7-6ff5-44b0-b410-0cafc87da43e/data/?page_size=50",
+      "go": "Airport ticket"
+    },
+    {
+      "name": "Orly",
+      "price": [14, "2027-01-01", 14.90],
+      "note": "Metro line 14, with the same airport ticket.",
+      "url": "https://www.iledefrance-mobilites.fr/en/tarifs-titres-de-transport-en-commun",
+      "watch": "https://tabular-api.data.gouv.fr/api/resources/8325bba7-6ff5-44b0-b410-0cafc87da43e/data/?page_size=50",
+      "go": "Airport ticket"
+    }
+  ]
+}

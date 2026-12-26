@@ -1,0 +1,53 @@
+{
+  "name": "Sarajevo",
+  "country": "Bosnia and Herzegovina",
+  "alias": "",
+  "checked": "2026-12-26",
+  "cur": "BAM",
+  "ride": "One ride: a trip by tram, trolleybus or bus.",
+  "where": "At kiosks near the stops, or in the Javni prevoz KS app.",
+  "app": {
+    "name": "Javni prevoz KS",
+    "ios": 1642530373,
+    "android": "org.msks.ticketsMobileApp",
+    "web": "https://gras.ba/"
+  },
+  "items": [
+    {
+      "id": "s",
+      "kind": "ticket",
+      "name": "Single ticket",
+      "price": 2.20,
+      "rides": 1,
+      "note": "Kiosk price. Validate the ticket as soon as you board.",
+      "url": "https://gras.ba/"
+    },
+    {
+      "id": "g",
+      "kind": "day",
+      "name": "1-day pass",
+      "price": 7.10,
+      "span": 1,
+      "note": "Unlimited travel.",
+      "url": "https://gras.ba/"
+    },
+    {
+      "id": "g10",
+      "kind": "pass",
+      "name": "10-day pass",
+      "price": 50,
+      "span": 10,
+      "note": "Unlimited travel.",
+      "url": "https://gras.ba/"
+    }
+  ],
+  "air": [
+    {
+      "name": "Airport bus",
+      "price": 5,
+      "note": "From the airport to the old town. A return ticket costs 8 KM.",
+      "url": "https://www.visitsarajevo.ba/arriving-to-sarajevo/",
+      "go": "How to get there"
+    }
+  ]
+}

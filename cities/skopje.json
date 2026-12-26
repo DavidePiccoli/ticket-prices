@@ -1,0 +1,67 @@
+{
+  "name": "Skopje",
+  "country": "North Macedonia",
+  "alias": "",
+  "checked": "2026-12-26",
+  "cur": "MKD",
+  "ride": "One ride: a bus trip.",
+  "where": "In the SkopjeBus app, which replaces the old Skopska one, or with a transport card. Paying cash on board costs more.",
+  "app": {
+    "name": "SkopjeBus",
+    "ios": 6478974997,
+    "android": "com.modeshift.jsp",
+    "web": "https://skopjebus.mk/en/"
+  },
+  "items": [
+    {
+      "id": "s",
+      "kind": "ticket",
+      "name": "Single ride with app or card",
+      "price": 35,
+      "rides": 1,
+      "note": "Validate it as you board.",
+      "url": "https://skopjebus.mk/en/price-list/",
+      "watch": {"link": "OPEN PRICE LIST"}
+    },
+    {
+      "id": "c",
+      "kind": "ticket",
+      "name": "Single ride in cash",
+      "price": 50,
+      "rides": 1,
+      "note": "You pay the driver.",
+      "url": "https://skopjebus.mk/en/price-list/",
+      "watch": {"link": "OPEN PRICE LIST"}
+    },
+    {
+      "id": "g",
+      "kind": "day",
+      "name": "1-day pass",
+      "price": 120,
+      "span": 1,
+      "note": "Unlimited travel.",
+      "url": "https://skopjebus.mk/en/price-list/",
+      "watch": {"link": "OPEN PRICE LIST"}
+    },
+    {
+      "id": "m",
+      "kind": "pass",
+      "name": "Monthly urban pass",
+      "price": 1400,
+      "span": "month",
+      "personal": 1,
+      "note": "Urban routes only. With all routes it costs 1,600 den.",
+      "url": "https://skopjebus.mk/en/price-list/",
+      "watch": {"link": "OPEN PRICE LIST"}
+    }
+  ],
+  "air": [
+    {
+      "name": "Airport bus",
+      "price": 199,
+      "note": "To the bus station and the centre, timed to meet flights.",
+      "url": "https://airports.com.mk/en/transports/bus",
+      "go": "How to get there"
+    }
+  ]
+}

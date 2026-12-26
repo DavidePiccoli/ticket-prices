@@ -1,0 +1,47 @@
+{
+  "name": "Podgorica",
+  "country": "Montenegro",
+  "alias": "",
+  "checked": "2026-12-23",
+  "ride": "One ride: up to 90 minutes by bus.",
+  "where": "Tickets are usually bought on board. I couldn't find an official app that sells them.",
+  "items": [
+    {
+      "id": "s",
+      "kind": "ticket",
+      "name": "90-minute ticket",
+      "price": 0.90,
+      "rides": 1,
+      "note": "City buses.",
+      "url": "https://putevi.me/cjenovnik-gradski-prevoz-podgorica/"
+    },
+    {
+      "id": "m",
+      "kind": "pass",
+      "name": "Monthly pass",
+      "price": 30,
+      "span": "month",
+      "note": "Unlimited travel for one month.",
+      "url": "https://putevi.me/cjenovnik-gradski-prevoz-podgorica/"
+    }
+  ],
+  "air": [
+    {
+      "name": "Train",
+      "price": 1.20,
+      "about": 1,
+      "note": "From the Aerodrom stop, about a kilometre from the terminal. Few trains a day.",
+      "url": "https://zpcg.me/en/red-voznje?start=Aerodrom&finish=Podgorica&date=",
+      "watch": {"url": "https://www.zpcg.me/en/local-transport/prices", "text": ["Bar-Sutomore or vice versa 1.20"]},
+      "go": "Train times"
+    },
+    {
+      "name": "Bus",
+      "price": 3,
+      "about": 1,
+      "note": "To the main bus station, with BTC Zeta, MS Tours or Zejdin. Few departures: check the times first.",
+      "url": "https://montenegroairports.com/en/podgorica-airport/parking-and-transportation/",
+      "go": "Airport transport"
+    }
+  ]
+}

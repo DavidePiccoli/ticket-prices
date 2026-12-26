@@ -1,0 +1,56 @@
+{
+  "name": "London",
+  "country": "United Kingdom",
+  "alias": "England UK Great Britain Londra",
+  "checked": "2026-12-26",
+  "cur": "GBP",
+  "ride": "One ride: a peak-time Tube trip in zone 1. Buses cost less.",
+  "where": "There's nothing to buy: tap your contactless card or phone when you enter and leave the Tube, and only when you get on a bus.",
+  "app": {
+    "name": "TfL Go",
+    "ios": 1419541638,
+    "android": "uk.gov.tfl.gotfl",
+    "web": "https://tfl.gov.uk/how-to-pay/pay-as-you-go/fare-capping",
+    "infoOnly": 1,
+    "does": "routes, times and checking your card spending"
+  },
+  "tap": {
+    "price": 3.10,
+    "cap": 8.90,
+    "week": 44.70,
+    "url": "https://tfl.gov.uk/how-to-pay/pay-as-you-go/fare-capping",
+    "watch": {"price": "https://api.tfl.gov.uk/Stoppoint/940GZZLUCHX/FareTo/940GZZLUBST", "cap": "https://content.tfl.gov.uk/adult-fares.pdf", "week": "https://content.tfl.gov.uk/adult-fares.pdf"},
+    "note": "Zones 1-2, Tube and buses together. Off-peak, a ride costs £3."
+  },
+  "items": [
+    {
+      "id": "bus",
+      "kind": "ticket",
+      "name": "Buses and trams only",
+      "price": 1.85,
+      "note": "Free transfers for an hour. Never more than £5.55 a day.",
+      "url": "https://tfl.gov.uk/how-to-pay/check-travel-costs/bus-and-tram-fares",
+      "watch": {"url": "https://api.tfl.gov.uk/Journey/JourneyResults/940GZZLUCHX/to/940GZZLUSPU?mode=bus", "text": ["totalCost:185"]},
+      "shop": "How it works"
+    }
+  ],
+  "doubt": "London fares usually change in March.",
+  "air": [
+    {
+      "name": "Heathrow, Tube",
+      "price": 5.90,
+      "note": "Piccadilly line, about an hour to the centre. Tap the same card.",
+      "url": "https://content.tfl.gov.uk/adult-fares.pdf",
+      "watch": "https://api.tfl.gov.uk/Stoppoint/940GZZLUHRC/FareTo/940GZZLUKSX",
+      "go": "Official fares"
+    },
+    {
+      "name": "Heathrow, Elizabeth line",
+      "price": 15.50,
+      "note": "Faster, and easier with luggage. Tap the same card.",
+      "url": "https://content.tfl.gov.uk/adult-fares.pdf",
+      "watch": "https://api.tfl.gov.uk/Stoppoint/910GHTRWAPT/FareTo/910GTOTCTRD",
+      "go": "Official fares"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "name": "Bratislava",
+  "country": "Slovakia",
+  "alias": "",
+  "checked": "2026-12-26",
+  "ride": "One ride: up to 30 minutes within the city, transfers included.",
+  "where": "With a contactless card right on board: 30 minutes, 60 minutes or 24 hours. Or in the IDS BK app, at the same price.",
+  "app": {
+    "name": "IDS BK",
+    "ios": 1360894243,
+    "android": "com.casperise.urbi.online.bid",
+    "web": "https://www.idsbk.sk/en/app/"
+  },
+  "tap": {
+    "price": 1.09,
+    "cap": 4.85,
+    "url": "https://dpb.sk/sk/sprava/dpb-spustil-novinku-tapni-sa-inovovany-system-na-nakup-cestovnych-listkov-priamo-vo-vozidle",
+    "watch": {"price": "https://www.idsbk.sk/en/ticket-prices/single-tickets/", "cap": "https://www.idsbk.sk/en/ticket-prices/day-tickets/"},
+    "note": "This is the 30-minute ticket, from the TAPni machine on board. The same machine also sells the 60-minute ticket and the 24-hour pass. With the same card you never pay more than the 24-hour pass."
+  },
+  "items": [
+    {
+      "id": "m30",
+      "kind": "ticket",
+      "name": "30-minute paper ticket",
+      "price": 1.20,
+      "rides": 1,
+      "note": "From ticket machines or by text message. With a card or in the app you pay less.",
+      "url": "https://www.idsbk.sk/en/ticket-prices/single-tickets/",
+      "shop": "Official page"
+    },
+    {
+      "id": "m60",
+      "kind": "ticket",
+      "name": "60-minute ticket",
+      "price": 1.60,
+      "note": "By card or in the app. The paper version costs €1.80.",
+      "url": "https://www.idsbk.sk/en/ticket-prices/single-tickets/"
+    },
+    {
+      "id": "h24",
+      "kind": "day",
+      "name": "24-hour pass",
+      "price": 4.85,
+      "span": 1,
+      "note": "By card or in the app. The paper version costs €5.40.",
+      "url": "https://www.idsbk.sk/en/ticket-prices/day-tickets/"
+    },
+    {
+      "id": "h72",
+      "kind": "day",
+      "name": "72-hour pass",
+      "price": 9.68,
+      "span": 3,
+      "note": "In the app. The paper version costs €10.70.",
+      "url": "https://www.idsbk.sk/en/ticket-prices/day-tickets/"
+    },
+    {
+      "id": "g7",
+      "kind": "pass",
+      "name": "7-day pass",
+      "price": 16.20,
+      "span": 7,
+      "note": "Unlimited travel for 168 hours.",
+      "url": "https://www.idsbk.sk/en/ticket-prices/day-tickets/"
+    },
+    {
+      "id": "g30",
+      "kind": "pass",
+      "name": "30-day pass",
+      "price": 40.50,
+      "span": 30,
+      "note": "Zones 100 and 101, which means the whole city.",
+      "url": "https://www.idsbk.sk/listky-ceny/predplatne/",
+      "watch": {"url": "https://www.idsbk.sk/listky-ceny/dokumenty/", "link": "platná od 01.07.2026)"}
+    }
+  ],
+  "air": [
+    {
+      "name": "M. R. Štefánik",
+      "price": 1.60,
+      "note": "Bus 61 to the main railway station. In traffic you'll need the 60-minute ticket.",
+      "url": "https://www.bts.aero/en/parking-and-transport/transport-to-the-airport/",
+      "watch": "https://www.idsbk.sk/en/ticket-prices/single-tickets/",
+      "go": "How to get there"
+    }
+  ]
+}

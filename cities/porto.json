@@ -1,0 +1,93 @@
+{
+  "name": "Porto",
+  "country": "Portugal",
+  "alias": "Oporto",
+  "checked": "2026-12-26",
+  "ride": "One ride: up to 1 hour in two zones, enough for the centre, transfers included.",
+  "where": "At the metro ticket machines, on an Andante card. With the Anda app your phone is your ticket, but only on Android: on iPhone it tops up the card.",
+  "app": {
+    "name": "Anda",
+    "ios": 6480051027,
+    "android": "pt.opt.anda",
+    "web": "https://andante.pt/comprar-a/",
+    "showWhere": 1
+  },
+  "tap": {
+    "price": [2.30, "2027-01-01", 2.40],
+    "cap": 7.75,
+    "url": "https://andante.pt/comprar-a/",
+    "watch": "https://www.metrodoporto.pt/pages/287",
+    "note": "Only on validators with the contactless symbol, and always at the fare for longer trips, Z4."
+  },
+  "items": [
+    {
+      "id": "z2",
+      "kind": "ticket",
+      "name": "Andante Z2",
+      "price": [1.40, "2027-01-01", 1.45],
+      "rides": 1,
+      "note": "Two zones, one hour.",
+      "url": "https://andante.pt/noticias/andante-mantem-o-valor-dos-passes-em-2027/",
+      "watch": "https://www.metrodoporto.pt/pages/287"
+    },
+    {
+      "id": "z3",
+      "kind": "ticket",
+      "name": "Andante Z3",
+      "price": [1.85, "2027-01-01", 1.90],
+      "note": "Three zones, for going beyond the centre.",
+      "url": "https://andante.pt/noticias/andante-mantem-o-valor-dos-passes-em-2027/",
+      "watch": "https://www.metrodoporto.pt/pages/287"
+    },
+    {
+      "id": "h24",
+      "kind": "day",
+      "name": "Andante 24, Z2",
+      "price": [5.35, "2027-01-01", 5.55],
+      "span": 1,
+      "note": "Unlimited travel for 24 hours in two zones.",
+      "url": "https://andante.pt/noticias/andante-mantem-o-valor-dos-passes-em-2027/",
+      "watch": "https://www.metrodoporto.pt/pages/287"
+    },
+    {
+      "id": "t1",
+      "kind": "day",
+      "name": "Andante Tour 1",
+      "price": 7.75,
+      "span": 1,
+      "note": "The whole network for 24 hours, airport included.",
+      "url": "https://www.metrodoporto.pt/pages/287"
+    },
+    {
+      "id": "t3",
+      "kind": "day",
+      "name": "Andante Tour 3",
+      "price": 16.55,
+      "span": 3,
+      "note": "The whole network for 72 hours, airport included.",
+      "url": "https://www.metrodoporto.pt/pages/287"
+    },
+    {
+      "id": "m",
+      "kind": "pass",
+      "name": "Metropolitan monthly pass",
+      "price": 40,
+      "span": "month",
+      "personal": 1,
+      "note": "Calendar month, the whole Porto area. You need the personal photo card.",
+      "url": "https://andante.pt/noticias/andante-mantem-o-valor-dos-passes-em-2027/",
+      "watch": "https://www.stcp.pt/en/tariff"
+    }
+  ],
+  "doubt": "The 2027 prices for Andante Tour aren't out yet: these are the 2026 ones.",
+  "air": [
+    {
+      "name": "Francisco Sá Carneiro",
+      "price": [2.30, "2027-01-01", 2.40],
+      "note": "Metro, line E, with an Andante Z4.",
+      "url": "https://andante.pt/comprar-a/",
+      "watch": "https://www.metrodoporto.pt/pages/287",
+      "go": "Where to buy"
+    }
+  ]
+}

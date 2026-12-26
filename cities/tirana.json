@@ -1,0 +1,42 @@
+{
+  "name": "Tirana",
+  "country": "Albania",
+  "alias": "Tirane",
+  "checked": "2026-12-23",
+  "cur": "ALL",
+  "ride": "One ride: a bus trip. You pay again every time you change.",
+  "where": "You pay the conductor on board, in cash. I couldn't find an app that sells tickets.",
+  "items": [
+    {
+      "id": "s",
+      "kind": "ticket",
+      "name": "Single ride",
+      "price": 40,
+      "rides": 1,
+      "note": "Have coins ready.",
+      "url": "https://tirana.al/uploads/files/Strolling-Tirana-A-sustainable-Mobility-Guide-for-Tirana-2021-08.pdf",
+      "watch": {"remind": 1}
+    },
+    {
+      "id": "m",
+      "kind": "pass",
+      "name": "Monthly pass",
+      "price": 1600,
+      "about": 1,
+      "span": "month",
+      "personal": 1,
+      "note": "All city routes. Price from an official page that isn't recent: check it first.",
+      "url": "https://tirana.al/artikull/keshilli-bashkiak-miratoi-disa-vendime-te-rendesishme-qe-i-vijne-ne-ndihme-shtresave-sociale",
+      "watch": {"text": ["1,600 lekë çmimi standard"], "remind": 1}
+    }
+  ],
+  "air": [
+    {
+      "name": "Rinas Express",
+      "price": 400,
+      "note": "Every hour, day and night, paid in cash.",
+      "url": "https://www.tirana-airport.com/en/transport-and-directions/15/By-Bus",
+      "go": "Airport buses"
+    }
+  ]
+}

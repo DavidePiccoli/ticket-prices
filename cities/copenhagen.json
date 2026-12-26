@@ -1,0 +1,93 @@
+{
+  "name": "Copenhagen",
+  "country": "Denmark",
+  "alias": "København Kobenhavn Copenaghen",
+  "checked": "2026-12-26",
+  "cur": "DKK",
+  "ride": "One ride: two zones, enough for the centre, transfers included.",
+  "where": "In the Rejsebillet app, which has replaced DOT Billetter, or at station ticket machines.",
+  "app": {
+    "name": "Rejsebillet",
+    "ios": 1664432486,
+    "android": "dk.rejsekort.rejsebillet",
+    "web": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass"
+  },
+  "items": [
+    {
+      "id": "s",
+      "kind": "ticket",
+      "name": "Single ticket, 2 zones",
+      "price": 24,
+      "rides": 1,
+      "note": "Metro, trains, buses and boats.",
+      "url": "https://m.dk/en/travel-with-the-metro/tickets/"
+    },
+    {
+      "id": "s3",
+      "kind": "ticket",
+      "name": "Single ticket, 3 zones",
+      "price": 30,
+      "note": "Needed for the airport.",
+      "url": "https://m.dk/en/travel-with-the-metro/tickets/"
+    },
+    {
+      "id": "c1",
+      "kind": "day",
+      "name": "City Pass Small 24 hours",
+      "price": 100,
+      "span": 1,
+      "note": "Zones 1-4, airport included.",
+      "url": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass"
+    },
+    {
+      "id": "c2",
+      "kind": "day",
+      "name": "City Pass Small 48 hours",
+      "price": 160,
+      "span": 2,
+      "note": "Zones 1-4, airport included.",
+      "url": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass"
+    },
+    {
+      "id": "c3",
+      "kind": "day",
+      "name": "City Pass Small 72 hours",
+      "price": 220,
+      "span": 3,
+      "note": "Zones 1-4, airport included.",
+      "url": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass"
+    },
+    {
+      "id": "c4",
+      "kind": "day",
+      "name": "City Pass Small 96 hours",
+      "price": 280,
+      "span": 4,
+      "note": "Zones 1-4, airport included.",
+      "url": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass"
+    },
+    {
+      "id": "c5",
+      "kind": "day",
+      "name": "City Pass Small 120 hours",
+      "price": 340,
+      "span": 5,
+      "note": "Zones 1-4, airport included.",
+      "url": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass"
+    }
+  ],
+  "more": [
+    "With the Rejsekort app you check in and check out, and the same ride costs 22 kr.",
+    "https://m.dk/en/travel-with-the-metro/tickets/",
+    "Metro tickets"
+  ],
+  "air": [
+    {
+      "name": "Kastrup",
+      "price": [30, "2027-01-17", 50],
+      "note": "Metro M2 or train. From 17 January 2027 the single ticket carries a 20 kr surcharge.",
+      "url": "https://m.dk/en/travel-with-the-metro/tickets/",
+      "go": "Metro tickets"
+    }
+  ]
+}

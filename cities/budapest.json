@@ -1,0 +1,88 @@
+{
+  "name": "Budapest",
+  "country": "Hungary",
+  "alias": "",
+  "checked": "2026-12-26",
+  "cur": "HUF",
+  "ride": "One ride: one vehicle only. Changing between metro lines is included, other transfers aren't.",
+  "where": "In the BudapestGO app or at BKK ticket machines. On the metro you can also tap your contactless card at the gate: you pay for a single ticket.",
+  "app": {
+    "name": "BudapestGO",
+    "ios": 916193835,
+    "android": "hu.webvalto.bkkfutar",
+    "web": "https://bkk.hu/en/getbudapestgo/"
+  },
+  "items": [
+    {
+      "id": "s",
+      "kind": "ticket",
+      "name": "Single ticket",
+      "price": 500,
+      "rides": 1,
+      "note": "From the driver it costs 700 Ft.",
+      "url": "https://bkk.hu/en/tickets-and-passes/prices/"
+    },
+    {
+      "id": "c10",
+      "kind": "ticket",
+      "name": "Block of 10 tickets",
+      "price": 4500,
+      "rides": 10,
+      "note": "Ten single tickets, which several people can share.",
+      "url": "https://bkk.hu/en/tickets-and-passes/prices/"
+    },
+    {
+      "id": "m30",
+      "kind": "ticket",
+      "name": "30-minute ticket",
+      "price": 600,
+      "note": "Transfers included.",
+      "url": "https://bkk.hu/en/tickets-and-passes/prices/"
+    },
+    {
+      "id": "m90",
+      "kind": "ticket",
+      "name": "90-minute ticket",
+      "price": 850,
+      "note": "Transfers included.",
+      "url": "https://bkk.hu/en/tickets-and-passes/prices/"
+    },
+    {
+      "id": "h24",
+      "kind": "day",
+      "name": "24-hour pass",
+      "price": 2750,
+      "span": 1,
+      "note": "Unlimited travel. Not valid on the 100E airport bus.",
+      "url": "https://bkk.hu/en/tickets-and-passes/prices/"
+    },
+    {
+      "id": "h72",
+      "kind": "day",
+      "name": "72-hour pass",
+      "price": 5750,
+      "span": 3,
+      "note": "Unlimited travel. Not valid on the 100E airport bus.",
+      "url": "https://bkk.hu/en/tickets-and-passes/prices/"
+    },
+    {
+      "id": "m",
+      "kind": "pass",
+      "name": "Monthly pass",
+      "price": 8950,
+      "span": 30,
+      "personal": 1,
+      "note": "One month from any day you like. It's personal: you need the number of an ID document.",
+      "url": "https://bkk.hu/en/tickets-and-passes/prices/"
+    }
+  ],
+  "air": [
+    {
+      "name": "Ferihegy",
+      "price": 2500,
+      "note": "Bus 100E to Deák Ferenc tér, with its own ticket. With regular tickets, take bus 200E to metro M3.",
+      "url": "https://bkk.hu/en/tickets-and-passes/prices/",
+      "go": "100E ticket"
+    }
+  ]
+}

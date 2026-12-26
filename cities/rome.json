@@ -1,0 +1,116 @@
+{
+  "name": "Rome",
+  "country": "Italy",
+  "alias": "Roma Vatican City",
+  "checked": "2026-12-26",
+  "ride": "One ride: up to 100 minutes, transfers included.",
+  "where": "With a contactless card there's nothing to buy. Other tickets are sold in the Atac app, at ticket machines and at tobacconists.",
+  "app": {
+    "name": "Atac Roma",
+    "ios": 1544302659,
+    "android": "it.roma.atac.mobile",
+    "web": "https://www.atac.roma.it/en/tickets-and-passes/atac-roma-app"
+  },
+  "tap": {
+    "price": 1.50,
+    "cap": 8.50,
+    "per": "in 24 hours",
+    "url": "https://www.atac.roma.it/en/tickets-and-passes/tap-go",
+    "watch": "https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html",
+    "note": "Tap your card or phone on the reader, every time you change too. One card per person, and always the same one: a card and a phone count as two."
+  },
+  "items": [
+    {
+      "id": "bit",
+      "kind": "ticket",
+      "name": "BIT",
+      "price": 1.50,
+      "rides": 1,
+      "note": "100 minutes from first validation. Unlimited buses and trams, metro once only.",
+      "url": "https://www.atac.roma.it/en/tickets-and-passes/bit",
+      "watch": "https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html"
+    },
+    {
+      "id": "r24",
+      "kind": "day",
+      "name": "Roma 24h",
+      "price": 8.50,
+      "span": 1,
+      "note": "Unlimited travel for 24 hours from first validation.",
+      "url": "https://www.atac.roma.it/en/tickets-and-passes/roma24h",
+      "watch": "https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html"
+    },
+    {
+      "id": "r48",
+      "kind": "day",
+      "name": "Roma 48h",
+      "price": 15,
+      "span": 2,
+      "note": "Unlimited travel for 48 hours from first validation.",
+      "url": "https://www.atac.roma.it/en/tickets-and-passes/roma48h",
+      "watch": "https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html"
+    },
+    {
+      "id": "r72",
+      "kind": "day",
+      "name": "Roma 72h",
+      "price": 22,
+      "span": 3,
+      "note": "Unlimited travel for 72 hours from first validation.",
+      "url": "https://www.atac.roma.it/en/tickets-and-passes/roma72h",
+      "watch": "https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html"
+    },
+    {
+      "id": "cis",
+      "kind": "pass",
+      "name": "CIS weekly pass",
+      "price": 29,
+      "span": 7,
+      "note": "7 days, until midnight on the seventh. Sold at ticket offices, ticket machines and authorised shops.",
+      "url": "https://www.atac.roma.it/en/tickets-and-passes/cis",
+      "watch": "https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html",
+      "shop": "Where to buy"
+    },
+    {
+      "id": "mens",
+      "kind": "pass",
+      "name": "Personal monthly pass",
+      "price": 35,
+      "span": "month",
+      "note": "Valid for one calendar month, not 30 days. In the app you need to register.",
+      "url": "https://www.atac.roma.it/en/tickets-and-passes/monthly-roma",
+      "watch": "https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html"
+    },
+    {
+      "id": "ann",
+      "kind": "pass",
+      "name": "Personal annual pass",
+      "price": 250,
+      "note": "365 days from activation. In the app you need to register.",
+      "url": "https://www.atac.roma.it/en/tickets-and-passes/annual-roma",
+      "watch": "https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html"
+    }
+  ],
+  "more": [
+    "Already use MooneyGo, Telepass, TicketAppy, DropTicket, Tabnet, Wetaxi, Urbi or Trenitalia? They sell ATAC tickets too. The same tickets also get you to the Vatican.",
+    "https://www.atac.roma.it/en/tickets-and-passes/bpi%C3%B9",
+    "List on the ATAC site"
+  ],
+  "air": [
+    {
+      "name": "Fiumicino",
+      "price": 14,
+      "note": "Leonardo Express to Termini in 32 minutes. ATAC tickets aren't valid: it has its own ticket.",
+      "url": "https://www.trenitalia.com/en/connections/leonardo-express.html",
+      "go": "Buy on Trenitalia"
+    },
+    {
+      "name": "Ciampino",
+      "price": 1.50,
+      "note": "Bus 520 to metro A, bus 720 to metro B. The BIT and the passes are valid, but not on the FL4 train.",
+      "url": "https://www.adr.it/web/aeroporti-di-roma-en/pax-cia-bus",
+      "watch": "https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html",
+      "go": "Routes and stops"
+    }
+  ]
+}

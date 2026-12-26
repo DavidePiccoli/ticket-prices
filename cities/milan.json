@@ -1,0 +1,107 @@
+{
+  "name": "Milan",
+  "country": "Italy",
+  "alias": "Milano",
+  "checked": "2026-12-26",
+  "ride": "One ride: up to 90 minutes, transfers included.",
+  "where": "With a contactless card there's nothing to buy. Other tickets are sold in the ATM app, at ticket machines and at newsstands.",
+  "app": {
+    "name": "ATM Milano",
+    "ios": 415637297,
+    "android": "it.atm.appmobile",
+    "web": "https://www.atm.it/en/ViaggiaConNoi/Biglietti/Pages/Ticketontheapp.aspx"
+  },
+  "tap": {
+    "price": 2.20,
+    "cap": 7.60,
+    "per": "in 24 hours",
+    "url": "https://www.atm.it/en/ViaggiaConNoi/pagamenti_servizi_digitali/Pages/contactless_cards_metro.aspx",
+    "note": "Tap your card or phone on the reader, and on the metro when you leave too. One card per person, and always the same one. Not valid on S lines."
+  },
+  "items": [
+    {
+      "id": "ord",
+      "kind": "ticket",
+      "name": "Mi1-Mi3 ticket",
+      "price": 2.20,
+      "rides": 1,
+      "note": "90 minutes from first validation, metro and surface transport, with as many transfers as you like.",
+      "url": "https://www.atm.it/en/ViaggiaConNoi/Biglietti/Pages/tickets_milan.aspx"
+    },
+    {
+      "id": "c10",
+      "kind": "ticket",
+      "name": "10-trip carnet",
+      "price": 19.50,
+      "rides": 10,
+      "note": "Ten 90-minute tickets, for one person at a time.",
+      "url": "https://www.atm.it/en/ViaggiaConNoi/Biglietti/Pages/tickets_milan.aspx"
+    },
+    {
+      "id": "g24",
+      "kind": "day",
+      "name": "Day pass",
+      "price": 7.60,
+      "span": 1,
+      "note": "Unlimited travel for 24 hours from first validation.",
+      "url": "https://www.atm.it/en/ViaggiaConNoi/Biglietti/Pages/tickets_milan.aspx"
+    },
+    {
+      "id": "g3",
+      "kind": "day",
+      "name": "3-day pass",
+      "price": 15.50,
+      "span": 3,
+      "note": "Unlimited travel until the end of service on the third day.",
+      "url": "https://www.atm.it/en/ViaggiaConNoi/Biglietti/Pages/tickets_milan.aspx"
+    },
+    {
+      "id": "sett",
+      "kind": "pass",
+      "name": "Weekly pass",
+      "price": 18.50,
+      "span": "week",
+      "note": "Monday to Sunday of the same week. You need the digital card: it's free in the app, with a photo and an Italian tax code (codice fiscale).",
+      "url": "https://www.atm.it/en/ViaggiaConNoi/Abbonamenti/Pages/Tipologie.aspx"
+    },
+    {
+      "id": "mens",
+      "kind": "pass",
+      "name": "Monthly urban pass",
+      "price": 39,
+      "span": "month",
+      "note": "First to last day of the month, only within the city of Milan. You need the transport card. Under 27s: €22.",
+      "url": "https://www.atm.it/en/ViaggiaConNoi/Abbonamenti/Pages/Tipologie.aspx"
+    },
+    {
+      "id": "ann",
+      "kind": "pass",
+      "name": "Annual urban pass",
+      "price": 330,
+      "note": "12 months, only within the city of Milan. You need the transport card. Under 27s: €200.",
+      "url": "https://www.atm.it/en/ViaggiaConNoi/Abbonamenti/Pages/Tipologie.aspx"
+    }
+  ],
+  "more": [
+    "Already use Telepass or Urbi? They sell ATM tickets too, and cover Rome as well.",
+    "https://www.telepass.com/en/consumer/services/public-transport",
+    "Public transport on Telepass"
+  ],
+  "air": [
+    {
+      "name": "Linate",
+      "price": 2.20,
+      "note": "Metro M4 to San Babila in 12 minutes. The Mi1-Mi3 ticket and contactless cards are valid.",
+      "url": "https://www.atm.it/en/ViaggiaConNoi/InfoTraffico/Pages/M4passengerserviceinformation2.aspx",
+      "go": "M4 service times"
+    },
+    {
+      "name": "Malpensa",
+      "price": 15,
+      "note": "Malpensa Express from Milan. ATM tickets aren't valid: it has its own ticket.",
+      "url": "https://www.malpensaexpress.it/en/biglietti/modalita-di-acquisto/acquista-online/",
+      "watch": "https://www.malpensaexpress.it/en/tickets/travel-documents/prices/",
+      "go": "Buy on Malpensa Express"
+    }
+  ]
+}

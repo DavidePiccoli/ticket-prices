@@ -1,0 +1,55 @@
+{
+  "name": "Kyiv",
+  "country": "Ukraine",
+  "alias": "Kiev",
+  "checked": "2026-12-26",
+  "cur": "UAH",
+  "free": {
+    "until": "2027-04-15",
+    "note": "The metro, buses, trams, trolleybuses and the funicular are free for everyone until 15 April 2027. You still pay on minibuses and on the city train.",
+    "url": "https://en.lb.ua/news/2026/12/20/55452_kyiv_make_municipal_transport.html"
+  },
+  "ride": "One ride: a trip on one vehicle only.",
+  "where": "Until 15 April 2027 you don't need a ticket: the metro gates are open. After that, contactless Visa and Mastercard cards work at the metro gates and on board buses, trolleybuses and trams. Otherwise, buy a QR code in the Kyiv Digital app.",
+  "app": {
+    "name": "Kyiv Digital",
+    "ios": 1534007479,
+    "android": "com.kyivdigital",
+    "web": "https://kyivcity.gov.ua/dorohy_transport_ta_parkovky/servisi_mobilnogo_zastosunku_kiv_tsifroviy/"
+  },
+  "tap": {
+    "price": 30,
+    "url": "https://kyivcity.gov.ua/dorohy_transport_ta_parkovky/miskyi_transport/skilki_koshtuye_kvitokprozniy_ta_de_yogo_kupiti/",
+    "note": "At the metro gate or on board, one ride at a time."
+  },
+  "items": [
+    {
+      "id": "s",
+      "kind": "ticket",
+      "name": "Single ride with QR code",
+      "price": 30,
+      "rides": 1,
+      "note": "QR code in the app, or the Kyiv Smart Card.",
+      "url": "https://kyivcity.gov.ua/dorohy_transport_ta_parkovky/miskyi_transport/skilki_koshtuye_kvitokprozniy_ta_de_yogo_kupiti/"
+    },
+    {
+      "id": "q90",
+      "kind": "ticket",
+      "name": "90-minute ticket",
+      "price": 60,
+      "note": "QR code with transfers included between all types of transport.",
+      "url": "https://dikt.kyivcity.gov.ua/news/platit-odyn-raz-podorozhuite-mistom-15-hodyny-u-zastosunku-kyiv-tsyfrovyi-zapustyly-peresadkovyi-qr-kvytok",
+      "watch": {"remind": 1}
+    },
+    {
+      "id": "m",
+      "kind": "pass",
+      "name": "Monthly pass, all transport",
+      "price": 3656,
+      "span": "month",
+      "personal": 1,
+      "note": "Unlimited travel for the month.",
+      "url": "https://kyivcity.gov.ua/news/iz_15_lipnya_vartist_razovogo_prozdu_v_komunalnomu_transporti_stanovitime_30_grn_dlya_postiynikh_pasazhiriv_diyatime_sistema_znizhok/"
+    }
+  ]
+}

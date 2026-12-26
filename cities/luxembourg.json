@@ -1,0 +1,58 @@
+{
+  "name": "Luxembourg",
+  "country": "Grand Duchy of Luxembourg",
+  "alias": "Letzebuerg Lussemburgo",
+  "checked": "2026-12-26",
+  "free": {
+    "note": "Buses, trams and trains are free all over the country, in second class, for tourists too.",
+    "url": "https://www.mobiliteit.lu/en/fares-and-practical-information/free-public-transport-and-fares/"
+  },
+  "where": "There's nothing to buy: just get on. You only pay for first class on trains.",
+  "app": {
+    "name": "Mobilitéit",
+    "ios": 434829995,
+    "android": "de.hafas.android.cdt",
+    "web": "https://www.mobiliteit.lu/en/fares-and-practical-information/free-public-transport-and-fares/",
+    "infoOnly": 1,
+    "does": "routes and timetables"
+  },
+  "items": [
+    {
+      "id": "p2",
+      "kind": "ticket",
+      "name": "First class, 2 hours",
+      "price": 3,
+      "note": "Trains only.",
+      "url": "https://www.mobiliteit.lu/en/fares-and-practical-information/free-public-transport-and-fares/",
+      "shop": "Where to buy"
+    },
+    {
+      "id": "pg",
+      "kind": "day",
+      "name": "First class, 1 day",
+      "price": 6,
+      "note": "Trains only.",
+      "url": "https://www.mobiliteit.lu/en/fares-and-practical-information/free-public-transport-and-fares/",
+      "shop": "Where to buy"
+    },
+    {
+      "id": "pm",
+      "kind": "pass",
+      "name": "First class, 1 month",
+      "price": 60,
+      "note": "Trains only.",
+      "url": "https://www.mobiliteit.lu/en/fares-and-practical-information/free-public-transport-and-fares/",
+      "shop": "Where to buy"
+    }
+  ],
+  "air": [
+    {
+      "name": "Findel",
+      "price": 0,
+      "note": "Tram and buses into the city, no ticket needed.",
+      "url": "https://www.mobiliteit.lu/en/fares-and-practical-information/free-public-transport-and-fares/",
+      "watch": {"text": ["No ticket is required"]},
+      "go": "Official page"
+    }
+  ]
+}

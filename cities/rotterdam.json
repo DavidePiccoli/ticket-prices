@@ -1,0 +1,64 @@
+{
+  "name": "Rotterdam",
+  "country": "Netherlands",
+  "alias": "The Netherlands Holland",
+  "checked": "2026-12-26",
+  "ride": "One ride: about 5 km. With a card you pay by the kilometre.",
+  "where": "Your contactless card is all you need: tap it when you get on and when you get off. Timed tickets are sold in the RET app or at ticket machines.",
+  "app": {
+    "name": "RET",
+    "ios": 1619325571,
+    "android": "nl.infoplazamob.ret",
+    "web": "https://www.ret.nl/en/webshop.html"
+  },
+  "tap": {
+    "price": 2.05,
+    "about": 1,
+    "url": "https://www.ret.nl/en/home/travel-products/fares.html",
+    "watch": {"text": ["Basic fare € 1,16", "Rotterdam metropolitan area € 0,18"]},
+    "note": "Always use the same card, tapping on and off. You pay €1.16 plus €0.178 per kilometre: the price here is for 5 km."
+  },
+  "items": [
+    {
+      "id": "h2",
+      "kind": "ticket",
+      "name": "2-hour ticket",
+      "price": 5.50,
+      "rides": 1,
+      "note": "RET metro, trams and buses.",
+      "url": "https://www.ret.nl/en/home/travel-products/fares.html",
+      "watch": "https://www.ret.nl/en/webshop.html"
+    },
+    {
+      "id": "g",
+      "kind": "day",
+      "name": "1-day pass",
+      "price": 12,
+      "span": 1,
+      "note": "RET metro, trams and buses.",
+      "url": "https://www.ret.nl/en/home/travel-products/fares.html",
+      "watch": "https://www.ret.nl/en/webshop.html"
+    },
+    {
+      "id": "t",
+      "kind": "day",
+      "name": "Tourist Day Ticket",
+      "price": 17.50,
+      "span": 1,
+      "note": "Also covers The Hague, Delft and the surrounding area.",
+      "url": "https://www.ret.nl/en/webshop.html"
+    }
+  ],
+  "doubt": "I couldn't find a daily spending cap for contactless cards in Rotterdam.",
+  "air": [
+    {
+      "name": "Rotterdam The Hague",
+      "price": 2.40,
+      "about": 1,
+      "note": "Bus 33 to the centre, with a contactless card. You pay by the kilometre: the price here is for 7 km.",
+      "url": "https://www.ret.nl/en/home/travel-products/fares.html",
+      "watch": {"text": ["Basic fare € 1,16", "Rotterdam metropolitan area € 0,18"]},
+      "go": "RET fares"
+    }
+  ]
+}

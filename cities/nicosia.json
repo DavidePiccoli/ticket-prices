@@ -1,0 +1,76 @@
+{
+  "name": "Nicosia",
+  "country": "Cyprus",
+  "alias": "Lefkosia",
+  "checked": "2026-12-23",
+  "ride": "One ride: a bus trip.",
+  "where": "From the driver, in cash. With a Motion card or credit in the Pame app, rides cost less.",
+  "app": {
+    "name": "Pame",
+    "ios": 1517815656,
+    "android": "app.meep.cyprus.pame",
+    "web": "https://publictransport.com.cy/cms/page/fares-and-cards"
+  },
+  "items": [
+    {
+      "id": "s",
+      "kind": "ticket",
+      "name": "Single ride with Motion card or app",
+      "price": 2,
+      "rides": 1,
+      "note": "At night it costs €3.50.",
+      "url": "https://publictransport.com.cy/cms/page/fares-and-cards",
+      "watch": "https://www.publictransport.com.cy/cms/page/cash-tickets"
+    },
+    {
+      "id": "c",
+      "kind": "ticket",
+      "name": "Single ride in cash",
+      "price": 2.70,
+      "rides": 1,
+      "note": "From the driver. At night it costs €4.70.",
+      "url": "https://www.publictransport.com.cy/cms/page/cash-tickets",
+      "shop": "Official page"
+    },
+    {
+      "id": "g4",
+      "kind": "day",
+      "name": "4-ride day pass",
+      "price": 8.70,
+      "span": 1,
+      "note": "After the fourth, all other rides that day are free.",
+      "url": "https://publictransport.com.cy/cms/page/fares-and-cards",
+      "watch": "https://www.publictransport.com.cy/cms/page/cash-tickets"
+    },
+    {
+      "id": "g7",
+      "kind": "pass",
+      "name": "7-day pass",
+      "price": 46.80,
+      "span": 7,
+      "note": "With a personal card it costs €33.40.",
+      "url": "https://publictransport.com.cy/cms/page/fares-and-cards",
+      "watch": "https://www.publictransport.com.cy/cms/page/cash-tickets"
+    },
+    {
+      "id": "g30",
+      "kind": "pass",
+      "name": "30-day pass",
+      "price": 93.60,
+      "span": 30,
+      "note": "With a personal card it costs €66.90.",
+      "url": "https://publictransport.com.cy/cms/page/fares-and-cards",
+      "watch": "https://www.publictransport.com.cy/cms/page/cash-tickets"
+    }
+  ],
+  "air": [
+    {
+      "name": "Larnaca",
+      "price": 9,
+      "note": "Direct Kapnos shuttle to Nicosia, in 40-60 minutes.",
+      "url": "https://kapnosairportshuttle.com/",
+      "watch": {"url": "https://kapnosairportshuttle.com/blog/cyprus-shuttle-airports", "remind": 1},
+      "go": "Shuttle times"
+    }
+  ]
+}

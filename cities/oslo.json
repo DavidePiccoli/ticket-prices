@@ -1,0 +1,73 @@
+{
+  "name": "Oslo",
+  "country": "Norway",
+  "alias": "",
+  "checked": "2026-12-23",
+  "cur": "NOK",
+  "ride": "One ride: up to 60 minutes in zone 1, transfers included.",
+  "where": "In the Ruter app, or at kiosks with a Reisekort card. On trams and the metro you can't pay on board, or by tapping your bank card.",
+  "app": {
+    "name": "Ruter",
+    "ios": 993620197,
+    "android": "no.ruter.reise",
+    "web": "https://ruter.no/en/about-our-tickets/ticket-prices"
+  },
+  "items": [
+    {
+      "id": "s",
+      "kind": "ticket",
+      "name": "Single ticket, zone 1",
+      "price": 46,
+      "rides": 1,
+      "note": "Metro, trams, buses and the island ferries.",
+      "url": "https://ruter.no/en/about-our-tickets/single-ticket"
+    },
+    {
+      "id": "h24",
+      "kind": "day",
+      "name": "24-hour pass, zone 1",
+      "price": 137,
+      "span": 1,
+      "note": "Unlimited travel.",
+      "url": "https://ruter.no/en/about-our-tickets/ticket-prices",
+      "watch": {"url": "https://ruter.no/en/about-our-tickets/single-ticket", "text": ["Adult 46 kr"]}
+    },
+    {
+      "id": "g7",
+      "kind": "pass",
+      "name": "7-day pass, zone 1",
+      "price": 379,
+      "span": 7,
+      "note": "Unlimited travel.",
+      "url": "https://ruter.no/en/about-our-tickets/ticket-prices",
+      "watch": {"url": "https://ruter.no/en/about-our-tickets/single-ticket", "text": ["Adult 46 kr"]}
+    },
+    {
+      "id": "g30",
+      "kind": "pass",
+      "name": "30-day pass, zone 1",
+      "price": 495,
+      "span": 30,
+      "note": "Reduced price since 1 November 2026, for a limited time.",
+      "url": "https://ruter.no/aktuelt/produkter/billigere-maanedskort-november",
+      "watch": {"remind": 1}
+    }
+  ],
+  "doubt": "In Oslo, prices change on the third Sunday in January: in 2027, that's the 17th.",
+  "air": [
+    {
+      "name": "Gardermoen, Vy train",
+      "price": 134,
+      "note": "A regional train, with a 4-zone ticket from the Ruter app.",
+      "url": "https://ruter.no/en/about-our-tickets/additional-zones",
+      "go": "Prices by zone"
+    },
+    {
+      "name": "Gardermoen, Flytoget",
+      "price": 276,
+      "note": "A few minutes faster, twice the price.",
+      "url": "https://flytoget.no/en/tickets",
+      "go": "Flytoget tickets"
+    }
+  ]
+}

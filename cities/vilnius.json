@@ -1,0 +1,84 @@
+{
+  "name": "Vilnius",
+  "country": "Lithuania",
+  "alias": "Vilna",
+  "checked": "2026-12-26",
+  "ride": "One ride: up to 30 minutes in the app, 60 with a contactless card, transfers included.",
+  "where": "In the JUDU app, or with a contactless card on the validator. Drivers don't sell tickets.",
+  "app": {
+    "name": "JUDU",
+    "ios": 6477285112,
+    "android": "com.judu",
+    "web": "https://judu.lt/en/for-public-transport-passengers/ticket-types-and-prices/"
+  },
+  "tap": {
+    "price": 1.25,
+    "url": "https://judu.lt/bilieto-isigijimas-banko-kortele/",
+    "note": "This is the 60-minute ticket. There's no daily cap."
+  },
+  "items": [
+    {
+      "id": "m30",
+      "kind": "ticket",
+      "name": "30-minute ticket",
+      "price": 1,
+      "rides": 1,
+      "note": "Buses and trolleybuses.",
+      "url": "https://judu.lt/en/for-public-transport-passengers/ticket-types-and-prices/"
+    },
+    {
+      "id": "m60",
+      "kind": "ticket",
+      "name": "60-minute ticket",
+      "price": 1.25,
+      "note": "Buses and trolleybuses.",
+      "url": "https://judu.lt/en/for-public-transport-passengers/ticket-types-and-prices/"
+    },
+    {
+      "id": "g1",
+      "kind": "day",
+      "name": "1-day pass",
+      "price": 7.50,
+      "span": 1,
+      "note": "Unlimited travel.",
+      "url": "https://judu.lt/en/for-public-transport-passengers/ticket-types-and-prices/"
+    },
+    {
+      "id": "g3",
+      "kind": "day",
+      "name": "3-day pass",
+      "price": 13.50,
+      "span": 3,
+      "note": "Unlimited travel.",
+      "url": "https://judu.lt/en/for-public-transport-passengers/ticket-types-and-prices/"
+    },
+    {
+      "id": "g30",
+      "kind": "pass",
+      "name": "30-day pass",
+      "price": 38,
+      "span": 30,
+      "note": "Unlimited travel.",
+      "url": "https://judu.lt/en/for-public-transport-passengers/ticket-types-and-prices/"
+    }
+  ],
+  "doubt": "The city of Vilnius is deciding whether to raise prices in 2027.",
+  "air": [
+    {
+      "name": "Vilnius, bus",
+      "price": 1.25,
+      "note": "Routes 1, 2, 88 and 3G, with a contactless card.",
+      "url": "https://visitvilnius.lt/en/vilnius-airport-to-city-centre",
+      "watch": "https://judu.lt/en/for-public-transport-passengers/ticket-types-and-prices/",
+      "go": "How to get there"
+    },
+    {
+      "name": "Vilnius, train",
+      "price": 0.90,
+      "note": "Central station in 7-8 minutes, few trains a day.",
+      "url": "https://visitvilnius.lt/en/vilnius-airport-to-city-centre",
+      "watch": "https://ltglink.lt/en/trip-planning/vilnius-airport",
+      "go": "How to get there"
+    }
+  ]
+}

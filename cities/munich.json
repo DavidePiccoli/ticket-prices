@@ -1,0 +1,107 @@
+{
+  "name": "Munich",
+  "country": "Germany",
+  "alias": "München Muenchen Bavaria",
+  "checked": "2026-12-26",
+  "ride": "One ride: a one-way trip within zone M, transfers included.",
+  "where": "In the MVGO app, even without signing up, or at ticket machines. Paper tickets must be stamped before you board.",
+  "app": {
+    "name": "MVGO",
+    "ios": 991757585,
+    "android": "de.mvg.more",
+    "web": "https://www.mvg.de/abos-tickets/einzel-und-tageskarten.html?lang=en"
+  },
+  "items": [
+    {
+      "id": "s",
+      "kind": "ticket",
+      "name": "Single ticket, zone M",
+      "price": 4.20,
+      "rides": 1,
+      "note": "Metro, S-Bahn, trams and buses.",
+      "url": "https://www.mvv-muenchen.de/fileadmin/mediapool/downloads/tickets/preislisten/2027_A4_quer_MVVtarife_Web.pdf",
+      "watch": "https://www.mvv-muenchen.de/tickets-abos-preise/rund-um-tickets/ticket-und-preisuebersicht/"
+    },
+    {
+      "id": "st",
+      "kind": "ticket",
+      "name": "Streifenkarte, 5 rides",
+      "price": [18.70, "2027-01-01", 19.50],
+      "rides": 5,
+      "note": "Ten strips, two for each ride in zone M. This is the app price: from 2027 the paper version costs €21.",
+      "url": "https://www.mvv-muenchen.de/preise27",
+      "watch": "https://www.mvv-muenchen.de/tickets-abos-preise/rund-um-tickets/ticket-und-preisuebersicht/"
+    },
+    {
+      "id": "g",
+      "kind": "day",
+      "name": "Day pass, zone M",
+      "price": [10.10, "2027-01-01", 10.80],
+      "span": 1,
+      "note": "Valid until 6 am the next day.",
+      "url": "https://www.mvv-muenchen.de/preise27",
+      "watch": "https://www.mvv-muenchen.de/tickets-abos-preise/rund-um-tickets/ticket-und-preisuebersicht/"
+    },
+    {
+      "id": "g5",
+      "kind": "day",
+      "name": "Day pass, zones M-5",
+      "price": [17.50, "2027-01-01", 18.50],
+      "span": 1,
+      "note": "As above, plus the airport.",
+      "url": "https://www.mvv-muenchen.de/fileadmin/mediapool/downloads/tickets/preislisten/2027_A4_quer_MVVtarife_Web.pdf",
+      "watch": "https://www.mvv-muenchen.de/tickets-abos-preise/rund-um-tickets/ticket-und-preisuebersicht/"
+    },
+    {
+      "id": "gr",
+      "kind": "day",
+      "name": "Group day pass, zones M-5",
+      "price": [32.60, "2027-01-01", 33.90],
+      "note": "Up to 5 adults together, airport included.",
+      "url": "https://www.mvv-muenchen.de/preise27",
+      "watch": "https://www.mvg.de/abos-tickets/einzel-und-tageskarten.html"
+    },
+    {
+      "id": "w",
+      "kind": "pass",
+      "name": "Weekly pass, zone M",
+      "price": [23.80, "2027-01-01", 25.80],
+      "span": 7,
+      "note": "Seven days from any day you like.",
+      "url": "https://www.mvv-muenchen.de/preise27",
+      "watch": "https://www.mvv-muenchen.de/tickets-abos-preise/rund-um-tickets/ticket-und-preisuebersicht/"
+    },
+    {
+      "id": "d",
+      "kind": "pass",
+      "name": "Deutschlandticket",
+      "price": [63, "2027-01-01", 66.80],
+      "span": "month",
+      "personal": 1,
+      "note": "Buses, metro and regional trains all over Germany for the current month. It's a subscription: remember to cancel it.",
+      "url": "https://www.bahn.de/angebot/regio/deutschland-ticket",
+      "watch": "https://www.mvg.de/abos-tickets/abos/deutschlandticket.html",
+      "shop": "Where to buy"
+    },
+    {
+      "id": "m",
+      "kind": "pass",
+      "name": "Monthly pass, zone M",
+      "price": [71.40, "2027-01-01", 74.80],
+      "span": 30,
+      "note": "One month from any day you like.",
+      "url": "https://www.mvv-muenchen.de/preise27",
+      "watch": "https://www.mvv-muenchen.de/tickets-abos-preise/rund-um-tickets/ticket-und-preisuebersicht/"
+    }
+  ],
+  "air": [
+    {
+      "name": "Franz Josef Strauss",
+      "price": 15.10,
+      "note": "S-Bahn S1 or S8. If you're also getting around the city on the same day, take the day pass for zones M-5.",
+      "url": "https://www.mvv-muenchen.de/fileadmin/mediapool/downloads/tickets/preislisten/2027_A4_quer_MVVtarife_Web.pdf",
+      "watch": {"url": "https://www.mvv-muenchen.de/tickets-abos-preise/rund-um-tickets/ticket-und-preisuebersicht/", "link": "A4_quer_MVVtarife_Web"},
+      "go": "MVV price list"
+    }
+  ]
+}

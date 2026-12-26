@@ -1,0 +1,53 @@
+{
+  "name": "Zurich",
+  "country": "Switzerland",
+  "alias": "Zürich Zuerich Zurigo",
+  "checked": "2026-12-26",
+  "cur": "CHF",
+  "ride": "One ride: up to 1 hour within the city, transfers included.",
+  "where": "In the ZVV app or at the ticket machines at every stop.",
+  "app": {
+    "name": "ZVV",
+    "ios": 1446767437,
+    "android": "ch.mnc.zvv.oneapp",
+    "web": "https://www.zvv.ch/en/travelcards-and-tickets.html"
+  },
+  "items": [
+    {
+      "id": "s",
+      "kind": "ticket",
+      "name": "Single ticket, zone 110",
+      "price": 4.80,
+      "rides": 1,
+      "note": "Trams, buses, trains and boats in the city.",
+      "url": "https://www.zvv.ch/en/travelcards-and-tickets/tickets/single-tickets.html"
+    },
+    {
+      "id": "h24",
+      "kind": "day",
+      "name": "24-hour pass, zone 110",
+      "price": 9.60,
+      "span": 1,
+      "note": "Unlimited travel: worth it from the third ride.",
+      "url": "https://www.zvv.ch/en/travelcards-and-tickets/tickets/24h-tickets.html"
+    },
+    {
+      "id": "m",
+      "kind": "pass",
+      "name": "Monthly pass, zone 110",
+      "price": 91,
+      "span": 30,
+      "note": "One month from any day you like.",
+      "url": "https://www.zvv.ch/en/travelcards-and-tickets/travelcards/network-pass.html"
+    }
+  ],
+  "air": [
+    {
+      "name": "Kloten",
+      "price": 7.40,
+      "note": "Train, about ten minutes, with the 3-zone ticket.",
+      "url": "https://www.zvv.ch/en/travelcards-and-tickets/tickets/single-tickets.html",
+      "go": "ZVV tickets"
+    }
+  ]
+}

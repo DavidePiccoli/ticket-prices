@@ -1,0 +1,67 @@
+{
+  "name": "Marseille",
+  "country": "France",
+  "alias": "Marseilles Marsiglia",
+  "checked": "2026-12-23",
+  "ride": "One ride: up to 59 minutes on metro, trams and buses, transfers included.",
+  "where": "Tap your contactless card at the gates and on board. Multi-trip tickets and passes are sold at the metro ticket machines.",
+  "app": {
+    "name": "RTM",
+    "ios": 734548463,
+    "android": "com.c4mprod.rtm",
+    "web": "https://www.rtm.fr/tarifs",
+    "infoOnly": 1,
+    "does": "routes and timetables"
+  },
+  "tap": {
+    "price": 2,
+    "url": "https://www.rtm.fr/tarifs",
+    "watch": "https://api.rtm.fr/documents/tarifs/rtm_grille_tarifaire.pdf",
+    "note": "Tap the same card every time you change, too."
+  },
+  "items": [
+    {
+      "id": "c10",
+      "kind": "ticket",
+      "name": "10-trip ticket",
+      "price": 16,
+      "rides": 10,
+      "note": "Ten rides, which several people can share.",
+      "url": "https://www.rtm.fr/tarifs/carte-10-voyages"
+    },
+    {
+      "id": "h24",
+      "kind": "day",
+      "name": "24-hour pass",
+      "price": 6.70,
+      "span": 1,
+      "note": "Unlimited travel from first validation.",
+      "url": "https://www.rtm.fr/tarifs/pass-24h"
+    },
+    {
+      "id": "g30",
+      "kind": "pass",
+      "name": "30-day pass",
+      "price": 56.50,
+      "span": 30,
+      "personal": 1,
+      "note": "You need a card in your name, which is free.",
+      "url": "https://www.rtm.fr/tarifs/pass-30-jours-pour-tous"
+    }
+  ],
+  "more": [
+    "The 72-hour and 7-day passes were discontinued on 1 November 2026.",
+    "https://www.rtm.fr/tarifs",
+    "RTM price list"
+  ],
+  "air": [
+    {
+      "name": "Marseille Provence",
+      "price": 15,
+      "note": "Direct shuttle to Saint-Charles station. A return ticket costs €26.",
+      "url": "https://www.lametropolemobilite.fr/achat-tarifs/",
+      "watch": {"url": "https://www.rtm.fr/actualites/validation-par-carte-bancaire", "remind": 1},
+      "go": "Official fares"
+    }
+  ]
+}

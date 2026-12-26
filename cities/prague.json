@@ -1,0 +1,71 @@
+{
+  "name": "Prague",
+  "country": "Czech Republic",
+  "alias": "Praha Czechia Praga",
+  "checked": "2026-12-26",
+  "cur": "CZK",
+  "ride": "One ride: up to 30 minutes, transfers included.",
+  "where": "In the PID Lítačka app you pay a few koruna less. With a contactless card you can buy tickets from the machines on board and in the metro.",
+  "app": {
+    "name": "PID Lítačka",
+    "ios": 983071129,
+    "android": "cz.dpp.praguepublictransport",
+    "web": "https://pid.cz/en/tickets-and-fare/"
+  },
+  "items": [
+    {
+      "id": "m30",
+      "kind": "ticket",
+      "name": "30-minute ticket",
+      "price": 36,
+      "rides": 1,
+      "note": "The paper version costs 39 Kč.",
+      "url": "https://pid.cz/en/tickets-and-fare/"
+    },
+    {
+      "id": "m90",
+      "kind": "ticket",
+      "name": "90-minute ticket",
+      "price": 46,
+      "note": "The paper version costs 50 Kč.",
+      "url": "https://pid.cz/en/tickets-and-fare/"
+    },
+    {
+      "id": "h24",
+      "kind": "day",
+      "name": "24-hour pass",
+      "price": 140,
+      "span": 1,
+      "note": "Unlimited travel. The paper version costs 150 Kč.",
+      "url": "https://pid.cz/en/tickets-and-fare/"
+    },
+    {
+      "id": "h72",
+      "kind": "day",
+      "name": "72-hour pass",
+      "price": 340,
+      "span": 3,
+      "note": "Unlimited travel. The paper version costs 350 Kč.",
+      "url": "https://pid.cz/en/tickets-and-fare/"
+    },
+    {
+      "id": "m",
+      "kind": "pass",
+      "name": "30-day pass",
+      "price": 550,
+      "span": 30,
+      "personal": 1,
+      "note": "Issued in your name: you need to register.",
+      "url": "https://pidlitacka.cz/cs/pricing/prague"
+    }
+  ],
+  "air": [
+    {
+      "name": "Václav Havel",
+      "price": 46,
+      "note": "Trolleybus 59, or buses 100 and 119, to the metro: the 90-minute ticket gets you to the centre.",
+      "url": "https://pid.cz/en/tickets-and-fare/",
+      "go": "Official tickets"
+    }
+  ]
+}

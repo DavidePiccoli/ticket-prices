@@ -1,0 +1,88 @@
+{
+  "name": "Warsaw",
+  "country": "Poland",
+  "alias": "Warszawa Varsavia",
+  "checked": "2026-12-26",
+  "cur": "PLN",
+  "ride": "One ride: up to 75 minutes in zone 1, transfers included.",
+  "where": "At ticket machines, which take contactless cards: they're in the metro, at many stops and on board. Or in third-party apps such as Jakdojade.",
+  "app": {
+    "name": "Jakdojade",
+    "ios": 506795511,
+    "android": "com.citynav.jakdojade.pl.android",
+    "web": "https://www.wtp.waw.pl/en/ticket-tariff/",
+    "thirdParty": 1
+  },
+  "items": [
+    {
+      "id": "m75",
+      "kind": "ticket",
+      "name": "75-minute ticket",
+      "price": 4.40,
+      "rides": 1,
+      "note": "Zone 1, transfers included.",
+      "url": "https://www.wtp.waw.pl/en/ticket-tariff/",
+      "watch": "https://warszawa19115.pl/en/-/bilety-kr%C3%B3tkookresowe-w-komunikacji-miejskiej"
+    },
+    {
+      "id": "m20",
+      "kind": "ticket",
+      "name": "20-minute ticket",
+      "price": 3.40,
+      "note": "For short trips, in all zones.",
+      "url": "https://www.wtp.waw.pl/en/ticket-tariff/",
+      "watch": "https://warszawa19115.pl/en/-/bilety-kr%C3%B3tkookresowe-w-komunikacji-miejskiej"
+    },
+    {
+      "id": "h24",
+      "kind": "day",
+      "name": "24-hour pass",
+      "price": 15,
+      "span": 1,
+      "note": "Zone 1.",
+      "url": "https://www.wtp.waw.pl/en/ticket-tariff/",
+      "watch": "https://warszawa19115.pl/en/-/bilety-kr%C3%B3tkookresowe-w-komunikacji-miejskiej"
+    },
+    {
+      "id": "h72",
+      "kind": "day",
+      "name": "72-hour pass",
+      "price": 36,
+      "span": 3,
+      "note": "Zone 1.",
+      "url": "https://www.wtp.waw.pl/en/ticket-tariff/",
+      "watch": "https://warszawa19115.pl/en/-/bilety-kr%C3%B3tkookresowe-w-komunikacji-miejskiej"
+    },
+    {
+      "id": "we",
+      "kind": "day",
+      "name": "Weekend pass",
+      "price": 24,
+      "span": "weekend",
+      "note": "Friday evening to Monday morning, zones 1 and 2.",
+      "url": "https://www.wtp.waw.pl/en/ticket-tariff/",
+      "watch": "https://warszawa19115.pl/en/-/bilety-kr%C3%B3tkookresowe-w-komunikacji-miejskiej"
+    },
+    {
+      "id": "g30",
+      "kind": "pass",
+      "name": "30-day pass",
+      "price": 110,
+      "span": 30,
+      "personal": 1,
+      "note": "Zone 1, issued in your name.",
+      "url": "https://www.wtp.waw.pl/en/ticket-tariff/long-term-tickets/",
+      "watch": "https://warszawa19115.pl/en/-/bilety-d%C5%82ugookresowe-w-komunikacji-miejskiej"
+    }
+  ],
+  "air": [
+    {
+      "name": "Chopin",
+      "price": 4.40,
+      "note": "It's in zone 1: train or bus 175 with the normal ticket.",
+      "url": "https://www.wtp.waw.pl/en/ticket-tariff/",
+      "watch": "https://warszawa19115.pl/en/-/bilety-kr%C3%B3tkookresowe-w-komunikacji-miejskiej",
+      "go": "Official tickets"
+    }
+  ]
+}

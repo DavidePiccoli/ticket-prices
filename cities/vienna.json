@@ -1,0 +1,79 @@
+{
+  "name": "Vienna",
+  "country": "Austria",
+  "alias": "Wien",
+  "checked": "2026-12-23",
+  "ride": "One ride: up to 80 minutes in one direction, transfers included.",
+  "where": "Tickets in the WienMobil app cost less than paper ones. There are also ticket machines in the metro.",
+  "app": {
+    "name": "WienMobil",
+    "ios": 1107918142,
+    "android": "at.wienerlinien.wienmobillab",
+    "web": "https://www.wienerlinien.at/tickets"
+  },
+  "items": [
+    {
+      "id": "s",
+      "kind": "ticket",
+      "name": "Single ticket",
+      "price": [3, "2027-01-01", 3.10],
+      "rides": 1,
+      "note": "App price. From 2027 the paper version costs €3.30.",
+      "url": "https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027",
+      "watch": {"url": "https://www.wien.info/en/travel-info/transport/tickets-361360", "text": ["€ 3.30"]}
+    },
+    {
+      "id": "h24",
+      "kind": "day",
+      "name": "24-hour pass",
+      "price": [9.70, "2027-01-01", 10.10],
+      "span": 1,
+      "note": "App price. From 2027 the paper version costs €10.60.",
+      "url": "https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027",
+      "watch": "https://www.wienerlinien.at/24-stunden-wien"
+    },
+    {
+      "id": "g7",
+      "kind": "pass",
+      "name": "7-day pass",
+      "price": [25.20, "2027-01-01", 26.10],
+      "span": 7,
+      "note": "App price. From 2027 the paper version costs €30.",
+      "url": "https://www.wienerlinien.at/7-tage-wien",
+      "watch": "https://www.wien.info/en/travel-info/transport/tickets-361360"
+    },
+    {
+      "id": "g31",
+      "kind": "pass",
+      "name": "31-day pass",
+      "price": [65.20, "2027-01-01", 67.50],
+      "span": 31,
+      "note": "App price. From 2027 the paper version costs €77.60.",
+      "url": "https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027",
+      "watch": "https://www.wienerlinien.at/24-stunden-wien"
+    }
+  ],
+  "more": [
+    "The 48-hour and 72-hour tickets were discontinued in 2026.",
+    "https://www.wienerlinien.at/tarifanpassung-2027",
+    "2027 fares"
+  ],
+  "air": [
+    {
+      "name": "Schwechat, train",
+      "price": 5.50,
+      "about": 1,
+      "note": "If you already have a Vienna pass, you pay only €2.30. Until October 2027 the S7 only runs as far as St. Marx: change there.",
+      "url": "https://www.wien.info/en/travel-info/arrival-departure/airport-to-center/express-train-s7-345644",
+      "watch": "https://www.wien.info/en/travel-info/arrival-departure/airport-to-center/express-train-s7-345644",
+      "go": "How to get there"
+    },
+    {
+      "name": "Schwechat, CAT",
+      "price": 14.90,
+      "note": "The express train is replaced by a bus until October 2027. A return ticket costs €24.90.",
+      "url": "https://www.cityairporttrain.com/en/info-service/vienna-airport-transfer/",
+      "go": "About the CAT"
+    }
+  ]
+}

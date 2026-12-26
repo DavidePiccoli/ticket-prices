@@ -1,0 +1,59 @@
+{
+  "name": "Minsk",
+  "country": "Belarus",
+  "alias": "",
+  "checked": "2026-12-26",
+  "cur": "BYN",
+  "ride": "One ride: a trip on one vehicle only.",
+  "where": "Tickets are sold at metro ticket offices, at kiosks and on board. I found no confirmation that foreign cards work: better to carry cash.",
+  "items": [
+    {
+      "id": "s",
+      "kind": "ticket",
+      "name": "Single ride by bus, tram or trolleybus",
+      "price": 1.20,
+      "rides": 1,
+      "note": "One vehicle, no transfers.",
+      "url": "https://minsktrans.by/oplata-proezda/tarify/",
+      "watch": {"link": "СТОИМОСТЬ проездных документов на городские перевозки"}
+    },
+    {
+      "id": "me",
+      "kind": "ticket",
+      "name": "Single metro ride",
+      "price": 1.25,
+      "note": "One token for the whole network.",
+      "url": "https://metropoliten.by/information/fare/tarif/"
+    },
+    {
+      "id": "g1",
+      "kind": "day",
+      "name": "1-day pass, all transport",
+      "price": 6.06,
+      "span": 1,
+      "note": "Unlimited travel, metro included.",
+      "url": "https://minsktrans.by/oplata-proezda/tarify/",
+      "watch": {"link": "СТОИМОСТЬ проездных документов на городские перевозки"}
+    },
+    {
+      "id": "g3",
+      "kind": "day",
+      "name": "3-day pass, all transport",
+      "price": 18.18,
+      "span": 3,
+      "note": "Unlimited travel, metro included.",
+      "url": "https://minsktrans.by/oplata-proezda/tarify/",
+      "watch": {"link": "СТОИМОСТЬ проездных документов на городские перевозки"}
+    },
+    {
+      "id": "m",
+      "kind": "pass",
+      "name": "Monthly pass, all transport",
+      "price": 71.76,
+      "span": "month",
+      "note": "Unlimited travel for one calendar month.",
+      "url": "https://minsktrans.by/oplata-proezda/tarify/",
+      "watch": {"link": "СТОИМОСТЬ проездных документов на городские перевозки"}
+    }
+  ]
+}

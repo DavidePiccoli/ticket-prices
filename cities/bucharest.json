@@ -1,0 +1,90 @@
+{
+  "name": "Bucharest",
+  "country": "Romania",
+  "alias": "Bucuresti Bucarest",
+  "checked": "2026-12-26",
+  "cur": "RON",
+  "ride": "One ride: up to 120 minutes on buses, trams and metro, transfers included.",
+  "where": "At the metro ticket machines and STB kiosks. On buses, trams and trolleybuses you can also tap your contactless card on the validator.",
+  "app": {
+    "name": "Info Transport București",
+    "ios": 1454773234,
+    "android": "ro.stbsa",
+    "web": "https://tpbi.ro/en/tickets-and-subscriptions-for-surface-transport/",
+    "infoOnly": 1,
+    "does": "routes and timetables"
+  },
+  "items": [
+    {
+      "id": "s",
+      "kind": "ticket",
+      "name": "Bus and metro, 120 minutes",
+      "price": 7,
+      "rides": 1,
+      "note": "One ticket for the metro and all surface transport.",
+      "url": "https://tpbi.ro/en/tickets-and-integrated-subscriptions/"
+    },
+    {
+      "id": "c10",
+      "kind": "ticket",
+      "name": "Bus and metro, 10 rides",
+      "price": 59,
+      "rides": 10,
+      "note": "Ten rides of 120 minutes each.",
+      "url": "https://tpbi.ro/en/tickets-and-integrated-subscriptions/"
+    },
+    {
+      "id": "sup",
+      "kind": "ticket",
+      "name": "Buses, trams and trolleybuses only",
+      "price": 3,
+      "note": "90 minutes, metro not included. You can also pay for it by tapping your contactless card.",
+      "url": "https://tpbi.ro/en/tickets-and-subscriptions-for-surface-transport/"
+    },
+    {
+      "id": "h24",
+      "kind": "day",
+      "name": "Bus and metro, 24 hours",
+      "price": 18,
+      "span": 1,
+      "note": "Unlimited travel in the city.",
+      "url": "https://tpbi.ro/en/tickets-and-integrated-subscriptions/"
+    },
+    {
+      "id": "h72",
+      "kind": "day",
+      "name": "Bus and metro, 72 hours",
+      "price": 49,
+      "span": 3,
+      "note": "Unlimited travel in the city.",
+      "url": "https://tpbi.ro/en/tickets-and-integrated-subscriptions/"
+    },
+    {
+      "id": "m",
+      "kind": "pass",
+      "name": "Bus and metro, 1 month",
+      "price": 160,
+      "span": 30,
+      "note": "Unlimited travel in the city.",
+      "url": "https://tpbi.ro/en/tickets-and-integrated-subscriptions/"
+    }
+  ],
+  "doubt": "Bucharest's metro fares went up in 2026, and higher figures are also going around for the combined ticket: 9 and 22 lei. Check at the ticket machine.",
+  "air": [
+    {
+      "name": "Otopeni, bus 100",
+      "price": 3,
+      "note": "Day and night to the centre, with the surface transport ticket.",
+      "url": "https://www.bucharestairports.ro/en/transport/bus",
+      "watch": "https://tpbi.ro/en/tickets-and-subscriptions-for-surface-transport/",
+      "go": "Airport buses"
+    },
+    {
+      "name": "Otopeni, train",
+      "price": 7,
+      "note": "Gara de Nord in 20-25 minutes. From the conductor it costs 14 lei.",
+      "url": "https://www.cfrcalatori.ro/en/bucuresti-nord-railway-station-henri-coanda-airport/",
+      "go": "Airport train"
+    }
+  ]
+}

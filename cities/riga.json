@@ -1,0 +1,77 @@
+{
+  "name": "Riga",
+  "country": "Latvia",
+  "alias": "",
+  "checked": "2026-12-26",
+  "ride": "One ride: up to 90 minutes, transfers included.",
+  "where": "In the Rīgas satiksme app, although several reviews say it only accepts Baltic phone numbers. Otherwise, at ticket machines and kiosks.",
+  "app": {
+    "name": "Rīgas satiksmes koda biļete",
+    "ios": 1584070455,
+    "android": "com.flutter.rspassenger",
+    "web": "https://www.rigassatiksme.lv/lv/biletes/koda-bilete/",
+    "showWhere": 1
+  },
+  "items": [
+    {
+      "id": "s",
+      "kind": "ticket",
+      "name": "90-minute ticket",
+      "price": 1.50,
+      "rides": 1,
+      "note": "Trams, buses and trolleybuses.",
+      "url": "https://www.rigassatiksme.lv/lv/biletes/bilesu-klasts-un-cenas-1/laika-bilete/",
+      "watch": "https://www.liveriga.com/en/visit/about-riga/getting-around/public-transportation"
+    },
+    {
+      "id": "h24",
+      "kind": "day",
+      "name": "24-hour pass",
+      "price": 5,
+      "span": 1,
+      "note": "Unlimited travel.",
+      "url": "https://www.rigassatiksme.lv/lv/biletes/bilesu-klasts-un-cenas-1/dienas-bilete/",
+      "watch": "https://www.liveriga.com/en/visit/about-riga/getting-around/public-transportation"
+    },
+    {
+      "id": "g3",
+      "kind": "day",
+      "name": "3-day pass",
+      "price": 8,
+      "span": 3,
+      "note": "Unlimited travel.",
+      "url": "https://www.rigassatiksme.lv/lv/biletes/bilesu-klasts-un-cenas-1/dienas-bilete/",
+      "watch": "https://www.liveriga.com/en/visit/about-riga/getting-around/public-transportation"
+    },
+    {
+      "id": "g5",
+      "kind": "day",
+      "name": "5-day pass",
+      "price": 10,
+      "span": 5,
+      "note": "Unlimited travel.",
+      "url": "https://www.rigassatiksme.lv/lv/biletes/bilesu-klasts-un-cenas-1/dienas-bilete/",
+      "watch": "https://www.liveriga.com/en/visit/about-riga/getting-around/public-transportation"
+    },
+    {
+      "id": "m",
+      "kind": "pass",
+      "name": "Monthly pass",
+      "price": 30,
+      "span": 30,
+      "note": "All public transport in the city.",
+      "url": "https://www.rigassatiksme.lv/lv/biletes/bilesu-klasts-un-cenas-1/menesa-bilete/",
+      "watch": "https://www.liveriga.com/en/visit/about-riga/getting-around/public-transportation"
+    }
+  ],
+  "air": [
+    {
+      "name": "Bus 22",
+      "price": 1.81,
+      "note": "From the driver, paying by card. If you already have a city ticket, it's valid here too.",
+      "url": "https://www.rigassatiksme.lv/lv/biletes/bilesu-klasts-un-cenas-1/bilesu-iegade-22-marsruta-autobusa/",
+      "watch": "https://www.liveriga.com/en/visit/about-riga/getting-around/public-transportation",
+      "go": "Official page"
+    }
+  ]
+}

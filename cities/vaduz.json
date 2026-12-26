@@ -1,0 +1,72 @@
+{
+  "name": "Vaduz",
+  "country": "Liechtenstein",
+  "alias": "",
+  "checked": "2026-12-26",
+  "cur": "CHF",
+  "ride": "One ride: a bus trip within one zone.",
+  "where": "From the driver, or in the FAIRTIQ and SBB Mobile apps.",
+  "app": {
+    "name": "FAIRTIQ",
+    "ios": 1094360403,
+    "android": "com.fairtiq.android",
+    "web": "https://liemobil.li/en/passes-tickets/",
+    "thirdParty": 1
+  },
+  "items": [
+    {
+      "id": "s",
+      "kind": "ticket",
+      "name": "Single ride, 1 zone",
+      "price": 3,
+      "rides": 1,
+      "note": "Enough for getting around Vaduz.",
+      "url": "https://liemobil.li/en/passes-tickets/"
+    },
+    {
+      "id": "st",
+      "kind": "ticket",
+      "name": "Single ride, whole country",
+      "price": 5,
+      "note": "For three zones or more.",
+      "url": "https://liemobil.li/en/passes-tickets/"
+    },
+    {
+      "id": "g",
+      "kind": "day",
+      "name": "1-day pass, 1 zone",
+      "price": 5,
+      "span": 1,
+      "note": "Unlimited travel within the zone.",
+      "url": "https://liemobil.li/en/passes-tickets/"
+    },
+    {
+      "id": "gt",
+      "kind": "day",
+      "name": "1-day pass, whole country",
+      "price": 9,
+      "span": 1,
+      "note": "Unlimited travel all over Liechtenstein.",
+      "url": "https://liemobil.li/en/passes-tickets/"
+    },
+    {
+      "id": "m",
+      "kind": "pass",
+      "name": "1-month pass, 1 zone",
+      "price": 25,
+      "span": 30,
+      "note": "Unlimited travel within the zone.",
+      "url": "https://liemobil.li/en/passes-tickets/"
+    },
+    {
+      "id": "mt",
+      "kind": "pass",
+      "name": "1-month pass, whole country",
+      "price": 45,
+      "span": 30,
+      "note": "Unlimited travel all over Liechtenstein.",
+      "url": "https://liemobil.li/en/passes-tickets/"
+    }
+  ],
+  "more": ["Vaduz has no airport or railway station: people usually come from Zurich, by train to Sargans or Buchs and then by bus."]
+}

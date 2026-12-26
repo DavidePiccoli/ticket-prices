@@ -1,0 +1,83 @@
+{
+  "name": "Athens",
+  "country": "Greece",
+  "alias": "Athina Atene",
+  "checked": "2026-12-26",
+  "ride": "One ride: up to 90 minutes on metro, buses and trams, transfers included.",
+  "where": "Your contactless card is all you need, at the metro gates and on board. Other tickets are loaded onto a transport card at the metro ticket machines.",
+  "app": {
+    "name": "ATH.ENA GO",
+    "ios": 6736513161,
+    "android": "gr.oasa.athenago.user",
+    "web": "https://www.oasa.gr/en/tickets/prices-of-products/"
+  },
+  "tap": {
+    "price": 1.20,
+    "cap": 4.10,
+    "url": "https://www.oasa.gr/en/tickets/products/contactless-payments-with-bank-cards/",
+    "note": "Valid on metro, buses, trolleybuses and trams. One card per person, and always the same one."
+  },
+  "items": [
+    {
+      "id": "s",
+      "kind": "ticket",
+      "name": "90-minute ticket",
+      "price": 1.20,
+      "rides": 1,
+      "note": "All public transport, airport not included.",
+      "url": "https://www.oasa.gr/en/tickets/prices-of-products/"
+    },
+    {
+      "id": "h24",
+      "kind": "day",
+      "name": "24-hour pass",
+      "price": 4.10,
+      "span": 1,
+      "note": "Unlimited travel, airport not included.",
+      "url": "https://www.oasa.gr/en/tickets/prices-of-products/"
+    },
+    {
+      "id": "g5",
+      "kind": "day",
+      "name": "5-day pass",
+      "price": 8.20,
+      "span": 5,
+      "note": "Unlimited travel, airport not included.",
+      "url": "https://www.oasa.gr/en/tickets/prices-of-products/"
+    },
+    {
+      "id": "t3",
+      "kind": "day",
+      "name": "Tourist pass, 3 days",
+      "price": 20,
+      "span": 3,
+      "note": "Includes one trip from the airport and one back to it.",
+      "url": "https://www.oasa.gr/en/tickets/prices-of-products/"
+    },
+    {
+      "id": "m",
+      "kind": "pass",
+      "name": "30-day pass",
+      "price": 27,
+      "span": 30,
+      "note": "Price from an official page that isn't recent: check it first.",
+      "url": "https://www.oasa.gr/en/tickets/prices-of-products/"
+    }
+  ],
+  "air": [
+    {
+      "name": "Metro line 3",
+      "price": 9,
+      "note": "Straight from the centre, no changes. You need the special airport ticket.",
+      "url": "https://www.oasa.gr/en/visit-athens/",
+      "go": "Airport tickets"
+    },
+    {
+      "name": "Express bus",
+      "price": 5.50,
+      "note": "The X95 bus runs to Syntagma Square, day and night.",
+      "url": "https://www.oasa.gr/en/visit-athens/airport-express-bus-lines/",
+      "go": "Routes and stops"
+    }
+  ]
+}

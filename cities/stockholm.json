@@ -1,0 +1,76 @@
+{
+  "name": "Stockholm",
+  "country": "Sweden",
+  "alias": "Stoccolma",
+  "checked": "2026-12-26",
+  "cur": "SEK",
+  "ride": "One ride: up to 75 minutes, transfers included.",
+  "where": "Your contactless card is all you need across the whole network. Day passes are sold in the SL app or at ticket machines, on a card that costs 50 kr.",
+  "app": {
+    "name": "SL",
+    "ios": 918418291,
+    "android": "com.sl.SLBiljetter",
+    "web": "https://sl.se/en/fares-and-tickets/visitor-tickets/travelcards"
+  },
+  "tap": {
+    "price": 43,
+    "url": "https://sl.se/en/fares-and-tickets/contactless-pay-as-you-go/how-to-pay-as-you-go",
+    "note": "Metro, buses, trams, commuter trains and some boats. There's no daily cap."
+  },
+  "items": [
+    {
+      "id": "s",
+      "kind": "ticket",
+      "name": "SL single ticket",
+      "price": 43,
+      "rides": 1,
+      "note": "Same price as contactless.",
+      "url": "https://sl.se/en/fares-and-tickets/visitor-tickets/single-journey-tickets"
+    },
+    {
+      "id": "h24",
+      "kind": "day",
+      "name": "24-hour pass",
+      "price": 180,
+      "span": 1,
+      "note": "Unlimited travel.",
+      "url": "https://sl.se/en/fares-and-tickets/visitor-tickets/travelcards"
+    },
+    {
+      "id": "h72",
+      "kind": "day",
+      "name": "72-hour pass",
+      "price": 360,
+      "span": 3,
+      "note": "Unlimited travel.",
+      "url": "https://sl.se/en/fares-and-tickets/visitor-tickets/travelcards"
+    },
+    {
+      "id": "g7",
+      "kind": "pass",
+      "name": "7-day pass",
+      "price": 470,
+      "span": 7,
+      "note": "Unlimited travel.",
+      "url": "https://sl.se/en/fares-and-tickets/visitor-tickets/travelcards"
+    },
+    {
+      "id": "g30",
+      "kind": "pass",
+      "name": "30-day pass",
+      "price": 1060,
+      "span": 30,
+      "note": "Unlimited travel.",
+      "url": "https://sl.se/en/fares-and-tickets/visitor-tickets/travelcards"
+    }
+  ],
+  "air": [
+    {
+      "name": "Arlanda",
+      "price": 200,
+      "note": "Commuter train: a 43 kr ticket plus a 157 kr supplement, which goes up on 7 January 2027.",
+      "url": "https://sl.se/en/fares-and-tickets/visitor-tickets/travel-to-and-from-arlanda-airport",
+      "go": "Arlanda tickets"
+    }
+  ]
+}

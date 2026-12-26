@@ -1,0 +1,134 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {prices,validate} from './validate.mjs';
+
+const ROME={name:'Rome',country:'Italy',alias:'Roma',checked:'2026-12-23',where:'At ticket machines.',items:[
+  {id:'bit',kind:'ticket',name:'BIT',price:1.5,rides:1,note:'100 minutes.',url:'https://www.atac.roma.it/bit'},
+  {id:'r24',kind:'day',name:'Roma 24h',price:8.5,span:1,note:'24 hours.',url:'https://www.atac.roma.it/24'}]};
+const RATES='{"date":"2026-12-23","values":{"GBP":0.8367}}';
+const NOW='2026-12-25T22:30:00.000Z';
+// the database with one city, changed by the test
+const edited=(change=()=>{},other={})=>{const c=structuredClone(ROME);change(c);return validate({cities:{'rome.json':JSON.stringify(c,null,2)},rates:RATES,updated:NOW,...other})};
+const written=(text,other)=>validate({cities:{'rome.json':text},rates:RATES,updated:NOW,...other});
+const refused=(r,...parts)=>{assert.equal(r.data,null,'no data must come out');const t=r.errors.map(e=>`${e.file}:${e.line??''} ${e.text}`).join('\n');for(const p of parts)assert.match(t,p)};
+
+test('a correct city passes and takes its id from the file name',()=>{
+  const{errors,data}=edited();
+  assert.deepEqual(errors,[]);
+  assert.deepEqual(data,{format:1,updated:NOW,rates:{date:'2026-12-23',values:{GBP:.8367}},cities:[{id:'rome',...ROME}]});
+});
+test('cities come out in English alphabetical order, accents included',()=>{
+  const c=(name,country)=>JSON.stringify({...ROME,name,country});
+  const{data}=validate({cities:{'zurich.json':c('Zurich','Switzerland'),'copenhagen.json':c('Copenhagen','Denmark'),'chisinau.json':c('Chișinău','Moldova'),'athens.json':c('Athens','Greece'),'andorra-la-vella.json':c('Andorra la Vella','Andorra')},rates:RATES,updated:NOW});
+  assert.deepEqual(data.cities.map(x=>x.id),['andorra-la-vella','athens','chisinau','copenhagen','zurich']);
+});
+test('a forgotten comma is pointed out with its line',()=>{
+  refused(written(JSON.stringify(ROME,null,2).replace('"country": "Italy",','"country": "Italy"')),/cities\/rome\.json:4 .*comma/);
+});
+test('a file cut short is explained',()=>{
+  refused(written(JSON.stringify(ROME,null,2).slice(0,-3)),/cities\/rome\.json:.*bracket/);
+});
+test('a price written with a comma: it says to use the dot',()=>{
+  refused(written(JSON.stringify(ROME,null,2).replace('"price": 1.5','"price": 1,50')),/cities\/rome\.json:12 .*dot.*1\.50/);
+});
+test('a misspelled field is named',()=>{
+  refused(edited(c=>{c.items[0].prise=2}),/BIT.*prise/);
+});
+test('a missing field is named',()=>{
+  refused(edited(c=>{delete c.items[0].price}),/BIT.*"price" is missing/);
+  refused(edited(c=>{delete c.checked}),/"checked" is missing/);
+});
+test('a price in quotes or below zero doesn’t pass',()=>{
+  refused(edited(c=>{c.items[0].price='1.5'}),/BIT.*price.*number/);
+  refused(edited(c=>{c.items[0].price=-1}),/BIT.*price/);
+});
+test('a price with more than two decimals doesn’t pass',()=>{
+  refused(edited(c=>{c.items[0].price=1.505}),/BIT.*price.*decimals/);
+});
+test('an increase that has already been decided passes: today’s price, the day, the new price',()=>{
+  const{errors,data}=edited(c=>{c.items[0].price=[1.5,'2027-07-01',2]});
+  assert.deepEqual(errors,[]);assert.deepEqual(data.cities[0].items[0].price,[1.5,'2027-07-01',2]);
+});
+test('an increase on a day that doesn’t exist, or with its parts mixed up, doesn’t pass',()=>{
+  refused(edited(c=>{c.items[0].price=[1.5,'2027-02-30',2]}),/BIT.*price.*day/);
+  refused(edited(c=>{c.items[0].price=['2027-07-01',1.5,2]}),/BIT.*price/);
+  refused(edited(c=>{c.items[0].price=[1.5,2]}),/BIT.*price/);
+});
+test('a link that doesn’t lead to a website doesn’t pass',()=>{
+  refused(edited(c=>{c.items[0].url='www.atac.roma.it'}),/BIT.*url.*https/);
+  refused(edited(c=>{c.items[0].url='javascript:alert(1)'}),/BIT.*url/);
+  refused(edited(c=>{c.more=['Another app?','javascript:alert(1)','Open']}),/more/);
+});
+test('a text with signs that would break the page doesn’t pass',()=>{
+  refused(edited(c=>{c.items[0].note='<b>100</b> minutes'}),/BIT.*note/);
+  refused(edited(c=>{c.where='Ask for a "BIT"'}),/where/);
+});
+test('values that aren’t on the list don’t pass',()=>{
+  refused(edited(c=>{c.items[0].kind='x'}),/BIT.*"kind".*"ticket" or "day" or "pass"/);
+  refused(edited(c=>{c.items[1].span='year'}),/Roma 24h.*span/);
+  refused(edited(c=>{c.items[0].rides=1.5}),/BIT.*rides/);
+  refused(edited(c=>{c.items[1].personal=2}),/Roma 24h.*personal/);
+});
+test('two tickets with the same id don’t pass',()=>{
+  refused(edited(c=>{c.items[1].id='bit'}),/bit.*twice/);
+});
+test('without a single ticket, the card or free transport the app wouldn’t know what to recommend',()=>{
+  refused(edited(c=>{c.items.shift()}),/single ticket/);
+  assert.deepEqual(edited(c=>{c.items.shift();c.tap={price:1.5,note:'Tap your card.',url:'https://www.atac.roma.it/tap'}}).errors,[]);
+  assert.deepEqual(edited(c=>{c.items.shift();c.free={note:'Free.',url:'https://www.atac.roma.it/free'}}).errors,[]);
+  refused(edited(c=>{c.items.shift();c.free={note:'Free.',url:'https://www.atac.roma.it/free',until:'2027-03-31'}}),/single ticket/);
+});
+test('a currency without its exchange rate doesn’t pass',()=>{
+  assert.deepEqual(edited(c=>{c.cur='GBP'}).errors,[]);
+  refused(edited(c=>{c.cur='SEK'}),/SEK.*rates\.json/);
+  refused(edited(c=>{c.cur='USD'},{rates:'{"date":"2026-12-23","values":{"USD":1.1}}'}),/USD/);
+});
+test('the day of the last check can’t be in the future',()=>{
+  refused(edited(c=>{c.checked='2027-12-26'}),/checked.*future/);
+  assert.deepEqual(edited(c=>{c.checked='2026-12-26'}).errors,[],'in Italy it can already be tomorrow');
+});
+test('a price that doubles or halves looks like a typing mistake, until you confirm it',()=>{
+  const previous=edited().data, dear=c=>{c.items[0].price=15};
+  refused(edited(dear,{previous}),/BIT.*1\.5.*15.*confirmed/);
+  assert.deepEqual(edited(dear,{previous,confirmed:file=>file==='cities/rome.json'}).errors,[]);
+  assert.deepEqual(edited(c=>{c.items[0].price=2},{previous}).errors,[],'a normal increase');
+  assert.deepEqual(edited(c=>{c.items[0].price=2},{previous:edited(c=>{c.items[0].price=[1.5,'2027-01-01',2]}).data}).errors,[],'an increase that was already planned');
+  refused(edited(c=>{c.items[0].price=[1.5,'2027-07-01',20]},{previous}),/BIT.*20/);
+});
+test('all the errors come out together, not one at a time',()=>{
+  const{errors}=edited(c=>{c.items[0].price='x';c.items[1].url='x'});
+  assert.equal(errors.length,2);
+});
+test('an error in rates.json doesn’t pass',()=>{
+  refused(edited(()=>{},{rates:'{"date":"2026-12-23","values":{"GBP":"0.83"}}'}),/rates\.json.*GBP/);
+  refused(edited(()=>{},{rates:'{"values":{"GBP":0.83}}'}),/rates\.json.*date/);
+});
+test('the curly quotes an iPhone types by itself: around a date they are fine, elsewhere they are explained',()=>{
+  const text=JSON.stringify(ROME,null,2);
+  const r=written(text.replace('"price": 1.5','"price": [1.5, “2027-07-01”, 2]').replace('"2026-12-23"','“2026-12-24”'));
+  assert.deepEqual(r.errors,[]);assert.deepEqual(r.data.cities[0].items[0].price,[1.5,'2027-07-01',2]);assert.equal(r.data.cities[0].checked,'2026-12-24');
+  refused(written(text.replace('"100 minutes."','“100 minutes.”')),/cities\/rome\.json:14 .*curly quotes/);
+  assert.deepEqual(edited(c=>{c.items[0].note='Look for “BIT” on the screen.'}).errors,[],'inside a text they are fine');
+});
+test('after price there’s only the number',()=>{
+  refused(written(JSON.stringify(ROME,null,2).replace('"price": 1.5','"price": 1.5 €')),/cities\/rome\.json:12 .*only the number/);
+});
+test('a city may have no other names',()=>{
+  assert.deepEqual(edited(c=>{c.alias=''}).errors,[]);
+});
+
+// ---------------------------------------------------------------- where the daily check looks
+test('a price can say which page the daily check reads, which link on it to follow and which words to look for',()=>{
+  const ok=watch=>assert.deepEqual(edited(c=>{c.items[0].watch=watch;c.air=[{name:'Ciampino',price:1.5,note:'Bus.',url:'https://a.it/air',go:'Stops',watch}]}).errors,[],JSON.stringify(watch));
+  ok('https://a.it/fares');ok({url:'https://a.it/fares'});ok({link:'Price list'});ok({url:'https://a.it/fares',link:'Price list',text:['1,21','0,227'],remind:1});
+  const no=(watch,...parts)=>refused(edited(c=>{c.items[0].watch=watch}),/BIT.*"watch"/,...parts);
+  no('a.it/fares',/https/);no({},/address/);no([],/address/);no({url:'a.it'},/"url".*https/);no({link:''},/"link"/);no({text:'free'},/"text".*list/);no({text:[]},/"text"/);no({words:['free']},/"words"/);no({remind:true},/"remind".*1/);
+});
+test('the card can have a page for each of its prices',()=>{
+  const tap={price:1.5,cap:8.5,note:'Tap.',url:'https://a.it/tap'}, card=watch=>edited(c=>{c.tap={...tap,watch}});
+  const pages=watch=>prices(card(watch).data.cities[0]).slice(0,2).map(x=>x.watch);
+  assert.deepEqual(pages(undefined),[undefined,undefined]);
+  assert.deepEqual(pages('https://a.it/fares'),['https://a.it/fares','https://a.it/fares']);
+  assert.deepEqual(pages({cap:{url:'https://a.it/caps',link:'PDF'}}),[undefined,{url:'https://a.it/caps',link:'PDF'}]);
+  refused(card({cap:'a.it'}),/tap.*"watch".*https/);refused(card({cap:'https://a.it/caps',day:'https://a.it'}),/"day"/);
+});

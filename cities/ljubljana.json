@@ -1,0 +1,70 @@
+{
+  "name": "Ljubljana",
+  "country": "Slovenia",
+  "alias": "Lubiana",
+  "checked": "2026-12-23",
+  "ride": "One ride: a bus trip. With Urbana, transfers within 90 minutes are included.",
+  "where": "On the bus you can tap your contactless card, but you pay again every time you change. With Urbana, card or app, transfers are free for 90 minutes.",
+  "app": {
+    "name": "Urbana",
+    "ios": 1608543324,
+    "android": "com.margento.urbanaplus",
+    "web": "https://www.lpp.si/en/public-transport/price-list/"
+  },
+  "tap": {
+    "price": 1.50,
+    "url": "https://www.lpp.si/en/public-transport/price-list/",
+    "watch": {"link": "PRICE LIST OF TICKETS"},
+    "note": "One ride in zone 1. Transfers aren't included."
+  },
+  "items": [
+    {
+      "id": "u",
+      "kind": "ticket",
+      "name": "Single ride with Urbana",
+      "price": 1.50,
+      "rides": 1,
+      "note": "Zone 1, transfers included for 90 minutes.",
+      "url": "https://www.lpp.si/en/public-transport/price-list/",
+      "watch": {"link": "PRICE LIST OF TICKETS"}
+    },
+    {
+      "id": "sl1",
+      "kind": "day",
+      "name": "Slovenia pass, 1 day",
+      "price": 18,
+      "span": 1,
+      "note": "Buses and trains all over the country.",
+      "url": "https://www.lpp.si/vozovnica-slovenija/"
+    },
+    {
+      "id": "sl7",
+      "kind": "pass",
+      "name": "Slovenia pass, 7 days",
+      "price": 36,
+      "span": 7,
+      "note": "Buses and trains all over the country.",
+      "url": "https://www.lpp.si/vozovnica-slovenija/"
+    },
+    {
+      "id": "m",
+      "kind": "pass",
+      "name": "Monthly pass, zone 1",
+      "price": 37,
+      "span": 30,
+      "note": "You can lend it to other people.",
+      "url": "https://www.lpp.si/en/public-transport/price-list/",
+      "watch": {"link": "PRICE LIST OF TICKETS"}
+    }
+  ],
+  "air": [
+    {
+      "name": "Brnik",
+      "price": 4,
+      "note": "Regular bus to the main station, few departures in the evening. A little cheaper at weekends and on public holidays. Shared shuttles cost more.",
+      "url": "https://www.lju-airport.si/en/transport/bus/",
+      "watch": {"url": "https://arriva.si/en/passenger-transport/price-list/", "link": "Price list for transports in public intercity line traffic"},
+      "go": "Airport bus"
+    }
+  ]
+}

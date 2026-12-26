@@ -1,0 +1,112 @@
+{
+  "name": "Zagreb",
+  "country": "Croatia",
+  "alias": "Zagabria",
+  "checked": "2026-12-23",
+  "ride": "One ride: up to 30 minutes, transfers included.",
+  "where": "In the Moj ZET app and at kiosks; from the driver it costs more. Contactless payment on board has been announced for summer 2027.",
+  "app": {
+    "name": "Moj ZET",
+    "ios": 6447687095,
+    "android": "com.zetmobile",
+    "web": "https://www.zet.hr/cijene-prodaja-i-placanje/50"
+  },
+  "items": [
+    {
+      "id": "m30",
+      "kind": "ticket",
+      "name": "30-minute ticket",
+      "price": 0.53,
+      "rides": 1,
+      "note": "€0.80 from the driver.",
+      "url": "https://www.zet.hr/cijene-prodaja-i-placanje/cijene-karata-grad-zagreb/400",
+      "watch": {"url": "https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses", "remind": 1}
+    },
+    {
+      "id": "m60",
+      "kind": "ticket",
+      "name": "60-minute ticket",
+      "price": 0.93,
+      "note": "€1.33 from the driver.",
+      "url": "https://www.zet.hr/cijene-prodaja-i-placanje/cijene-karata-grad-zagreb/400",
+      "watch": {"url": "https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses", "remind": 1}
+    },
+    {
+      "id": "m90",
+      "kind": "ticket",
+      "name": "90-minute ticket",
+      "price": 1.33,
+      "note": "€1.99 from the driver.",
+      "url": "https://www.zet.hr/cijene-prodaja-i-placanje/cijene-karata-grad-zagreb/400",
+      "watch": {"url": "https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses", "remind": 1}
+    },
+    {
+      "id": "g1",
+      "kind": "day",
+      "name": "Day pass",
+      "price": 3.98,
+      "span": 1,
+      "note": "Unlimited travel.",
+      "url": "https://www.zet.hr/cijene-prodaja-i-placanje/cijene-karata-grad-zagreb/400",
+      "watch": {"url": "https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses", "remind": 1}
+    },
+    {
+      "id": "g3",
+      "kind": "day",
+      "name": "3-day pass",
+      "price": 9.29,
+      "span": 3,
+      "note": "Unlimited travel.",
+      "url": "https://www.zet.hr/cijene-prodaja-i-placanje/cijene-karata-grad-zagreb/400",
+      "watch": {"url": "https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses", "text": ["daily tickets are 3,98 €"], "remind": 1}
+    },
+    {
+      "id": "g7",
+      "kind": "pass",
+      "name": "7-day pass",
+      "price": 19.91,
+      "span": 7,
+      "note": "Unlimited travel.",
+      "url": "https://www.zet.hr/cijene-prodaja-i-placanje/cijene-karata-grad-zagreb/400",
+      "watch": {"url": "https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses", "text": ["daily tickets are 3,98 €"], "remind": 1}
+    },
+    {
+      "id": "m",
+      "kind": "pass",
+      "name": "Monthly pass",
+      "price": 47.78,
+      "span": "month",
+      "personal": 1,
+      "note": "Calendar month, with a personal card.",
+      "url": "https://www.zet.hr/cijene-prodaja-i-placanje/cijene-karata-grad-zagreb/400",
+      "watch": {"url": "https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses", "text": ["daily tickets are 3,98 €"], "remind": 1}
+    },
+    {
+      "id": "g30",
+      "kind": "pass",
+      "name": "30-day pass",
+      "price": 53.09,
+      "span": 30,
+      "note": "From any day you like.",
+      "url": "https://www.zet.hr/cijene-prodaja-i-placanje/cijene-karata-grad-zagreb/400",
+      "watch": {"url": "https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses", "text": ["daily tickets are 3,98 €"], "remind": 1}
+    }
+  ],
+  "air": [
+    {
+      "name": "Bus 290",
+      "price": 2.65,
+      "note": "To Kvaternikov trg, with the ticket for two zones: the airport is in zone 2.",
+      "url": "https://www.zet.hr/cijene-prodaja-i-placanje/cijene-karata-izdvojena-podrucja/56",
+      "watch": {"url": "https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses", "text": ["daily tickets are 3,98 €"], "remind": 1},
+      "go": "Two-zone tickets"
+    },
+    {
+      "name": "Pleso shuttle",
+      "price": 9,
+      "note": "Direct to the bus station.",
+      "url": "https://plesoprijevoz.hr/Timetable/Zagreb?culture=en",
+      "go": "Times and prices"
+    }
+  ]
+}

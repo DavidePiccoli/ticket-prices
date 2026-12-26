@@ -1,0 +1,83 @@
+{
+  "name": "San Marino",
+  "country": "Republic of San Marino",
+  "alias": "",
+  "checked": "2026-12-26",
+  "free": {
+    "until": "2027-03-31",
+    "note": "Regular buses and the on-demand Smuvi buses are free until 31 March 2027.",
+    "url": "https://www.visitsanmarino.com/pub1/VisitSM/en/contenuto/Vivi/Smuvi.html"
+  },
+  "ride": "One ride: a bus trip.",
+  "where": "Until 31 March 2027 you can board the buses without a ticket: after that, check the official site to see if they're still free. On-demand buses are booked in the Smuvi app; you pay for the cable car at the station.",
+  "app": {
+    "name": "Smuvi",
+    "ios": 6754991869,
+    "android": "com.shotl.smuvi",
+    "web": "https://www.visitsanmarino.com/pub1/VisitSM/en/contenuto/Vivi/Smuvi.html",
+    "infoOnly": 1,
+    "does": "booking on-demand buses"
+  },
+  "items": [
+    {
+      "id": "s",
+      "kind": "ticket",
+      "name": "Single bus ride",
+      "price": 1.20,
+      "rides": 1,
+      "note": "Normal fare, suspended until 31 March 2027.",
+      "url": "https://www.aass.sm/site/home/trasporti/servizio-autobus/servizio-autobus-a-chiamata-smuvi.html",
+      "watch": {"url": "https://www.visitsanmarino.com/pub1/VisitSM/en/contenuto/Vivi/Smuvi.html", "text": ["Until 31 March 2027 public transport will be completely free of charge"]},
+      "shop": "Official page"
+    },
+    {
+      "id": "c12",
+      "kind": "ticket",
+      "name": "12-ride bus ticket",
+      "price": 10,
+      "rides": 12,
+      "note": "Normal fare, suspended until 31 March 2027.",
+      "url": "https://www.aass.sm/site/home/trasporti/servizio-autobus/servizio-autobus-a-chiamata-smuvi.html",
+      "watch": {"url": "https://www.visitsanmarino.com/pub1/VisitSM/en/contenuto/Vivi/Smuvi.html", "text": ["Until 31 March 2027 public transport will be completely free of charge"]},
+      "shop": "Official page"
+    },
+    {
+      "id": "f1",
+      "kind": "ticket",
+      "name": "Cable car, one way",
+      "price": 4,
+      "note": "From Borgo Maggiore to the historic centre in 2 minutes.",
+      "url": "https://www.visitsanmarino.com/pub1/VisitSM/en/contenuto/Vivi/Funivia.html",
+      "shop": "Times and fares"
+    },
+    {
+      "id": "f2",
+      "kind": "ticket",
+      "name": "Cable car, return",
+      "price": 7,
+      "note": "From Borgo Maggiore to the historic centre.",
+      "url": "https://www.visitsanmarino.com/pub1/VisitSM/en/contenuto/Vivi/Funivia.html",
+      "shop": "Times and fares"
+    },
+    {
+      "id": "fg",
+      "kind": "day",
+      "name": "Cable car, 1 day",
+      "price": 10,
+      "note": "As many rides as you like.",
+      "url": "https://www.visitsanmarino.com/pub1/VisitSM/en/contenuto/Vivi/Funivia.html",
+      "shop": "Times and fares"
+    },
+    {
+      "id": "m",
+      "kind": "pass",
+      "name": "Monthly bus pass",
+      "price": 25,
+      "span": "month",
+      "note": "Normal fare, suspended until 31 March 2027.",
+      "url": "https://www.aass.sm/site/home/trasporti/servizio-autobus/servizio-autobus-a-chiamata-smuvi.html",
+      "watch": {"url": "https://www.visitsanmarino.com/pub1/VisitSM/en/contenuto/Vivi/Smuvi.html", "text": ["Until 31 March 2027 public transport will be completely free of charge"]},
+      "shop": "Official page"
+    }
+  ]
+}

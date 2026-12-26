@@ -1,0 +1,73 @@
+{
+  "name": "Valletta",
+  "country": "Malta",
+  "alias": "La Valletta",
+  "checked": "2026-12-26",
+  "ride": "One ride: up to 2 hours anywhere on the island, transfers included.",
+  "where": "You pay on board, in cash or with a contactless card. Multi-day cards are sold in the Tallinja app.",
+  "app": {
+    "name": "Tallinja",
+    "ios": 1074287322,
+    "android": "com.mpt.tallinjaapp",
+    "web": "https://www.publictransport.com.mt/fares-and-tickets/"
+  },
+  "tap": {
+    "price": [2, "2027-06-13", 2.50],
+    "url": "https://www.publictransport.com.mt/fares-and-tickets/",
+    "note": "Tap your card on the reader next to the driver. At night a ride costs €3."
+  },
+  "items": [
+    {
+      "id": "c12",
+      "kind": "ticket",
+      "name": "12-ride ticket",
+      "price": 19,
+      "rides": 12,
+      "note": "Twelve daytime rides, which several people can share.",
+      "url": "https://www.publictransport.com.mt/fares-and-tickets/"
+    },
+    {
+      "id": "f4",
+      "kind": "day",
+      "name": "Explore Flex, 4 days",
+      "price": 21,
+      "span": 4,
+      "note": "Four days, not necessarily in a row, direct routes included.",
+      "url": "https://www.publictransport.com.mt/fares-and-tickets/"
+    },
+    {
+      "id": "e7",
+      "kind": "pass",
+      "name": "Explore, 7 days",
+      "price": 25,
+      "span": 7,
+      "note": "Unlimited travel in Malta and Gozo.",
+      "url": "https://www.publictransport.com.mt/fares-and-tickets/"
+    },
+    {
+      "id": "f7",
+      "kind": "pass",
+      "name": "Explore Flex, 7 days",
+      "price": 27,
+      "span": 7,
+      "note": "Seven days, not necessarily in a row, direct routes included.",
+      "url": "https://www.publictransport.com.mt/fares-and-tickets/"
+    }
+  ],
+  "air": [
+    {
+      "name": "Bus X4",
+      "price": [2, "2027-06-13", 2.50],
+      "note": "From the airport to Valletta with the normal ticket.",
+      "url": "https://www.publictransport.com.mt/fares-and-tickets/",
+      "go": "Tickets and cards"
+    },
+    {
+      "name": "TD direct routes",
+      "price": 3,
+      "note": "Fewer stops, to the hotel areas.",
+      "url": "https://www.publictransport.com.mt/fares-and-tickets/",
+      "go": "Tickets and cards"
+    }
+  ]
+}

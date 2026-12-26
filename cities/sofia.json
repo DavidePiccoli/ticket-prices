@@ -1,0 +1,78 @@
+{
+  "name": "Sofia",
+  "country": "Bulgaria",
+  "alias": "",
+  "checked": "2026-12-23",
+  "ride": "One ride: up to 30 minutes, transfers included.",
+  "where": "Your contactless card is all you need, in the metro and on board. Once you've spent the price of a day pass, you pay nothing more.",
+  "app": {
+    "name": "Sofia2Go",
+    "ios": 6747072901,
+    "android": "com.sofiatraffic.sofiago",
+    "web": "https://www.sofiatraffic.bg/en/info-center/daily-pass"
+  },
+  "tap": {
+    "price": 0.80,
+    "cap": 2,
+    "url": "https://www.sofiatraffic.bg/en/info-center/bilet",
+    "note": "This is the “30+” ticket. One card per person, and always the same one."
+  },
+  "items": [
+    {
+      "id": "s60",
+      "kind": "ticket",
+      "name": "60-minute ticket (“60+”)",
+      "price": 1.10,
+      "note": "Only on the city's transport card.",
+      "url": "https://www.metropolitan.bg/en/information-for-citizens/trip-cards-sofia-metro"
+    },
+    {
+      "id": "g",
+      "kind": "day",
+      "name": "Day pass",
+      "price": 2,
+      "span": 1,
+      "note": "Until the end of service. With a contactless card it kicks in by itself.",
+      "url": "https://www.sofiatraffic.bg/en/info-center/daily-pass"
+    },
+    {
+      "id": "h24",
+      "kind": "day",
+      "name": "24-hour pass",
+      "price": 3,
+      "span": 1,
+      "note": "From first validation.",
+      "url": "https://www.sofiatraffic.bg/en/info-center/24-hour-pass"
+    },
+    {
+      "id": "h72",
+      "kind": "day",
+      "name": "72-hour pass",
+      "price": 7.60,
+      "span": 3,
+      "note": "From first validation.",
+      "url": "https://www.sofiatraffic.bg/en/info-center/72-hour-card"
+    },
+    {
+      "id": "m",
+      "kind": "pass",
+      "name": "Monthly pass",
+      "price": 25.50,
+      "span": 30,
+      "personal": 1,
+      "note": "All routes. You need a personal card.",
+      "url": "https://www.sofiatraffic.bg/bg/info-center/prevozni-dokumenti-2026",
+      "watch": {"remind": 1}
+    }
+  ],
+  "air": [
+    {
+      "name": "Metro M4",
+      "price": 0.80,
+      "note": "From Terminal 2 to the centre, same fare as in the city.",
+      "url": "https://sofia-airport.eu/en/access/transportation/",
+      "watch": "https://www.metropolitan.bg/en/information-for-citizens/trip-cards-sofia-metro",
+      "go": "Airport website"
+    }
+  ]
+}

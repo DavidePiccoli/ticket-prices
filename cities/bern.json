@@ -1,0 +1,49 @@
+{
+  "name": "Bern",
+  "country": "Switzerland",
+  "alias": "Berne Berna",
+  "checked": "2026-12-26",
+  "cur": "CHF",
+  "ride": "One ride: up to 60 minutes in zones 100 and 101, transfers included.",
+  "where": "In the öV Plus app or at the ticket machines at every stop.",
+  "app": {
+    "name": "öV Plus",
+    "ios": 342335298,
+    "android": "ch.glue.android.mezi",
+    "web": "https://www.mylibero.ch/de/tickets/tageskarte-bern"
+  },
+  "tip": [
+    "Staying overnight in Bern? Your hotel gives you the Bern Ticket: free public transport for your whole stay.",
+    "https://bern.com/en/inform/bern-ticket/bern-ticket-for-overnight-guests",
+    "How to get it"
+  ],
+  "items": [
+    {
+      "id": "s",
+      "kind": "ticket",
+      "name": "Single ticket, zones 100/101",
+      "price": 5.40,
+      "rides": 1,
+      "note": "Buses, trams and trains in the city. Price since 13 December 2026.",
+      "url": "https://www.mylibero.ch/de/tickets/einzelbillette"
+    },
+    {
+      "id": "g",
+      "kind": "day",
+      "name": "Day pass, zones 100/101",
+      "price": 10.80,
+      "span": 1,
+      "note": "Unlimited travel for one day. It costs the same as two single tickets.",
+      "url": "https://www.mylibero.ch/de/tickets/tageskarte-bern"
+    },
+    {
+      "id": "m",
+      "kind": "pass",
+      "name": "Monthly pass, zones 100/101",
+      "price": 82,
+      "span": 30,
+      "note": "For long stays: with the Bern Ticket, tourists don't need it.",
+      "url": "https://www.mylibero.ch/de/libero-abo/bern"
+    }
+  ]
+}

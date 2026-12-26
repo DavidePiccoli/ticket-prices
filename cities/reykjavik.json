@@ -1,0 +1,50 @@
+{
+  "name": "Reykjavík",
+  "country": "Iceland",
+  "alias": "",
+  "checked": "2026-12-26",
+  "cur": "ISK",
+  "ride": "One ride: up to 75 minutes, transfers included.",
+  "where": "Tap your contactless card or phone on board, or use the Klappið app or a Klapp card.",
+  "app": {
+    "name": "Klappið",
+    "ios": 1522675092,
+    "android": "is.klappid",
+    "web": "https://www.straeto.is/en/fares/pricing"
+  },
+  "tap": {
+    "price": [690, "2027-01-04", 700],
+    "cap": [2070, "2027-01-04", 2100],
+    "week": [6210, "2027-01-04", 6300],
+    "url": "https://www.straeto.is/en/fares/capping",
+    "watch": {"price": "https://www.straeto.is/en/fares/pricing", "cap": {"text": ["3 journeys per day"]}, "week": {"text": ["9 journeys per week"]}},
+    "note": "After 3 rides in a day, or 9 in a week, you travel free: always use the same card or phone. With the Klappið app or a Klapp card it works the same way."
+  },
+  "items": [
+    {
+      "id": "g30",
+      "kind": "pass",
+      "name": "30-day pass",
+      "price": [12000, "2027-01-04", 12400],
+      "span": 30,
+      "note": "Unlimited travel in the capital area.",
+      "url": "https://www.straeto.is/en/fares/pricing"
+    }
+  ],
+  "air": [
+    {
+      "name": "Keflavík, bus 55",
+      "price": 2400,
+      "note": "Regular bus, the cheapest option. Few departures on public holidays.",
+      "url": "https://www.straeto.is/en/route-planner/bus-kefairport",
+      "go": "Airport bus"
+    },
+    {
+      "name": "Keflavík, Flybus",
+      "price": 3999,
+      "note": "Direct coach timed to meet flights.",
+      "url": "https://flybus.is/plan-your-trip/prices/",
+      "go": "Flybus prices"
+    }
+  ]
+}

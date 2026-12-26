@@ -1,0 +1,51 @@
+{
+  "name": "Andorra la Vella",
+  "country": "Andorra",
+  "alias": "",
+  "checked": "2026-12-26",
+  "ride": "One ride: a bus trip within one zone.",
+  "where": "Buy your ticket on board or in the FEDA Mou-te app. Card payment on all buses has also been announced, starting in November 2026.",
+  "app": {
+    "name": "FEDA Mou-te",
+    "ios": 1473798601,
+    "android": "de.hafas.android.andorra",
+    "web": "https://bus.ad/tarifes/"
+  },
+  "items": [
+    {
+      "id": "z1",
+      "kind": "ticket",
+      "name": "Single ride, 1 zone",
+      "price": 1.90,
+      "rides": 1,
+      "note": "For getting around the capital and the neighbouring towns.",
+      "url": "https://bus.ad/tarifes/"
+    },
+    {
+      "id": "z2",
+      "kind": "ticket",
+      "name": "Single ride, 2 zones",
+      "price": 3.45,
+      "note": "For the nearest valleys.",
+      "url": "https://bus.ad/tarifes/"
+    },
+    {
+      "id": "z3",
+      "kind": "ticket",
+      "name": "Single ride, 3 zones",
+      "price": 4.80,
+      "note": "For going as far as the country's borders.",
+      "url": "https://bus.ad/tarifes/"
+    },
+    {
+      "id": "m",
+      "kind": "pass",
+      "name": "Monthly pass for residents",
+      "price": 30,
+      "note": "Only for people who live in Andorra.",
+      "url": "https://bus.ad/tarifes/",
+      "watch": {"text": ["T-Mensual: 30"]}
+    }
+  ],
+  "more": ["Andorra has no trains: most people arrive by coach, from Barcelona or Toulouse."]
+}

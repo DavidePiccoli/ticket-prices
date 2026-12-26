@@ -1,0 +1,39 @@
+{
+  "name": "Chișinău",
+  "country": "Moldova",
+  "alias": "Kishinev",
+  "checked": "2026-12-26",
+  "cur": "MDL",
+  "ride": "One ride: a trip on one vehicle only.",
+  "where": "You pay the conductor on board, almost always in cash. Contactless cards only work on trolleybuses 22, 23, 24 and 30 and on some buses.",
+  "items": [
+    {
+      "id": "s",
+      "kind": "ticket",
+      "name": "Single ride",
+      "price": 7,
+      "rides": 1,
+      "note": "Buses and trolleybuses, since 1 May 2026.",
+      "url": "https://rtec.md/tarife/"
+    },
+    {
+      "id": "m",
+      "kind": "pass",
+      "name": "Monthly pass",
+      "price": 273,
+      "span": "month",
+      "personal": 1,
+      "note": "All routes for one calendar month.",
+      "url": "https://rtec.md/tarife/"
+    }
+  ],
+  "air": [
+    {
+      "name": "Trolleybus 30",
+      "price": 7,
+      "note": "From the airport to the centre for the price of a normal ride. Contactless cards work on this one.",
+      "url": "https://rtec.md/tarife/",
+      "go": "Fares"
+    }
+  ]
+}

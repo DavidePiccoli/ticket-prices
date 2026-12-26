@@ -1,0 +1,73 @@
+{
+  "name": "Helsinki",
+  "country": "Finland",
+  "alias": "Helsingfors",
+  "checked": "2026-12-26",
+  "ride": "One ride: up to 80 minutes in zones A and B, transfers included.",
+  "where": "Just tap your contactless card on the readers. In the HSL app, a single ticket costs a few cents less.",
+  "app": {
+    "name": "HSL",
+    "ios": 1340229182,
+    "android": "fi.hsl.app",
+    "web": "https://www.hsl.fi/en/tickets-and-fares/single-tickets/single-ticket-prices-in-the-hsl-area"
+  },
+  "tap": {
+    "price": [3.50, "2027-01-01", 3.55],
+    "cap": [10.60, "2027-01-01", 10.80],
+    "url": "https://www.hsl.fi/en/customer-service/support-and-instructions/instructions-for-contactless-payment",
+    "watch": {"price": {"url": "https://helsinkiplanner.com/helsinki-public-transport-guide/", "remind": 1}, "cap": {"url": "https://helsinkiplanner.com/helsinki-day-ticket/", "remind": 1}},
+    "note": "Zones AB. Always the same card, every time you change too."
+  },
+  "items": [
+    {
+      "id": "s",
+      "kind": "ticket",
+      "name": "Single ticket AB, in the app",
+      "price": [3.30, "2027-01-01", 3.35],
+      "rides": 1,
+      "note": "Trams, metro, buses, local trains and the Suomenlinna ferry.",
+      "url": "https://www.hsl.fi/en/tickets-and-fares/single-tickets/single-ticket-prices-in-the-hsl-area",
+      "watch": {"url": "https://helsinkiplanner.com/helsinki-public-transport-guide/", "remind": 1}
+    },
+    {
+      "id": "g",
+      "kind": "day",
+      "name": "1-day pass AB",
+      "price": [10.60, "2027-01-01", 10.80],
+      "span": 1,
+      "note": "Unlimited travel for 24 hours.",
+      "url": "https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area",
+      "watch": {"url": "https://helsinkiplanner.com/helsinki-day-ticket/", "remind": 1}
+    },
+    {
+      "id": "gabc",
+      "kind": "day",
+      "name": "1-day pass ABC",
+      "price": [12.80, "2027-01-01", 13.20],
+      "span": 1,
+      "note": "As above, plus the airport.",
+      "url": "https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area",
+      "watch": {"url": "https://helsinkiplanner.com/helsinki-day-ticket/", "remind": 1}
+    },
+    {
+      "id": "m",
+      "kind": "pass",
+      "name": "30-day pass AB",
+      "price": [73.90, "2027-01-01", 75.30],
+      "span": 30,
+      "note": "Unlimited travel in the city.",
+      "url": "https://www.hsl.fi/en/tickets-and-fares/single-tickets/single-ticket-prices-in-the-hsl-area",
+      "watch": {"url": "https://helsinkiplanner.com/helsinki-public-transport-guide/", "text": ["3.55"], "remind": 1}
+    }
+  ],
+  "air": [
+    {
+      "name": "Vantaa",
+      "price": [4.80, "2027-01-01", 4.90],
+      "note": "Trains I and P, zones ABC, with a contactless card.",
+      "url": "https://www.hsl.fi/en/travelling/visitors/airport-train",
+      "watch": {"url": "https://helsinkiplanner.com/helsinki-public-transport-guide/", "remind": 1},
+      "go": "Airport train"
+    }
+  ]
+}

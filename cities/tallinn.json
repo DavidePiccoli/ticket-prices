@@ -1,0 +1,68 @@
+{
+  "name": "Tallinn",
+  "country": "Estonia",
+  "alias": "",
+  "checked": "2026-12-26",
+  "ride": "One ride: up to 1 hour, transfers included.",
+  "where": "Just tap your contactless card on the reader by the front door. For multi-day passes, use the QR code in the Pilet.ee app.",
+  "app": {
+    "name": "Pilet.ee",
+    "ios": 1518803712,
+    "android": "com.pilet.ee.live",
+    "web": "https://tallinn.pilet.ee/en/home"
+  },
+  "tap": {
+    "price": 2,
+    "cap": 5.50,
+    "url": "https://www.visittallinn.ee/eng/visitor/plan/transport/public-transport",
+    "note": "Trams, buses and trolleybuses. One card per person, and always the same one."
+  },
+  "items": [
+    {
+      "id": "g1",
+      "kind": "day",
+      "name": "1-day pass",
+      "price": 5.50,
+      "span": 1,
+      "note": "With a contactless card it kicks in by itself.",
+      "url": "https://www.visittallinn.ee/eng/visitor/plan/transport/public-transport"
+    },
+    {
+      "id": "g3",
+      "kind": "day",
+      "name": "3-day pass",
+      "price": 9,
+      "span": 3,
+      "note": "Unlimited travel.",
+      "url": "https://www.visittallinn.ee/eng/visitor/plan/transport/public-transport"
+    },
+    {
+      "id": "g5",
+      "kind": "day",
+      "name": "5-day pass",
+      "price": 11,
+      "span": 5,
+      "note": "Unlimited travel.",
+      "url": "https://www.visittallinn.ee/eng/visitor/plan/transport/public-transport"
+    },
+    {
+      "id": "g30",
+      "kind": "pass",
+      "name": "30-day pass",
+      "price": 30,
+      "span": 30,
+      "note": "Unlimited travel.",
+      "url": "https://www.tallinn.ee/en/pilet/public-transport-tickets-tallinn",
+      "watch": "https://www.visittallinn.ee/eng/visitor/plan/transport/public-transport"
+    }
+  ],
+  "air": [
+    {
+      "name": "Lennart Meri",
+      "price": 2,
+      "note": "The airport is in the city: the normal ticket is valid.",
+      "url": "https://www.visittallinn.ee/eng/visitor/plan/transport/public-transport",
+      "go": "City transport"
+    }
+  ]
+}
