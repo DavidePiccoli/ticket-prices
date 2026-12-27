@@ -60,20 +60,24 @@
   "andorra-la-vella/z1": {
    "labels": [
     "zones. Tarifes des de l'# de setembre Zona # Zona # Tarifa senzilla: "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "andorra-la-vella/z2": {
    "labels": [
     "il?lim. Tarifes des de l'# de setembre Zona # Zona # Tarifa senzilla: "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "andorra-la-vella/z3": {
    "labels": [
     "# Tarifes des de l'# de setembre Zona # Zona # Tarifa senzilla: "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "andorra-la-vella/m": {
-   "labels": []
+   "labels": [],
+   "unread": "2026-12-27"
   },
   "athens/tap.price": {
    "labels": [
@@ -95,7 +99,7 @@
   "athens/h24": {
    "labels": [
     "DAILY TICKET Full price: ",
-    "&bull;#-hour €",
+    "•#-hour €",
     "amounting to "
    ]
   },
@@ -216,17 +220,20 @@
    "labels": [
     "#-# # Min. #.# #.# ",
     "#-# # Min. #.# #.# #.# #.# # # Min. #.# #.# #.# #.# # # Min. "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "bern/g": {
    "labels": [
     "Min. #.# #.# "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "bern/m": {
    "labels": [
     "Monatsabo Bern Zone #. Klasse #. Klasse #. Klasse #-# "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "bratislava/tap.price": {
    "labels": [
@@ -1410,28 +1417,34 @@
    "labels": []
   },
   "san-marino/s": {
-   "labels": []
+   "labels": [],
+   "unread": "2026-12-27"
   },
   "san-marino/c12": {
-   "labels": []
+   "labels": [],
+   "unread": "2026-12-27"
   },
   "san-marino/f1": {
    "labels": [
     "One-way: € "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "san-marino/f2": {
    "labels": [
     "Round-trip: € "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "san-marino/fg": {
    "labels": [
     "Day pass: €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "san-marino/m": {
-   "labels": []
+   "labels": [],
+   "unread": "2026-12-27"
   },
   "sarajevo/s": {
    "labels": [
@@ -1457,7 +1470,8 @@
    "labels": [
     "електронски ",
     "#,# сите линии "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "skopje/c": {
    "labels": [
@@ -1467,18 +1481,21 @@
     "сите линии #,# #,# ",
     "еден правец ",
     "деца два правци "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "skopje/g": {
    "labels": [
     "дневен билет сите линии "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "skopje/m": {
    "labels": [
     "#(еден) Месечен билет градски линии ",
     "#(еден) Месечен билет градски линии #.#,# "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "skopje/air.Airport bus": {
    "labels": [
@@ -1655,43 +1672,50 @@
    "labels": [
     "fare of €",
     "(Winter) €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "valletta/c12": {
    "labels": [
     "Travel Cards €",
     "card costs €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "valletta/f4": {
    "labels": [
     "Started From €",
     "Offers €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "valletta/e7": {
    "labels": [
     "and costs €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "valletta/f7": {
    "labels": [
     "Days # days Unlimited Travel – Non-shareable Available through: Sales Offices Ticket Machines Retail Outlets tallinja app Get Started €",
     "Services €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "valletta/air.Bus X4": {
    "labels": [
     "fare of €",
     "(Winter) €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "valletta/air.TD direct routes": {
    "labels": [
     "Routes (N) €",
     "Services (S) €",
     "Routes (TD) €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "vienna/s": {
    "why": "absent"
@@ -1759,7 +1783,8 @@
   "vilnius/air.Vilnius, train": {
    "labels": [
     "Station costs €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "warsaw/m75": {
    "labels": [
@@ -1856,6 +1881,1419 @@
    "labels": []
   }
  },
- "rules": {},
+ "rules": {
+  "amsterdam/h1/1 hour": {
+   "url": "https://www.gvb.nl/en/prices",
+   "labels": [
+    "for #. Rate # Order GVB ",
+    "bike) € #,# Order GVB "
+   ]
+  },
+  "amsterdam/g2/48 hours": {
+   "url": "https://www.gvb.nl/en/prices",
+   "labels": [
+    "Rate # # days ("
+   ]
+  },
+  "amsterdam/g3/72 hours": {
+   "url": "https://www.gvb.nl/en/prices",
+   "labels": [
+    "Rate # # days (# hours) € #,# # days ("
+   ]
+  },
+  "amsterdam/t1/1 day": {
+   "url": "https://gvb.nl/en/travel-products/tourists/amsterdam-travel-ticket",
+   "labels": [
+    "Costs # # "
+   ]
+  },
+  "amsterdam/t3/3 days": {
+   "url": "https://gvb.nl/en/travel-products/tourists/amsterdam-travel-ticket",
+   "labels": [
+    "days € #,# € #,# "
+   ]
+  },
+  "amsterdam/g7/7 days": {
+   "url": "https://www.gvb.nl/en/prices",
+   "labels": [
+    "ticket, # - ",
+    "#,# # days (# hours) € #,# # days (# hours) € #,# # days (# hours) € #,# # days (# hours) € #,# "
+   ]
+  },
+  "amsterdam/g7/168 hours": {
+   "url": "https://www.gvb.nl/en/prices",
+   "labels": [
+    "#,# # days (# hours) € #,# # days (# hours) € #,# # days (# hours) € #,# # days (# hours) € #,# # days ("
+   ]
+  },
+  "athens/tap.price/90 minutes": {
+   "url": "https://www.oasa.gr/en/tickets/products/contactless-payments-with-bank-cards/",
+   "labels": [
+    "Payments "
+   ]
+  },
+  "athens/s/90 minutes": {
+   "url": "https://www.oasa.gr/en/tickets/prices-of-products/",
+   "labels": [
+    "TICKETS ",
+    "term is ",
+    "means for ",
+    "line, for ",
+    "Tickets ): • "
+   ]
+  },
+  "athens/h24/24 hours": {
+   "url": "https://www.oasa.gr/en/tickets/prices-of-products/",
+   "labels": [
+    "Piraeus Port ",
+    "line. Valid for ",
+    "for # X ",
+    "#-minute €#.# •",
+    "days (# x ",
+    "BUS LINES "
+   ]
+  },
+  "athens/g5/5 days": {
+   "url": "https://www.oasa.gr/en/tickets/prices-of-products/",
+   "labels": [
+    "Airport and metro line # for the route part Koropi – Airport. ",
+    "& X# The "
+   ]
+  },
+  "athens/t3/3 days": {
+   "url": "https://www.oasa.gr/en/tickets/prices-of-products/",
+   "labels": [
+    "line, and metro line # for the route part Koropi – Airport. ",
+    "Airport The ",
+    "bus lines. "
+   ]
+  },
+  "athens/m/30 days": {
+   "url": "https://www.oasa.gr/en/tickets/prices-of-products/",
+   "labels": [
+    "validity lasts ",
+    "- Koropi ",
+    "converted to a "
+   ]
+  },
+  "barcelona/h1/24 hours": {
+   "url": "https://www.holabarcelona.com/tickets/hola-bcn-barcelona-travel-card",
+   "labels": [
+    "for # day (",
+    "of # day ("
+   ]
+  },
+  "barcelona/h2/48 hours": {
+   "url": "https://www.holabarcelona.com/tickets/hola-bcn-barcelona-travel-card",
+   "labels": [
+    "day (# h), # days ("
+   ]
+  },
+  "barcelona/h3/72 hours": {
+   "url": "https://www.holabarcelona.com/tickets/hola-bcn-barcelona-travel-card",
+   "labels": [
+    "day (# h), # days (# h), # days ("
+   ]
+  },
+  "barcelona/h4/96 hours": {
+   "url": "https://www.holabarcelona.com/tickets/hola-bcn-barcelona-travel-card",
+   "labels": [
+    "days (# h), # days (# h), # days ("
+   ]
+  },
+  "barcelona/h5/120 hours": {
+   "url": "https://www.holabarcelona.com/tickets/hola-bcn-barcelona-travel-card",
+   "labels": [
+    "or # days (",
+    "consecutive days ("
+   ]
+  },
+  "berlin/s/2 hours": {
+   "url": "https://www.vbb.de/tickets/einzelfahrausweise/einzelfahrausweis/",
+   "labels": [
+    "Berlin bei "
+   ]
+  },
+  "berlin/q4/2 hours": {
+   "url": "https://www.vbb.de/tickets/einzelfahrausweise/4-fahrten-karte/",
+   "labels": [
+    "Berlin bei "
+   ]
+  },
+  "berlin/h24/24 hours": {
+   "url": "https://www.vbb.de/tickets/tagestickets/24-stunden-karte/",
+   "labels": [
+    "VBB-Tickets: ",
+    "Tagestickets ",
+    "Seite teilen ",
+    "Tageskarten zu ",
+    "Gültigkeitsbeginn ganze ",
+    "Zusatzinformationen ",
+    "Jahren können ",
+    "Ermäßigt ",
+    "Berlin AB #,# #,# ",
+    "(Oder) AB #,# #,# ",
+    "Potsdam AB #,# #,# "
+   ]
+  },
+  "berlin/habc/24 hours": {
+   "url": "https://www.vbb.de/tickets/tagestickets/24-stunden-karte/",
+   "labels": [
+    "VBB-Tickets: ",
+    "Tagestickets ",
+    "Seite teilen ",
+    "Tageskarten zu ",
+    "Gültigkeitsbeginn ganze ",
+    "Zusatzinformationen ",
+    "Jahren können ",
+    "Ermäßigt ",
+    "Berlin AB #,# #,# ",
+    "(Oder) AB #,# #,# ",
+    "Potsdam AB #,# #,# "
+   ]
+  },
+  "bratislava/tap.price/30 minutes": {
+   "url": "https://www.idsbk.sk/en/ticket-prices/single-tickets/",
+   "labels": [
+    "Reduced # regio zones or #+# / "
+   ]
+  },
+  "bratislava/tap.price/60 minutes": {
+   "url": "https://www.idsbk.sk/en/ticket-prices/single-tickets/",
+   "labels": [
+    "€ # regio zones or #+# / "
+   ]
+  },
+  "bratislava/m30/30 minutes": {
+   "url": "https://www.idsbk.sk/en/ticket-prices/single-tickets/",
+   "labels": [
+    "Reduced # regio zones or #+# / "
+   ]
+  },
+  "bratislava/m60/60 minutes": {
+   "url": "https://www.idsbk.sk/en/ticket-prices/single-tickets/",
+   "labels": [
+    "€ # regio zones or #+# / "
+   ]
+  },
+  "bratislava/m60/€1.80": {
+   "url": "https://www.idsbk.sk/en/ticket-prices/single-tickets/",
+   "labels": [
+    "ticket - prices from # Jun # Validity (zone / time) Basic Reduced # regio zones or #+# / # minutes #,# € #,# € # regio zones or #+# / # minutes "
+   ]
+  },
+  "bratislava/h24/24 hours": {
+   "url": "https://www.idsbk.sk/en/ticket-prices/day-tickets/",
+   "labels": [
+    "can buy ",
+    "Reduced zones # + # / ",
+    "zones) / "
+   ]
+  },
+  "bratislava/h24/€5.40": {
+   "url": "https://www.idsbk.sk/en/ticket-prices/day-tickets/",
+   "labels": [
+    "ticket - prices from # Jun # Validity (zone/time) Basic Reduced zones # + # / # hours "
+   ]
+  },
+  "bratislava/h72/72 hours": {
+   "url": "https://www.idsbk.sk/en/ticket-prices/day-tickets/",
+   "labels": [
+    "Reduced zones # + # / # hours #,# € #,# € zones # + # / "
+   ]
+  },
+  "bratislava/h72/€10.70": {
+   "url": "https://www.idsbk.sk/en/ticket-prices/day-tickets/",
+   "labels": [
+    "ticket - prices from # Jun # Validity (zone/time) Basic Reduced zones # + # / # hours #,# € #,# € zones # + # / # hours "
+   ]
+  },
+  "bratislava/g7/168 hours": {
+   "url": "https://www.idsbk.sk/en/ticket-prices/day-tickets/",
+   "labels": [
+    "€ zones # + # / # hours #,# € #,# € zones # + # / "
+   ]
+  },
+  "bratislava/g30/30 days": {
+   "url": "https://www.idsbk.sk/listky-ceny/dokumenty/ → platná od 01.07.2026)",
+   "labels": [
+    "nevyhnutné do "
+   ]
+  },
+  "bratislava/air.M. R. Štefánik/60 minutes": {
+   "url": "https://www.idsbk.sk/en/ticket-prices/single-tickets/",
+   "labels": [
+    "€ # regio zones or #+# / "
+   ]
+  },
+  "brussels/tap.price/60 minutes": {
+   "url": "https://www.stib-mivb.be/buy/your-bank-card-is-your-ticket",
+   "labels": [
+    "vehicles within "
+   ]
+  },
+  "brussels/g/1 day": {
+   "url": "https://www.stib-mivb.be/transport-rules-and-fares → Download the fares decree",
+   "labels": [
+    "voyages #,# EUR Brupass ",
+    "jour #,# EUR STIB ",
+    "groupe -# ans ",
+    "ritten #,# EUR Brupass ",
+    "dag #,# EUR MIVB ",
+    "Groep -# jaar "
+   ]
+  },
+  "brussels/g/€8.50": {
+   "url": "https://www.stib-mivb.be/transport-rules-and-fares → Download the fares decree",
+   "labels": [
+    "bancaire EMV ",
+    "betalen met "
+   ]
+  },
+  "brussels/gb/1 day": {
+   "url": "https://www.stib-mivb.be/buy/brupass-and-brupass-xl-tickets-and-season-tickets",
+   "labels": [
+    "journeys Brupass "
+   ]
+  },
+  "brussels/air.Zaventem/€8.40": {
+   "url": "https://www.stib-mivb.be/travel/other-mobility-solutions/airport-line",
+   "labels": [
+    "ticket for €",
+    "tickets: € "
+   ]
+  },
+  "bucharest/s/120 minutes": {
+   "url": "https://tpbi.ro/en/tickets-and-integrated-subscriptions/",
+   "labels": [
+    "subway / "
+   ]
+  },
+  "bucharest/c10/120 minutes": {
+   "url": "https://tpbi.ro/en/tickets-and-integrated-subscriptions/",
+   "labels": [
+    "subway / "
+   ]
+  },
+  "bucharest/sup/90 minutes": {
+   "url": "https://tpbi.ro/en/tickets-and-subscriptions-for-surface-transport/",
+   "labels": [
+    "journey / ",
+    "journeys / ",
+    "Journeys / ",
+    "of time ("
+   ]
+  },
+  "bucharest/h24/24 hours": {
+   "url": "https://tpbi.ro/en/tickets-and-integrated-subscriptions/",
+   "labels": [
+    "minutes #,# Metropolitan and subway subscription / "
+   ]
+  },
+  "bucharest/h72/72 hours": {
+   "url": "https://tpbi.ro/en/tickets-and-integrated-subscriptions/",
+   "labels": [
+    "minutes #,# Metropolitan and subway subscription / # hours #,# Metropolitan and subway subscription / "
+   ]
+  },
+  "bucharest/m/1 month": {
+   "url": "https://tpbi.ro/en/tickets-and-integrated-subscriptions/",
+   "labels": [
+    "days #,# Metropolitan and subway subscription / ",
+    "same type ("
+   ]
+  },
+  "bucharest/air.Otopeni, train/25 minutes": {
+   "url": "https://www.cfrcalatori.ro/en/bucuresti-nord-railway-station-henri-coanda-airport/",
+   "labels": [
+    "about # – "
+   ]
+  },
+  "bucharest/air.Otopeni, train/14 lei": {
+   "url": "https://www.cfrcalatori.ro/en/bucuresti-nord-railway-station-henri-coanda-airport/",
+   "labels": [
+    "lei The price of a ticket is "
+   ]
+  },
+  "budapest/s/700 Ft": {
+   "url": "https://bkk.hu/en/tickets-and-passes/prices/",
+   "labels": [
+    "the spot "
+   ]
+  },
+  "budapest/m30/30 minutes": {
+   "url": "https://bkk.hu/en/tickets-and-passes/prices/",
+   "labels": [
+    "travelcards "
+   ]
+  },
+  "budapest/m90/90 minutes": {
+   "url": "https://bkk.hu/en/tickets-and-passes/prices/",
+   "labels": [
+    "travelcards #-minute ticket # Ft Read more "
+   ]
+  },
+  "budapest/h24/24 hours": {
+   "url": "https://bkk.hu/en/tickets-and-passes/prices/",
+   "labels": [
+    "more #-minute ticket # Ft Read more ",
+    "Card Budapest Card for "
+   ]
+  },
+  "budapest/h72/72 hours": {
+   "url": "https://bkk.hu/en/tickets-and-passes/prices/",
+   "labels": [
+    "# # Ft Read more ",
+    "purchase Budapest Card for # hours -#% Now with a #% discount! # # Ft # # Ft Read more, purchase Budapest Card for ",
+    "Budapest Card – "
+   ]
+  },
+  "copenhagen/c1/24 hours": {
+   "url": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass",
+   "labels": [
+    "South are valid for ",
+    "(zones #-#) ",
+    "#-#) # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # ",
+    "# # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # "
+   ]
+  },
+  "copenhagen/c2/48 hours": {
+   "url": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass",
+   "labels": [
+    "#-#) # hours: DKK # ",
+    "#-#) # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # "
+   ]
+  },
+  "copenhagen/c3/72 hours": {
+   "url": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass",
+   "labels": [
+    "#-#) # hours: DKK # # hours: DKK # ",
+    "#-#) # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # "
+   ]
+  },
+  "copenhagen/c4/96 hours": {
+   "url": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass",
+   "labels": [
+    "#-#) # hours: DKK # # hours: DKK # # hours: DKK # ",
+    "#-#) # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # "
+   ]
+  },
+  "copenhagen/c5/120 hours": {
+   "url": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass",
+   "labels": [
+    "for #, #, #, # or ",
+    "#-#) # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # ",
+    "#-#) # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # ",
+    "for #, #, # or "
+   ]
+  },
+  "copenhagen/air.Kastrup/20 kr": {
+   "url": "https://m.dk/en/travel-with-the-metro/tickets/",
+   "labels": [
+    "surcharge of "
+   ]
+  },
+  "dublin/tap.price/90 minutes": {
+   "url": "https://about.leapcard.ie/tfi-90-minute-fare",
+   "labels": [
+    "app TFI ",
+    "Form TFI ",
+    "Dublin! Enjoy ",
+    "The TFI ",
+    "the TFI ",
+    "start your ",
+    "card within ",
+    "for a TFI ",
+    "journeys within ",
+    "Cork TFI ",
+    "your TFI ",
+    "Dublin TFI "
+   ]
+  },
+  "dublin/v1/1 day": {
+   "url": "https://about.leapcard.ie/leap-visitor-card",
+   "labels": [
+    "options: ",
+    "le mieux. ",
+    "auswählen. ",
+    "necesidades. ",
+    "visita. ",
+    "wizyty. "
+   ]
+  },
+  "dublin/v3/3 days": {
+   "url": "https://about.leapcard.ie/leap-visitor-card",
+   "labels": [
+    "day (# hours) – €#.# ",
+    "jour (# heures): #,# € ",
+    "Tag (# Stunden) – #,# € ",
+    "día (# horas): # € ",
+    "giorno (# ore) – €#,# ",
+    "dzień (# godziny) – #,# euro ",
+    "dia (# horas) – #,# € "
+   ]
+  },
+  "dublin/v7/7 days": {
+   "url": "https://about.leapcard.ie/leap-visitor-card",
+   "labels": [
+    "days (# hours) – €#.# ",
+    "periods (#, # or ",
+    "jours (# heures): #,# € ",
+    "de #, # ou ",
+    "Royaume-Uni: veuillez compter jusqu’à ",
+    "Tage (# Stunden) – #,# € ",
+    "(#, # oder ",
+    "días (# horas): # € ",
+    "adicional (#, # o ",
+    "Unido: para recibir su tarjeta espere hasta ",
+    "giorni (# ore) – €#,# ",
+    "riportate (#, # o "
+   ]
+  },
+  "dublin/air.Dublin/90 minutes": {
+   "url": "https://about.leapcard.ie/tfi-90-minute-fare",
+   "labels": [
+    "app TFI ",
+    "Form TFI ",
+    "Dublin! Enjoy ",
+    "The TFI ",
+    "the TFI ",
+    "start your ",
+    "card within ",
+    "for a TFI ",
+    "journeys within ",
+    "Cork TFI ",
+    "your TFI ",
+    "Dublin TFI "
+   ]
+  },
+  "helsinki/tap.price/80 minutes": {
+   "url": "https://helsinkiplanner.com/helsinki-public-transport-guide/",
+   "labels": [
+    "is valid for ",
+    "for up to "
+   ]
+  },
+  "helsinki/s/80 minutes": {
+   "url": "https://helsinkiplanner.com/helsinki-public-transport-guide/",
+   "labels": [
+    "is valid for ",
+    "for up to "
+   ]
+  },
+  "helsinki/g/1 day": {
+   "url": "https://helsinkiplanner.com/helsinki-day-ticket/",
+   "labels": [
+    "ABCD Adult, ",
+    "Child # to #, "
+   ]
+  },
+  "helsinki/g/24 hours": {
+   "url": "https://helsinkiplanner.com/helsinki-day-ticket/",
+   "labels": [
+    "price per "
+   ]
+  },
+  "helsinki/gabc/1 day": {
+   "url": "https://helsinkiplanner.com/helsinki-day-ticket/",
+   "labels": [
+    "ABCD Adult, ",
+    "Child # to #, "
+   ]
+  },
+  "kyiv/q90/90 minutes": {
+   "url": "https://dikt.kyivcity.gov.ua/news/platit-odyn-raz-podorozhuite-mistom-15-hodyny-u-zastosunku-kyiv-tsyfrovyi-zapustyly-peresadkovyi-qr-kvytok",
+   "labels": [
+    "дозволяє ",
+    "подорожуйте містом "
+   ]
+  },
+  "lisbon/tap.price/60 minutes": {
+   "url": "https://www.metrolisboa.pt/en/buy/",
+   "labels": [
+    "networks, during "
+   ]
+  },
+  "lisbon/z/60 minutes": {
+   "url": "https://www.metrolisboa.pt/en/buy/",
+   "labels": [
+    "networks, during "
+   ]
+  },
+  "lisbon/s/60 minutes": {
+   "url": "https://www.metrolisboa.pt/en/buy/",
+   "labels": [
+    "networks, during "
+   ]
+  },
+  "lisbon/h24/24 hours": {
+   "url": "https://www.metrolisboa.pt/en/buy/",
+   "labels": [
+    "ticket (",
+    "networks during ",
+    "connection), during ",
+    "lines), during "
+   ]
+  },
+  "ljubljana/tap.price/90 minutes": {
+   "url": "https://www.lpp.si/en/public-transport/price-list/ → PRICE LIST OF TICKETS",
+   "labels": [
+    "transfers within "
+   ]
+  },
+  "ljubljana/u/90 minutes": {
+   "url": "https://www.lpp.si/en/public-transport/price-list/ → PRICE LIST OF TICKETS",
+   "labels": [
+    "transfers within "
+   ]
+  },
+  "ljubljana/air.Brnik/€3": {
+   "url": "https://arriva.si/en/timetables/?departure=Brnik%2Fairport+Ljubljana&departure_id=165195&departure=Brnik%2Fairport+Ljubljana&destination=Ljubljana+AP&destination_id=138922",
+   "labels": [
+    "full route ",
+    "Cena #:# #:# #:# # km ",
+    "EUR #:# #:# #:# # km "
+   ]
+  },
+  "london/tap.price/£3": {
+   "url": "https://api.tfl.gov.uk/Stoppoint/940GZZLUCHX/FareTo/940GZZLUBST",
+   "labels": [
+    "holidays.\"},\"cost\":\""
+   ]
+  },
+  "luxembourg/p2/2 hours": {
+   "url": "https://www.mobiliteit.lu/en/fares-and-practical-information/free-public-transport-and-fares/",
+   "labels": [
+    "ticket Price ",
+    "#-hour ticket €# Booklet of # ",
+    "Express "
+   ]
+  },
+  "luxembourg/pg/1 day": {
+   "url": "https://www.mobiliteit.lu/en/fares-and-practical-information/free-public-transport-and-fares/",
+   "labels": [
+    "tickets €# ",
+    "#-day ticket €# Booklet of # ",
+    "ticket €# €# "
+   ]
+  },
+  "madrid/s/€1.50": {
+   "url": "https://www.metromadrid.es/en/viaja-en-metro/titulos-y-tarifas/tarifas",
+   "labels": [
+    "(including ML#) ",
+    "(*) T.F.M. TFM network. Line # stations, section: Puerta de Arganda - Arganda del Rey (Zones B#, B# and B#) #,# MetroNorte Line # stations, section: La Granja - Hospital Infanta Sofía (Zone B#) ",
+    "price of €",
+    "Line #) €"
+   ]
+  },
+  "madrid/s/€2": {
+   "url": "https://www.metromadrid.es/en/viaja-en-metro/titulos-y-tarifas/tarifas",
+   "labels": [
+    "(including ML#) #,# - ",
+    "(*) T.F.M. TFM network. Line # stations, section: Puerta de Arganda - Arganda del Rey (Zones B#, B# and B#) ",
+    "maximum of €",
+    "Line #) €#,# - €"
+   ]
+  },
+  "madrid/t1/1 day": {
+   "url": "https://www.crtm.es/billetes-y-tarifas/buscador/billete-turistico/",
+   "labels": [
+    "desplazas "
+   ]
+  },
+  "madrid/t2/2 days": {
+   "url": "https://www.crtm.es/billetes-y-tarifas/buscador/billete-turistico/",
+   "labels": [
+    "desplazas # día "
+   ]
+  },
+  "madrid/t3/3 days": {
+   "url": "https://www.crtm.es/billetes-y-tarifas/buscador/billete-turistico/",
+   "labels": [
+    "día # días "
+   ]
+  },
+  "madrid/t5/5 days": {
+   "url": "https://www.crtm.es/billetes-y-tarifas/buscador/billete-turistico/",
+   "labels": [
+    "día # días # días # días "
+   ]
+  },
+  "madrid/t7/7 days": {
+   "url": "https://www.crtm.es/billetes-y-tarifas/buscador/billete-turistico/",
+   "labels": [
+    "Validez: #, #, #, #, # y ",
+    "días # días # días # días "
+   ]
+  },
+  "madrid/m/30 days": {
+   "url": "https://www.crtm.es/billetes-y-tarifas/buscador/abono-30-dias/?lang=es&zona=A",
+   "labels": [
+    "M-# Abono ",
+    "durante ",
+    "Validez: ",
+    "Personal ",
+    "Normal #,#€ #,# € #,# € #,# € #,# € #,# € #,# € #,# € ",
+    "largo de los "
+   ]
+  },
+  "madrid/air.Barajas/€3": {
+   "url": "https://www.metromadrid.es/en/viaja-en-metro/titulos-y-tarifas/tarifas",
+   "labels": [
+    "Ticket Metro and MetroLigero stations: ML#, ML# and ML# ",
+    "METROBUS ",
+    "supplement of €",
+    "Line #) €#,# - €# (**) +€ ",
+    "Single The entire Metro network (Community of Madrid) ML#, ML#, ML# (Metro Ligero Line #, # and # ) €",
+    "and # ) €# + €",
+    "Transportes) €#,# + €",
+    "and # ) €#,# + €"
+   ]
+  },
+  "marseille/c10/59 minutes": {
+   "url": "https://www.rtm.fr/tarifs/carte-10-voyages",
+   "labels": [
+    "bénéficier de "
+   ]
+  },
+  "marseille/h24/24 hours": {
+   "url": "https://www.rtm.fr/tarifs/pass-24h",
+   "labels": [
+    "suggestion) Pass ",
+    "Tarifs Pass ",
+    "#h Pass ",
+    "pendant ",
+    "valable "
+   ]
+  },
+  "marseille/g30/30 days": {
+   "url": "https://www.rtm.fr/tarifs/pass-30-jours-pour-tous",
+   "labels": [
+    "suggestion) Pass ",
+    "Tarifs Pass ",
+    "tous Pass ",
+    "pendant ",
+    "valable "
+   ]
+  },
+  "milan/tap.price/90 minutes": {
+   "url": "https://www.atm.it/en/ViaggiaConNoi/pagamenti_servizi_digitali/Pages/contactless_cards_metro.aspx",
+   "labels": [
+    "zone within ",
+    "within the "
+   ]
+  },
+  "milan/ord/90 minutes": {
+   "url": "https://www.atm.it/en/ViaggiaConNoi/Biglietti/Pages/tickets_milan.aspx",
+   "labels": [
+    "ticket Valid for ",
+    "valid for "
+   ]
+  },
+  "milan/c10/90 minutes": {
+   "url": "https://www.atm.it/en/ViaggiaConNoi/Biglietti/Pages/tickets_milan.aspx",
+   "labels": [
+    "ticket Valid for ",
+    "valid for "
+   ]
+  },
+  "milan/g24/24 hours": {
+   "url": "https://www.atm.it/en/ViaggiaConNoi/Biglietti/Pages/tickets_milan.aspx",
+   "labels": [
+    "#.# Valid for "
+   ]
+  },
+  "milan/g3/3 days": {
+   "url": "https://www.atm.it/en/ViaggiaConNoi/Biglietti/Pages/tickets_milan.aspx",
+   "labels": [
+    "journeys "
+   ]
+  },
+  "milan/mens/€22": {
+   "url": "https://www.atm.it/en/ViaggiaConNoi/Abbonamenti/Pages/Tipologie.aspx",
+   "labels": [
+    "# Monthly: € ",
+    "#,# Monthly: € ",
+    "monthly: € "
+   ]
+  },
+  "milan/ann/€200": {
+   "url": "https://www.atm.it/en/ViaggiaConNoi/Abbonamenti/Pages/Tipologie.aspx",
+   "labels": [
+    "month Annual: € ",
+    "annual: € "
+   ]
+  },
+  "milan/air.Linate/12 minutes": {
+   "url": "https://www.atm.it/en/ViaggiaConNoi/InfoTraffico/Pages/M4passengerserviceinformation2.aspx",
+   "labels": [
+    "airport in "
+   ]
+  },
+  "minsk/g1/1 day": {
+   "url": "https://minsktrans.by/oplata-proezda/tarify/ → СТОИМОСТЬ проездных документов на городские перевозки",
+   "labels": [
+    "стоимость ",
+    "сутки* с выбранной На "
+   ]
+  },
+  "minsk/g3/3 days": {
+   "url": "https://minsktrans.by/oplata-proezda/tarify/ → СТОИМОСТЬ проездных документов на городские перевозки",
+   "labels": [
+    "суток с даты продажи ",
+    "суток* с выбранной На "
+   ]
+  },
+  "monaco/h24/24 hours": {
+   "url": "https://www.cam.mc/en/commuting",
+   "labels": [
+    "application PASS ",
+    "pass for "
+   ]
+  },
+  "monaco/air.Nice, bus 80/€21.80": {
+   "url": "https://zou.maregionsud.fr/en/timetable-sheets/express → Ligne 80",
+   "labels": [
+    "bord / One-way trip "
+   ]
+  },
+  "moscow/g1/1 day": {
+   "url": "https://www.tutu.ru/2read/articles/moscow_fares/",
+   "labels": [
+    "# Срок действия Транспорт Центральная зона Зона &laquo;Пригород&raquo; "
+   ]
+  },
+  "moscow/g3/3 days": {
+   "url": "https://www.tutu.ru/2read/articles/moscow_fares/",
+   "labels": [
+    "Билеты на # и ",
+    "билету на #-",
+    "сутки Метро + МЦД и автобус, трамвай # ₽ &mdash; "
+   ]
+  },
+  "moscow/g30/30 days": {
+   "url": "https://www.tutu.ru/2read/articles/moscow_fares/",
+   "labels": [
+    "покупать на ",
+    "суток Метро + МЦД и автобус, трамвай # ₽ &mdash; ",
+    "транспорт # # ₽ # # ₽ # дней Метро + МЦД и автобус, трамвай, речной транспорт # # ₽ # # ₽ ",
+    "Москве Срок действия Транспорт Центральная зона Зона &laquo;Пригород&raquo; ",
+    "МЦД # ₽ # # ₽ ",
+    "Автобус, трамвай # ₽ &mdash; "
+   ]
+  },
+  "nicosia/s/€3.50": {
+   "url": "https://www.publictransport.com.cy/cms/page/cash-tickets",
+   "labels": [
+    "Way #:# - #:# €#.# €",
+    "Way #:# - #:# €#.# €#.# €"
+   ]
+  },
+  "nicosia/c/€4.70": {
+   "url": "https://www.publictransport.com.cy/cms/page/cash-tickets",
+   "labels": [
+    "Way #:# - #:# €",
+    "Night Single Cyclist €"
+   ]
+  },
+  "nicosia/g7/7 days": {
+   "url": "https://www.publictransport.com.cy/cms/page/cash-tickets",
+   "labels": [
+    "Way #:# - #:# €#.# €#.# €#.# €#.# ",
+    "€#.# # Days €#.# "
+   ]
+  },
+  "nicosia/g7/€33.40": {
+   "url": "https://www.publictransport.com.cy/cms/page/cash-tickets",
+   "labels": [
+    "€#.# €#.# €#.# €#.# # Days - €#.# €",
+    "- €#.# €#.# €#.# # Days - €#.# €#.# €"
+   ]
+  },
+  "nicosia/g30/30 days": {
+   "url": "https://www.publictransport.com.cy/cms/page/cash-tickets",
+   "labels": [
+    "€#.# €#.# €#.# €#.# # Days - €#.# €#.# €#.# ",
+    "period of "
+   ]
+  },
+  "nicosia/g30/€66.90": {
+   "url": "https://www.publictransport.com.cy/cms/page/cash-tickets",
+   "labels": [
+    "- €#.# €#.# €#.# # Days - €#.# €"
+   ]
+  },
+  "nicosia/air.Larnaca/60 minutes": {
+   "url": "https://kapnosairportshuttle.com/blog/cyprus-shuttle-airports",
+   "labels": [
+    "gateway up to "
+   ]
+  },
+  "oslo/s/60 minutes": {
+   "url": "https://ruter.no/en/about-our-tickets/single-ticket",
+   "labels": [
+    "valid for "
+   ]
+  },
+  "oslo/h24/24 hours": {
+   "url": "https://ruter.no/en/about-our-tickets/single-ticket",
+   "labels": [
+    "Single ticket "
+   ]
+  },
+  "oslo/g7/7 days": {
+   "url": "https://ruter.no/en/about-our-tickets/single-ticket",
+   "labels": [
+    "#-hour ticket "
+   ]
+  },
+  "oslo/g30/30 days": {
+   "url": "https://ruter.no/aktuelt/produkter/billigere-maanedskort-november",
+   "labels": [
+    "billigere ",
+    "gjelder bare ",
+    "fornyelse av ",
+    "tilskuddet til "
+   ]
+  },
+  "podgorica/s/90 minutes": {
+   "url": "https://putevi.me/cjenovnik-gradski-prevoz-podgorica/",
+   "labels": [
+    "eura i važi "
+   ]
+  },
+  "porto/tap.price/1 hour": {
+   "url": "https://andante.pt/comprar-a/",
+   "labels": [
+    "passou menos de "
+   ]
+  },
+  "porto/h24/24 hours": {
+   "url": "https://www.metrodoporto.pt/pages/287",
+   "labels": [
+    "# Viaje ",
+    "recarreg&aacute;vel. Andante Tour #............#,# euros V&aacute;lido durante "
+   ]
+  },
+  "porto/t1/24 hours": {
+   "url": "https://www.metrodoporto.pt/pages/287",
+   "labels": [
+    "# Viaje ",
+    "recarreg&aacute;vel. Andante Tour #............#,# euros V&aacute;lido durante "
+   ]
+  },
+  "porto/t3/72 hours": {
+   "url": "https://www.metrodoporto.pt/pages/287",
+   "labels": [
+    "valida&ccedil;&atilde;o Andante Tour #............#,# euros V&aacute;lido durante "
+   ]
+  },
+  "prague/m30/30 minutes": {
+   "url": "https://pid.cz/en/tickets-and-fare/",
+   "labels": [
+    "tickets PID Litacka app Paper ticket ",
+    "entitlement . *",
+    "ticket # zones # min. # CZK # CZK # CZK # CZK # zones "
+   ]
+  },
+  "prague/m30/39 Kč": {
+   "url": "https://pid.cz/en/tickets-and-fare/",
+   "labels": [
+    "ticket # min. # CZK ",
+    "ticket # zones # min. # CZK # CZK # CZK # CZK # zones # min. # CZK ",
+    "ticket # zones # min. # CZK # CZK # CZK # CZK # zones # min. # CZK # CZK # CZK # CZK # zones # min. # CZK # CZK # CZK # CZK # zones # min. # CZK # CZK # CZK # CZK # zones # min. # CZK # CZK # CZK "
+   ]
+  },
+  "prague/m90/90 minutes": {
+   "url": "https://pid.cz/en/tickets-and-fare/",
+   "labels": [
+    "ticket # min. # CZK # CZK ",
+    "minute and ",
+    "ticket # zones # min. # CZK # CZK # CZK # CZK # zones # min. # CZK # CZK # CZK # CZK # zones # min. # CZK # CZK # CZK # CZK # zones "
+   ]
+  },
+  "prague/m90/50 Kč": {
+   "url": "https://pid.cz/en/tickets-and-fare/",
+   "labels": [
+    "CZK # min. # CZK "
+   ]
+  },
+  "prague/h24/24 hours": {
+   "url": "https://pid.cz/en/tickets-and-fare/",
+   "labels": [
+    "is with a ",
+    "CZK # min. # CZK # CZK ",
+    "have: a ",
+    "zones #-# ",
+    "– Zones #-# ",
+    "(zones #-#) ",
+    "network "
+   ]
+  },
+  "prague/h24/150 Kč": {
+   "url": "https://pid.cz/en/tickets-and-fare/",
+   "labels": [
+    "min. # CZK # CZK # hours # CZK "
+   ]
+  },
+  "prague/h72/72 hours": {
+   "url": "https://pid.cz/en/tickets-and-fare/",
+   "labels": [
+    "hour or ",
+    "using a #/",
+    "for # (or ",
+    "is a # or ",
+    "hours # CZK # CZK ",
+    "#-hour or "
+   ]
+  },
+  "prague/h72/350 Kč": {
+   "url": "https://pid.cz/en/tickets-and-fare/",
+   "labels": [
+    "hours # CZK # CZK # hours # CZK "
+   ]
+  },
+  "prague/air.Václav Havel/90 minutes": {
+   "url": "https://pid.cz/en/tickets-and-fare/",
+   "labels": [
+    "ticket # min. # CZK # CZK ",
+    "minute and ",
+    "ticket # zones # min. # CZK # CZK # CZK # CZK # zones # min. # CZK # CZK # CZK # CZK # zones # min. # CZK # CZK # CZK # CZK # zones "
+   ]
+  },
+  "pristina/s/€0.80": {
+   "url": "https://trafikurban-pr.com/2022/cmimet/",
+   "labels": [
+    "Prishtinës, kushton "
+   ]
+  },
+  "pristina/g/€1.20": {
+   "url": "https://trafikurban-pr.com/2022/cmimet/",
+   "labels": [
+    "ditore fizike kushton "
+   ]
+  },
+  "pristina/w/€6": {
+   "url": "https://trafikurban-pr.com/2022/cmimet/",
+   "labels": [
+    "javore fizike kushton "
+   ]
+  },
+  "pristina/m/€18": {
+   "url": "https://trafikurban-pr.com/2022/cmimet/",
+   "labels": [
+    "mujore fizike kushton "
+   ]
+  },
+  "pristina/air.Bus 1A/€6": {
+   "url": "https://trafikurban-pr.com/2022/linja-e-aeroportit/",
+   "labels": [
+    "fizike njëdrejtimëshe dhe njëpërdorimëshe për linjën e Aeroportit kushton "
+   ]
+  },
+  "reykjavik/g30/30 days": {
+   "url": "https://www.straeto.is/en/fares/pricing",
+   "labels": [
+    "krónur #% "
+   ]
+  },
+  "riga/s/90 minutes": {
+   "url": "https://www.liveriga.com/en/visit/about-riga/getting-around/public-transportation",
+   "labels": [
+    "types: A ",
+    "Valid for "
+   ]
+  },
+  "riga/h24/24 hours": {
+   "url": "https://www.liveriga.com/en/visit/about-riga/getting-around/public-transportation",
+   "labels": [
+    "stop. a "
+   ]
+  },
+  "rome/tap.price/100 minutes": {
+   "url": "https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html",
+   "labels": [
+    "#,#): dura "
+   ]
+  },
+  "rome/bit/100 minutes": {
+   "url": "https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html",
+   "labels": [
+    "#,#): dura "
+   ]
+  },
+  "rome/r24/24 hours": {
+   "url": "https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html",
+   "labels": [
+    "timbratura Roma ",
+    "timbratura Roma # H ( € #,#): valido ",
+    "carte Roma "
+   ]
+  },
+  "rome/r48/48 hours": {
+   "url": "https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html",
+   "labels": [
+    "timbratura Roma # H ( € #,#): valido # ore dalla prima timbratura e per un numero illimitato di viaggi nel territorio di Roma Capitale Roma ",
+    "timbratura Roma # H ( € #,#): valido # ore dalla prima timbratura e per un numero illimitato di viaggi nel territorio di Roma Capitale Roma # H ( € #,#): valido ",
+    "carte Roma # H #.# \",\" Roma "
+   ]
+  },
+  "rome/r72/72 hours": {
+   "url": "https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html",
+   "labels": [
+    "Capitale Roma # H ( € #,#): valido # ore dalla prima timbratura e per un numero illimitato di viaggi nel territorio di Roma Capitale Roma ",
+    "Capitale Roma # H ( € #,#): valido # ore dalla prima timbratura e per un numero illimitato di viaggi nel territorio di Roma Capitale Roma # H ( € #,#): valido ",
+    "\",\" Roma # H #.# \",\" Roma "
+   ]
+  },
+  "rome/ann/365 days": {
+   "url": "https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html",
+   "labels": [
+    "validità di "
+   ]
+  },
+  "rome/air.Fiumicino/32 minutes": {
+   "url": "https://www.trenitalia.com/en/connections/leonardo-express.html",
+   "labels": [
+    "in just "
+   ]
+  },
+  "rotterdam/tap.price/€1.16": {
+   "url": "https://www.ret.nl/en/home/travel-products/fares.html",
+   "labels": [
+    "Basic fare € "
+   ]
+  },
+  "rotterdam/h2/2 hours": {
+   "url": "https://www.ret.nl/en/webshop.html",
+   "labels": [
+    "Maandkorting #% RET ",
+    "hour € #,# Read more RET "
+   ]
+  },
+  "rotterdam/g/1 day": {
+   "url": "https://www.ret.nl/en/webshop.html",
+   "labels": [
+    "hour RET ",
+    "day € #,# Read more RET ",
+    "day RET ",
+    "child € #,# Read more RET "
+   ]
+  },
+  "sarajevo/air.Airport bus/8 KM": {
+   "url": "https://www.visitsarajevo.ba/arriving-to-sarajevo/",
+   "labels": [
+    "KM, and "
+   ]
+  },
+  "sofia/tap.price/30 minutes": {
+   "url": "https://www.sofiatraffic.bg/en/info-center/bilet",
+   "labels": [
+    "transfer within ",
+    "before the "
+   ]
+  },
+  "sofia/s60/60 minutes": {
+   "url": "https://www.metropolitan.bg/en/information-for-citizens/trip-cards-sofia-metro",
+   "labels": [
+    "vadid up to ",
+    "route. Ticket # plus (ticket allowing a trip with transfers within the first ",
+    "with ground vehicle and metro. The ",
+    "Within this ",
+    "ticker MUST be validated in each one! The last validation performed within "
+   ]
+  },
+  "sofia/h24/24 hours": {
+   "url": "https://www.sofiatraffic.bg/en/info-center/24-hour-pass",
+   "labels": [
+    "pages / The ",
+    "pass The ",
+    "#-hour pass ",
+    "within a ",
+    "validity of the "
+   ]
+  },
+  "sofia/h72/72 hours": {
+   "url": "https://www.sofiatraffic.bg/en/info-center/72-hour-card",
+   "labels": [
+    "pages / The ",
+    "card The ",
+    "pass The ",
+    "transport within ",
+    "purchase. The "
+   ]
+  },
+  "stockholm/tap.price/75 minutes": {
+   "url": "https://sl.se/en/fares-and-tickets/contactless-pay-as-you-go/how-to-pay-as-you-go",
+   "labels": [
+    "valid for ",
+    "period of "
+   ]
+  },
+  "stockholm/s/75 minutes": {
+   "url": "https://sl.se/en/fares-and-tickets/visitor-tickets/single-journey-tickets",
+   "labels": [
+    "services for ",
+    "expires after ",
+    "tickets for "
+   ]
+  },
+  "stockholm/h24/24 hours": {
+   "url": "https://sl.se/en/fares-and-tickets/visitor-tickets/travelcards",
+   "labels": [
+    "periods from ",
+    "of age. ",
+    "expires. The "
+   ]
+  },
+  "stockholm/h72/72 hours": {
+   "url": "https://sl.se/en/fares-and-tickets/visitor-tickets/travelcards",
+   "labels": [
+    "age. # hours: SEK # (adult fare); SEK # (discounted fare) ",
+    "hour and "
+   ]
+  },
+  "stockholm/g7/7 days": {
+   "url": "https://sl.se/en/fares-and-tickets/visitor-tickets/travelcards",
+   "labels": [
+    "fare) # hours: SEK # (adult fare); SEK # (discounted fare) ",
+    "travelcard "
+   ]
+  },
+  "stockholm/g30/30 days": {
+   "url": "https://sl.se/en/fares-and-tickets/visitor-tickets/travelcards",
+   "labels": [
+    "days: SEK # (adult fare); SEK # (discounted fare) "
+   ]
+  },
+  "stockholm/air.Arlanda/157 kr": {
+   "url": "https://sl.se/en/fares-and-tickets/visitor-tickets/travel-to-and-from-arlanda-airport",
+   "labels": [
+    "sort): SEK "
+   ]
+  },
+  "tallinn/tap.price/1 hour": {
+   "url": "https://www.visittallinn.ee/eng/visitor/plan/transport/public-transport",
+   "labels": [
+    "purchase a ",
+    "Ticket prices "
+   ]
+  },
+  "tallinn/g1/1 day": {
+   "url": "https://www.visittallinn.ee/eng/visitor/plan/transport/public-transport",
+   "labels": [
+    "accumulate into a ",
+    "period – ",
+    "ticket* – €# "
+   ]
+  },
+  "tallinn/g3/3 days": {
+   "url": "https://www.visittallinn.ee/eng/visitor/plan/transport/public-transport",
+   "labels": [
+    "– # day, ",
+    "ticket – €#.# "
+   ]
+  },
+  "tallinn/g5/5 days": {
+   "url": "https://www.visittallinn.ee/eng/visitor/plan/transport/public-transport",
+   "labels": [
+    "# days, ",
+    "€#.# #-day ticket – €# "
+   ]
+  },
+  "tallinn/g30/30 days": {
+   "url": "https://www.visittallinn.ee/eng/visitor/plan/transport/public-transport",
+   "labels": [
+    "days or ",
+    "€# #-day ticket – €# "
+   ]
+  },
+  "vienna/s/80 minutes": {
+   "url": "https://www.wien.info/en/travel-info/transport/tickets-361360",
+   "labels": [
+    "valid for "
+   ]
+  },
+  "vienna/s/€3.30": {
+   "url": "https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027",
+   "labels": [
+    "digitally and €"
+   ]
+  },
+  "vienna/h24/24 hours": {
+   "url": "https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027",
+   "labels": [
+    "Travel cards "
+   ]
+  },
+  "vienna/g7/7 days": {
+   "url": "https://www.wien.info/en/travel-info/transport/tickets-361360",
+   "labels": [
+    "Flexible ",
+    "or as a "
+   ]
+  },
+  "vienna/g31/31 days": {
+   "url": "https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027",
+   "labels": [
+    "Days VIENNA "
+   ]
+  },
+  "vienna/air.Schwechat, train/€2.30": {
+   "url": "https://www.wien.info/en/travel-info/arrival-departure/airport-to-center/express-train-s7-345644",
+   "labels": [
+    "Adults: €#.# (= €",
+    "boundary for €"
+   ]
+  },
+  "vienna/air.Schwechat, CAT/€24.90": {
+   "url": "https://www.cityairporttrain.com/en/info-service/vienna-airport-transfer/",
+   "labels": [
+    "return ticket costs €"
+   ]
+  },
+  "vilnius/tap.price/60 minutes": {
+   "url": "https://judu.lt/bilieto-isigijimas-banko-kortele/",
+   "labels": [
+    "įsigysite ",
+    "automatinės kasos? ",
+    "įsigyti "
+   ]
+  },
+  "vilnius/m30/30 minutes": {
+   "url": "https://judu.lt/en/for-public-transport-passengers/ticket-types-and-prices/",
+   "labels": [
+    "ticket. Standard price ",
+    "min #,# € #% discount ",
+    "ticket #+# "
+   ]
+  },
+  "vilnius/m60/60 minutes": {
+   "url": "https://judu.lt/en/for-public-transport-passengers/ticket-types-and-prices/",
+   "labels": [
+    "price # min #,# € ",
+    "discount # min #,# € "
+   ]
+  },
+  "vilnius/g1/1 day": {
+   "url": "https://judu.lt/en/for-public-transport-passengers/ticket-types-and-prices/",
+   "labels": [
+    "activation: a ",
+    "vehicles. Standard price ",
+    "days #,# € #% discount "
+   ]
+  },
+  "vilnius/g3/3 days": {
+   "url": "https://judu.lt/en/for-public-transport-passengers/ticket-types-and-prices/",
+   "labels": [
+    "within # or ",
+    "hours, a ",
+    "day #,# € "
+   ]
+  },
+  "vilnius/g30/30 days": {
+   "url": "https://judu.lt/en/for-public-transport-passengers/ticket-types-and-prices/",
+   "labels": [
+    "day. Standard price ",
+    "only #,# € #% discount "
+   ]
+  },
+  "warsaw/m75/75 minutes": {
+   "url": "https://warszawa19115.pl/en/-/bilety-kr%C3%B3tkookresowe-w-komunikacji-miejskiej",
+   "labels": [
+    "#+# bilet normalny #,# zł bilet ulgowy #,# zł. Bilet jednorazowy ",
+    "#+# bilet normalny #,# zł bilet ulgowy #,# zł. Bilet jednorazowy #-minutowy Ukryj Bilet jednorazowy ",
+    "#+# bilet normalny #,# zł bilet ulgowy #,# zł. Bilet jednorazowy #-minutowy Ukryj Bilet jednorazowy #-minutowy Pokaż Bilet jednorazowy ",
+    "#+# bilet normalny #,# zł bilet ulgowy #,# zł. Bilet jednorazowy #-minutowy Ukryj Bilet jednorazowy #-minutowy Pokaż Bilet jednorazowy #-minutowy uprawnia do nieograniczonej liczby przejazdów do ",
+    "grupowy ",
+    "osób do nieograniczonej liczby przejazdów do "
+   ]
+  },
+  "warsaw/m20/20 minutes": {
+   "url": "https://warszawa19115.pl/en/-/bilety-kr%C3%B3tkookresowe-w-komunikacji-miejskiej",
+   "labels": [
+    "windzie. Bilet ",
+    "#-minutowy Ukryj Bilet ",
+    "#-minutowy Pokaż Bilet ",
+    "Bilet #-minutowy uprawnia do nieograniczonej liczby przejazdów do "
+   ]
+  },
+  "warsaw/h24/24 hours": {
+   "url": "https://warszawa19115.pl/en/-/bilety-kr%C3%B3tkookresowe-w-komunikacji-miejskiej",
+   "labels": [
+    "dobowy (",
+    "liniami w ciągu "
+   ]
+  },
+  "warsaw/h72/72 hours": {
+   "url": "https://warszawa19115.pl/en/-/bilety-kr%C3%B3tkookresowe-w-komunikacji-miejskiej",
+   "labels": [
+    "#-dniowy (",
+    "przejazdów w ciągu "
+   ]
+  },
+  "warsaw/g30/30 days": {
+   "url": "https://warszawa19115.pl/en/-/bilety-d%C5%82ugookresowe-w-komunikacji-miejskiej",
+   "labels": [
+    "ZTM-KM-WKD . Bilety ",
+    "ZTM-KM-WKD . Bilety #-dniowe Ukryj Bilety ",
+    "ZTM-KM-WKD . Bilety #-dniowe Ukryj Bilety #-dniowe Pokaż Bilety "
+   ]
+  },
+  "zagreb/m30/30 minutes": {
+   "url": "https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses",
+   "labels": [
+    "rides up to "
+   ]
+  },
+  "zagreb/m30/€0.80": {
+   "url": "https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses",
+   "labels": [
+    "A #,# € ticket ("
+   ]
+  },
+  "zagreb/m60/60 minutes": {
+   "url": "https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses",
+   "labels": [
+    "driver) up to "
+   ]
+  },
+  "zagreb/m60/€1.33": {
+   "url": "https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses",
+   "labels": [
+    "#minutes cost ",
+    "a #,# € ticket ("
+   ]
+  },
+  "zagreb/m90/90 minutes": {
+   "url": "https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses",
+   "labels": [
+    "valid for "
+   ]
+  },
+  "zagreb/m90/€1.99": {
+   "url": "https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses",
+   "labels": [
+    "cost #,# € ("
+   ]
+  },
+  "zurich/h24/24 hours": {
+   "url": "https://www.zvv.ch/en/travelcards-and-tickets/tickets/24h-tickets.html",
+   "labels": [
+    "Single tickets ",
+    "Tickets ",
+    "Tickets #h-tickets ",
+    "#h-Tickets The ",
+    "zones for ",
+    "multiple ",
+    "the next ",
+    "during the ",
+    "period. ",
+    "can buy ",
+    ". Fares ",
+    "Multiple "
+   ]
+  }
+ },
  "pages": {}
 }
