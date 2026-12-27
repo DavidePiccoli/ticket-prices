@@ -245,7 +245,7 @@ export function compare({cities},state,readings,today){
   return{state:next,changed,rules,past,gone,byHand,first};
 }
 
-// ---------------------------------------------------------------- the notice: a single page on GitHub, always up to date. GitHub writes to its owner only when something is added.
+// ---------------------------------------------------------------- the notice: a single page on GitHub, always up to date. GitHub writes to the owner only when something is added.
 export function notice({changed,rules,past,gone,byHand},repo){
   const line=(x,what,see)=>`- **${x.city}**, ${what} · ${see} · [edit](https://github.com/${repo}/edit/main/cities/${x.id}.json)`, inList=x=>line(x,x.names.join(', '),`[prices](https://github.com/${repo}/blob/main/PRICES.md#${anchor(x.city)})`);
   return[
@@ -261,7 +261,7 @@ export function report(found,repo,gh=(...a)=>execFileSync('gh',a,{encoding:'utf8
   const open=JSON.parse(gh('issue','list','--app','github-actions','--json','number,title,body')).find(x=>x.title===TITLE), n=String(open?.number);
   const body=notice(found,repo), lines=s=>s.split(/\r?\n/).filter(r=>r.startsWith('- '));
   if(!lines(body).length)return open&&gh('issue','close',n,'--comment','All good.');
-  if(!open)return gh('issue','create','--title',TITLE,'--body',body,'--assignee',repo.split('/')[0]);
+  if(!open)return gh('issue','create','--title',TITLE,'--body',`${body}\n\nFor @${repo.split('/')[0]}`); // the name makes GitHub send them an email with the whole text
   const before=lines(open.body), added=lines(body).filter(r=>!before.includes(r));
   if(added.length||before.length!==lines(body).length)gh('issue','edit',n,'--body',body);
   if(added.length)gh('issue','comment',n,'--body','New today:\n\n'+added.join('\n'));

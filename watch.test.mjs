@@ -319,7 +319,8 @@ const LINE={id:'rome',city:'Rome',name:'BIT',amount:'€1.50',url:'https://a.it/
 test('it writes only once for each price, and closes the notice when everything is fine',()=>{
   const open=[{number:3,title:'Something else',body:''},{number:7,title:'Prices to check',body:notice(ONE,'who/prices').replaceAll('\n','\r\n')}];
   assert.deepEqual(withNotice([],EMPTY),[]);
-  assert.match(withNotice([],ONE).join(),/^issue create .*BIT.*--assignee who$/s);
+  const created=withNotice([],ONE).join();assert.match(created,/^issue create --title Prices to check --body .*BIT.*@who$/s,'naming the owner makes GitHub send them the whole text');
+  assert.doesNotMatch(created,/--assignee/,'the email about an assignment only says “Assigned”');
   assert.deepEqual(withNotice(open,ONE),[],'nothing new');
   const two=withNotice(open,TWO);
   assert.match(two[0],/^issue edit 7 .*BIT.*Roma 24h/s);assert.match(two[1],/^issue comment 7 .*Roma 24h/s);assert.doesNotMatch(two[1],/BIT/);assert.equal(two.length,2);

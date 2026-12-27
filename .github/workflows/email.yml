@@ -13,6 +13,6 @@ jobs:
     steps:
       - name: Open a notice like the real ones and close it
         run: |
-          notice=$(gh issue create --title 'Test: the emails work' --assignee "$GITHUB_REPOSITORY_OWNER" \
-            --body 'If you’re reading this in an email, the notices about prices and rules will arrive too. There’s nothing to do: this one closes by itself.')
+          notice=$(gh issue create --title 'Test: the emails work' \
+            --body "If you’re reading this in an email, the notices about prices and rules will arrive too. There’s nothing to do: this one closes by itself. For @$GITHUB_REPOSITORY_OWNER")
           gh issue close "$notice"
