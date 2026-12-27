@@ -7,10 +7,10 @@ Tap a price to open its official page. To correct a price or a rule, tap **edit*
 In the last column:
 
 - **✓** means that a program looks at that price every day, and lets you know if it changes: 306 prices out of 344.
-- **✓ rule** means that it does the same with a part of the rule: how long the ticket lasts, an amount, or what the page says about transfers or the airport. That’s 231 parts out of 345.
+- **✓ rule** means that it does the same with a part of the rule: how long the ticket lasts, an amount, or what the page says about transfers. That’s 219 parts out of 310.
 - **In part** means that the price is on a page that may be out of date: every three months the program also asks you to have a look.
 
-Only a person can check the rest: the prices without a ✓, and the parts of the rules it doesn’t follow, like who can buy a ticket.
+Only a person can check the rest: the prices without a ✓, and the parts of the rules it doesn’t follow, like the airport and who can buy a ticket.
 
 [Amsterdam](#amsterdam) · [Andorra la Vella](#andorra-la-vella) · [Athens](#athens) · [Barcelona](#barcelona) · [Belgrade](#belgrade) · [Berlin](#berlin) · [Bern](#bern) · [Bratislava](#bratislava) · [Brussels](#brussels) · [Bucharest](#bucharest) · [Budapest](#budapest) · [Chișinău](#chi%C8%99in%C4%83u) · [Copenhagen](#copenhagen) · [Dublin](#dublin) · [Helsinki](#helsinki) · [Kyiv](#kyiv) · [Lisbon](#lisbon) · [Ljubljana](#ljubljana) · [London](#london) · [Luxembourg](#luxembourg) · [Madrid](#madrid) · [Marseille](#marseille) · [Milan](#milan) · [Minsk](#minsk) · [Monaco](#monaco) · [Moscow](#moscow) · [Munich](#munich) · [Nicosia](#nicosia) · [Oslo](#oslo) · [Paris](#paris) · [Podgorica](#podgorica) · [Porto](#porto) · [Prague](#prague) · [Pristina](#pristina) · [Reykjavík](#reykjav%C3%ADk) · [Riga](#riga) · [Rome](#rome) · [Rotterdam](#rotterdam) · [San Marino](#san-marino) · [Sarajevo](#sarajevo) · [Skopje](#skopje) · [Sofia](#sofia) · [Stockholm](#stockholm) · [Tallinn](#tallinn) · [Tirana](#tirana) · [Vaduz](#vaduz) · [Valletta](#valletta) · [Vienna](#vienna) · [Vilnius](#vilnius) · [Warsaw](#warsaw) · [Zagreb](#zagreb) · [Zurich](#zurich)
 
@@ -64,10 +64,10 @@ Where to buy: Your contactless card is all you need, at the metro gates and on b
 |:--|:--|:--|
 | **Contactless card**<br>Valid on metro, buses, trolleybuses and trams. One card per person, and always the same one. | [€1.20](https://www.oasa.gr/en/tickets/products/contactless-payments-with-bank-cards/) | ✓<br>✓ rule: 90 minutes |
 | **Contactless card, daily cap** | [€4.10](https://www.oasa.gr/en/tickets/products/contactless-payments-with-bank-cards/) | ✓ |
-| **90-minute ticket**<br>All public transport, airport not included. | [€1.20](https://www.oasa.gr/en/tickets/prices-of-products/) | ✓<br>✓ rule: 90 minutes, airport |
-| **24-hour pass**<br>Unlimited travel, airport not included. | [€4.10](https://www.oasa.gr/en/tickets/prices-of-products/) | ✓<br>✓ rule: 24 hours, airport |
-| **5-day pass**<br>Unlimited travel, airport not included. | [€8.20](https://www.oasa.gr/en/tickets/prices-of-products/) | ✓<br>✓ rule: 5 days, airport |
-| **Tourist pass, 3 days**<br>Includes one trip from the airport and one back to it. | [€20](https://www.oasa.gr/en/tickets/prices-of-products/) | ✓<br>✓ rule: 3 days, airport |
+| **90-minute ticket**<br>All public transport, airport not included. | [€1.20](https://www.oasa.gr/en/tickets/prices-of-products/) | ✓<br>✓ rule: 90 minutes |
+| **24-hour pass**<br>Unlimited travel, airport not included. | [€4.10](https://www.oasa.gr/en/tickets/prices-of-products/) | ✓<br>✓ rule: 24 hours |
+| **5-day pass**<br>Unlimited travel, airport not included. | [€8.20](https://www.oasa.gr/en/tickets/prices-of-products/) | ✓<br>✓ rule: 5 days |
+| **Tourist pass, 3 days**<br>Includes one trip from the airport and one back to it. | [€20](https://www.oasa.gr/en/tickets/prices-of-products/) | ✓<br>✓ rule: 3 days |
 | **30-day pass**<br>Price from an official page that isn't recent: check it first. | [€27](https://www.oasa.gr/en/tickets/prices-of-products/) | ✓<br>✓ rule: 30 days |
 | **Metro line 3**<br>Straight from the centre, no changes. You need the special airport ticket. | [€9](https://www.oasa.gr/en/visit-athens/) | ✓ |
 | **Express bus**<br>The X95 bus runs to Syntagma Square, day and night. | [€5.50](https://www.oasa.gr/en/visit-athens/airport-express-bus-lines/) | ✓ |
@@ -221,8 +221,8 @@ Where to buy: In the BudapestGO app or at BKK ticket machines. On the metro you 
 | **Block of 10 tickets**<br>Ten single tickets, which several people can share. | [HUF 4,500](https://bkk.hu/en/tickets-and-passes/prices/) | ✓ |
 | **30-minute ticket**<br>Transfers included. | [HUF 600](https://bkk.hu/en/tickets-and-passes/prices/) | ✓<br>✓ rule: 30 minutes |
 | **90-minute ticket**<br>Transfers included. | [HUF 850](https://bkk.hu/en/tickets-and-passes/prices/) | ✓<br>✓ rule: 90 minutes |
-| **24-hour pass**<br>Unlimited travel. Not valid on the 100E airport bus. | [HUF 2,750](https://bkk.hu/en/tickets-and-passes/prices/) | ✓<br>✓ rule: 24 hours, airport |
-| **72-hour pass**<br>Unlimited travel. Not valid on the 100E airport bus. | [HUF 5,750](https://bkk.hu/en/tickets-and-passes/prices/) | ✓<br>✓ rule: 72 hours, airport |
+| **24-hour pass**<br>Unlimited travel. Not valid on the 100E airport bus. | [HUF 2,750](https://bkk.hu/en/tickets-and-passes/prices/) | ✓<br>✓ rule: 24 hours |
+| **72-hour pass**<br>Unlimited travel. Not valid on the 100E airport bus. | [HUF 5,750](https://bkk.hu/en/tickets-and-passes/prices/) | ✓<br>✓ rule: 72 hours |
 | **Monthly pass**<br>One month from any day you like. It's personal: you need the number of an ID document. | [HUF 8,950](https://bkk.hu/en/tickets-and-passes/prices/) | ✓ |
 | **Ferihegy**<br>Bus 100E to Deák Ferenc tér, with its own ticket. With regular tickets, take bus 200E to metro M3. | [HUF 2,500](https://bkk.hu/en/tickets-and-passes/prices/) | ✓ |
 
@@ -251,12 +251,12 @@ Where to buy: In the Rejsebillet app, which has replaced DOT Billetter, or at st
 | Ticket and rule | Price | Checked every day |
 |:--|:--|:--|
 | **Single ticket, 2 zones**<br>Metro, trains, buses and boats. | [DKK 24](https://m.dk/en/travel-with-the-metro/tickets/) | ✓ |
-| **Single ticket, 3 zones**<br>Needed for the airport. | [DKK 30](https://m.dk/en/travel-with-the-metro/tickets/) | ✓<br>✓ rule: airport |
-| **City Pass Small 24 hours**<br>Zones 1-4, airport included. | [DKK 100](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | ✓<br>✓ rule: 24 hours, airport |
+| **Single ticket, 3 zones**<br>Needed for the airport. | [DKK 30](https://m.dk/en/travel-with-the-metro/tickets/) | ✓ |
+| **City Pass Small 24 hours**<br>Zones 1-4, airport included. | [DKK 100](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | ✓<br>✓ rule: 24 hours |
 | **City Pass Small 48 hours**<br>Zones 1-4, airport included. | [DKK 160](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | ✓<br>✓ rule: 48 hours |
 | **City Pass Small 72 hours**<br>Zones 1-4, airport included. | [DKK 220](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | ✓<br>✓ rule: 72 hours |
 | **City Pass Small 96 hours**<br>Zones 1-4, airport included. | [DKK 280](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | ✓<br>✓ rule: 96 hours |
-| **City Pass Small 120 hours**<br>Zones 1-4, airport included. | [DKK 340](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | ✓<br>✓ rule: 120 hours, airport |
+| **City Pass Small 120 hours**<br>Zones 1-4, airport included. | [DKK 340](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | ✓<br>✓ rule: 120 hours |
 | **Kastrup**<br>Metro M2 or train. From 17 January 2027 the single ticket carries a 20 kr surcharge. | [DKK 30, from 17 January 2027 DKK 50](https://m.dk/en/travel-with-the-metro/tickets/) | ✓<br>✓ rule: 20 kr |
 
 Also in the app: With the Rejsekort app you check in and check out, and the same ride costs 22 kr. [Metro tickets](https://m.dk/en/travel-with-the-metro/tickets/)
@@ -295,7 +295,7 @@ Where to buy: Just tap your contactless card on the readers. In the HSL app, a s
 | **Contactless card, daily cap** | [€10.60, from 1 January 2027 €10.80](https://www.hsl.fi/en/customer-service/support-and-instructions/instructions-for-contactless-payment) | In part: it’s still on [this page](https://helsinkiplanner.com/helsinki-day-ticket/), which may be out of date |
 | **Single ticket AB, in the app**<br>Trams, metro, buses, local trains and the Suomenlinna ferry. | [€3.30, from 1 January 2027 €3.35](https://www.hsl.fi/en/tickets-and-fares/single-tickets/single-ticket-prices-in-the-hsl-area) | In part: it’s still on [this page](https://helsinkiplanner.com/helsinki-public-transport-guide/), which may be out of date<br>✓ rule: 80 minutes, transfers |
 | **1-day pass AB**<br>Unlimited travel for 24 hours. | [€10.60, from 1 January 2027 €10.80](https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area) | In part: it’s still on [this page](https://helsinkiplanner.com/helsinki-day-ticket/), which may be out of date<br>✓ rule: 1 day, 24 hours |
-| **1-day pass ABC**<br>As above, plus the airport. | [€12.80, from 1 January 2027 €13.20](https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area) | In part: it’s still on [this page](https://helsinkiplanner.com/helsinki-day-ticket/), which may be out of date<br>✓ rule: 1 day, airport |
+| **1-day pass ABC**<br>As above, plus the airport. | [€12.80, from 1 January 2027 €13.20](https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area) | In part: it’s still on [this page](https://helsinkiplanner.com/helsinki-day-ticket/), which may be out of date<br>✓ rule: 1 day |
 | **30-day pass AB**<br>Unlimited travel in the city. | [€73.90, from 1 January 2027 €75.30](https://www.hsl.fi/en/tickets-and-fares/single-tickets/single-ticket-prices-in-the-hsl-area) | In part: [this page](https://helsinkiplanner.com/helsinki-public-transport-guide/) still says “3.55”, but it may be out of date |
 | **Vantaa**<br>Trains I and P, zones ABC, with a contactless card. | [€4.80, from 1 January 2027 €4.90](https://www.hsl.fi/en/travelling/visitors/airport-train) | In part: it’s still on [this page](https://helsinkiplanner.com/helsinki-public-transport-guide/), which may be out of date |
 
@@ -513,8 +513,8 @@ Where to buy: In the MVGO app, even without signing up, or at ticket machines. P
 | **Single ticket, zone M**<br>Metro, S-Bahn, trams and buses. | [€4.20](https://www.mvv-muenchen.de/fileadmin/mediapool/downloads/tickets/preislisten/2027_A4_quer_MVVtarife_Web.pdf) | ✓ [here](https://www.mvv-muenchen.de/tickets-abos-preise/rund-um-tickets/ticket-und-preisuebersicht/)<br>✓ rule: transfers |
 | **Streifenkarte, 5 rides**<br>Ten strips, two for each ride in zone M. This is the app price: from 2027 the paper version costs €21. | [€18.70, from 1 January 2027 €19.50](https://www.mvv-muenchen.de/preise27) | ✓ [here](https://www.mvv-muenchen.de/tickets-abos-preise/rund-um-tickets/ticket-und-preisuebersicht/)<br>✓ rule: transfers |
 | **Day pass, zone M**<br>Valid until 6 am the next day. | [€10.10, from 1 January 2027 €10.80](https://www.mvv-muenchen.de/preise27) | ✓ [here](https://www.mvv-muenchen.de/tickets-abos-preise/rund-um-tickets/ticket-und-preisuebersicht/) |
-| **Day pass, zones M-5**<br>As above, plus the airport. | [€17.50, from 1 January 2027 €18.50](https://www.mvv-muenchen.de/fileadmin/mediapool/downloads/tickets/preislisten/2027_A4_quer_MVVtarife_Web.pdf) | ✓ [here](https://www.mvv-muenchen.de/tickets-abos-preise/rund-um-tickets/ticket-und-preisuebersicht/)<br>✓ rule: airport |
-| **Group day pass, zones M-5**<br>Up to 5 adults together, airport included. | [€32.60, from 1 January 2027 €33.90](https://www.mvv-muenchen.de/preise27) | ✓ [here](https://www.mvg.de/abos-tickets/einzel-und-tageskarten.html)<br>✓ rule: airport |
+| **Day pass, zones M-5**<br>As above, plus the airport. | [€17.50, from 1 January 2027 €18.50](https://www.mvv-muenchen.de/fileadmin/mediapool/downloads/tickets/preislisten/2027_A4_quer_MVVtarife_Web.pdf) | ✓ [here](https://www.mvv-muenchen.de/tickets-abos-preise/rund-um-tickets/ticket-und-preisuebersicht/) |
+| **Group day pass, zones M-5**<br>Up to 5 adults together, airport included. | [€32.60, from 1 January 2027 €33.90](https://www.mvv-muenchen.de/preise27) | ✓ [here](https://www.mvg.de/abos-tickets/einzel-und-tageskarten.html) |
 | **Weekly pass, zone M**<br>Seven days from any day you like. | [€23.80, from 1 January 2027 €25.80](https://www.mvv-muenchen.de/preise27) | ✓ [here](https://www.mvv-muenchen.de/tickets-abos-preise/rund-um-tickets/ticket-und-preisuebersicht/) |
 | **Deutschlandticket**<br>Buses, metro and regional trains all over Germany for the current month. It's a subscription: remember to cancel it. | [€63, from 1 January 2027 €66.80](https://www.bahn.de/angebot/regio/deutschland-ticket) | ✓ [here](https://www.mvg.de/abos-tickets/abos/deutschlandticket.html) |
 | **Monthly pass, zone M**<br>One month from any day you like. | [€71.40, from 1 January 2027 €74.80](https://www.mvv-muenchen.de/preise27) | ✓ [here](https://www.mvv-muenchen.de/tickets-abos-preise/rund-um-tickets/ticket-und-preisuebersicht/) |

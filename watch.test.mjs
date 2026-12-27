@@ -204,18 +204,17 @@ test('what the page says about transfers next to the ticket is followed too',()=
   const next=(change,extra)=>compare(one({...x,...change},extra),r.state,new Map([[APP,whole(other)]]),'2027-01-04');
   for(const after of[next({},{checked:'2027-01-04'}),next({note:'100 minutes, no transfers.'})]){assert.deepEqual(after.rules,[]);assert.deepEqual(after.state.rules[key].labels,['Valid # minutes on all lines, no transfers'],'somebody has looked at it: from now on this is the right sentence')}
 });
-test('a sentence about transfers or the airport counts only next to the ticket, by its price or how long it lasts',()=>{
-  const x={price:1.5,note:'Transfers included, airport not included.'}, far=' and more'.repeat(40);
+test('a sentence about transfers counts only next to the ticket, by its price or how long it lasts',()=>{
+  const x={price:1.5,note:'Transfers included.'}, far=' and more'.repeat(40);
   const found=text=>Object.keys(passes(x,at(text)).state.rules);
-  assert.deepEqual(found('X €1.50, transfers included. Not valid to the airport.'),['rome/x/transfers','rome/x/airport']);
-  assert.deepEqual(found(`X €1.50${far} transfers and airport`),[]);assert.deepEqual(found('Transfers and airport'),[],'the ticket isn’t there');
-  assert.equal(saying('Airport bus €6. Single €1.50 with transfers! Night bus with transfers','transfers',[24]),'Single €#.# with transfers','the closest one');
-  assert.equal(saying('one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen transfers','transfers',[80]).split(' ')[0],'five','whole words only');
+  assert.deepEqual(found('X €1.50, transfers included.'),['rome/x/transfers']);
+  assert.deepEqual(found(`X €1.50${far} transfers`),[]);assert.deepEqual(found('Transfers included'),[],'the ticket isn’t there');
+  assert.equal(saying('Airport bus €6. Single €1.50 with transfers! Night bus with transfers',[24]),'Single €#.# with transfers','the closest one');
+  assert.equal(saying('one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen transfers',[80]).split(' ')[0],'five','whole words only');
 });
-test('it recognises transfers and the airport in the languages of the 52 cities',()=>{
-  for(const t of['with free transfers','you can change bus as often as you like','mit beliebigem Umsteigen','avec correspondance','un solo cambio','trasbordi inclusi','transbordos incluidos','met overstappen','med omstigning','byten ingår','overgang inkludert','vaihto-oikeus','ümberistumine lubatud','ar pārsēšanos','su persėdimais','z przesiadkami','s přestupy','s prestupmi','átszállás nélkül','s prestopanjem','uz presjedanje','uz presedanje','са преседањем','cu schimbare','с прекачване','со прекачување','me ndërrim','με μετεπιβίβαση','дозволяє пересідати','с пересадками','з перасадкамі','með skiptimiða'])assert.ok(saying('90 '+t,'transfers',[0]),t);
-  for(const t of['not valid to the airport','zum Flughafen','l’aéroport exclu','aeroporto escluso','aeropuerto incluido','naar luchthaven Schiphol','til lufthavnen','till flygplatsen','til flyplassen','lentoasema','lennujaama','uz lidostu','į oro uostą','na lotnisko','na letiště','na letisko','a repülőtérre','na letališče','do aerodroma','do zračne luke','до аеродрома','la aeroport','до летището','në aeroport','στο αεροδρόμιο','до аеропорту','в аэропорт','у аэрапорт','á flugvöllinn'])assert.ok(saying('90 '+t,'airport',[0]),t);
-  for(const[t,topic]of[['prices are subject to change','transfers'],['transferable','transfers'],['exchange rate','transfers'],['airplane','airport']])assert.equal(saying('90 '+t,topic,[0]),undefined,t);
+test('it recognises transfers in the languages of the 52 cities',()=>{
+  for(const t of['with free transfers','you can change bus as often as you like','mit beliebigem Umsteigen','avec correspondance','un solo cambio','trasbordi inclusi','transbordos incluidos','met overstappen','med omstigning','byten ingår','overgang inkludert','vaihto-oikeus','ümberistumine lubatud','ar pārsēšanos','su persėdimais','z przesiadkami','s přestupy','s prestupmi','átszállás nélkül','s prestopanjem','uz presjedanje','uz presedanje','са преседањем','cu schimbare','с прекачване','со прекачување','me ndërrim','με μετεπιβίβαση','дозволяє пересідати','с пересадками','з перасадкамі','með skiptimiða'])assert.ok(saying('90 '+t,[0]),t);
+  for(const t of['prices are subject to change','transferable','exchange rate'])assert.equal(saying('90 '+t,[0]),undefined,t);
 });
 test('before saying that a rule is no longer there it opens the page in the browser, as it does for the prices',()=>{
   const enough=state=>toRead(one({price:1.5,note:'100 minutes.'}),'2027-01-01',state).get(APP).get('');

@@ -39,10 +39,10 @@ Tap a price to open its official page. To correct a price or a rule, tap **edit*
 In the last column:
 
 - **✓** means that a program looks at that price every day, and lets you know if it changes: ${count(all.filter(r=>r.price.startsWith('✓')).length,'price',all.length)}.
-- **✓ rule** means that it does the same with a part of the rule: how long the ticket lasts, an amount, or what the page says about transfers or the airport. That’s ${count(total(all.map(r=>r.there)),'part',total(all.map(r=>r.x.points)))}.
+- **✓ rule** means that it does the same with a part of the rule: how long the ticket lasts, an amount, or what the page says about transfers. That’s ${count(total(all.map(r=>r.there)),'part',total(all.map(r=>r.x.points)))}.
 - **In part** means that the price is on a page that may be out of date: every three months the program also asks you to have a look.
 
-Only a person can check the rest: the prices without a ✓, and the parts of the rules it doesn’t follow, like who can buy a ticket.
+Only a person can check the rest: the prices without a ✓, and the parts of the rules it doesn’t follow, like the airport and who can buy a ticket.
 
 ${cities.map(c=>`[${c.name}](#${anchor(c.name)})`).join(' · ')}
 

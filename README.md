@@ -32,7 +32,7 @@ Once a day a program looks at the official pages again. GitHub starts it early i
 
 - the prices;
 - how long a ticket lasts and the amounts written in its rule, like 100 minutes or €3;
-- what the page says about transfers and the airport, if it says it next to the ticket.
+- what the page says about transfers, if it says it next to the ticket.
 
 When one of them has been missing from its page for two days, or something else has taken its place, GitHub sends you an email: **Prices to check**. It also writes to you when a day written in a rule has passed, like “Until 31 December 2026”: that rule needs to be written again.
 
@@ -43,7 +43,7 @@ The program never changes anything. You decide:
 
 The next day the line disappears from the notice.
 
-The other parts of the rules, like who can buy a ticket, can only be checked by a person. Read them whenever you open the page of a price.
+The other parts of the rules, like the airport and who can buy a ticket, can only be checked by a person. Read them whenever you open the page of a price.
 
 Some prices only have a page that may be out of date, like a piece of news: in the list they say **In part**. The program looks at them too, but it can't be sure. For these, and for the ones it can't follow at all, the notice reminds you to have a look every three months.
 

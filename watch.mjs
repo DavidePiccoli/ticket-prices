@@ -59,16 +59,14 @@ function places(text,n,cur='EUR',unit){
 }
 export const has=(text,...what)=>places(text,...what).length>0;
 
-// How the websites talk about transfers and the airport, each in its own language.
+// How the websites talk about transfers, each in its own language.
 const VEHICLE='(?:bus|tram|train|metro|line|vehicle|mean|mode|transport)';
-const ABOUT={
-  transfers:`transfer(?:s|red|ring)?(?!\\p{L})|chang(?:e|es|ing)(?= (?:\\p{L}+ ){0,3}${VEHICLE})|(?<=(?:no|with|without) )changes|umst(?:eig|ieg)|umgestieg|correspondance|tran?sbord|cambio?(?!\\p{L})|overst[ae]p|omstig|skifte?(?!\\p{L})|byt(?:a|en?)(?!\\p{L})|bytter?(?!\\p{L})|overgang|vaih(?:to|t|d)|ümberist|pārsē|persė[ds]|przesi[aą]|přest(?:up|oup)|prest[ouúa]p|átszáll|presj[ei]d|presed|преседа|преседн|schimb|corespondenț|прекачв|прекачув|смяна|ndërr|μετεπιβ|пер[ае]с[аеиі][дс]|skipti`,
-  airport:'airport(?!\\p{L})|flughafen|a[ée]rop(?:o|ue)rt|luchthaven|schiphol|lufthavn|flyplass|flygplats|lentoas|lennuja|lidost|oro uost|lotnisk|letišt|letisk|repülőt|rept[eé]r|letališ|aerodrom|zračn\\p{L}* luk|аеродром|а[еэ]р[оа]порт|летищ|αεροδρ|flugv[eö]ll'};
+const TRANSFERS=`transfer(?:s|red|ring)?(?!\\p{L})|chang(?:e|es|ing)(?= (?:\\p{L}+ ){0,3}${VEHICLE})|(?<=(?:no|with|without) )changes|umst(?:eig|ieg)|umgestieg|correspondance|tran?sbord|cambio?(?!\\p{L})|overst[ae]p|omstig|skifte?(?!\\p{L})|byt(?:a|en?)(?!\\p{L})|bytter?(?!\\p{L})|overgang|vaih(?:to|t|d)|ümberist|pārsē|persė[ds]|przesi[aą]|přest(?:up|oup)|prest[ouúa]p|átszáll|presj[ei]d|presed|преседа|преседн|schimb|corespondenț|прекачв|прекачув|смяна|ndërr|μετεπιβ|пер[ае]с[аеиі][дс]|skipti`;
 const flat=text=>text.replace(/\d+/g,'#');
-// The sentence on one of these that is the closest to the ticket, if there's one nearby. near: the places of its price and of the numbers in its rule.
-export function saying(text,topic,near){
+// The sentence about transfers that is the closest to the ticket, if there's one nearby. near: the places of its price and of the numbers in its rule.
+export function saying(text,near){
   let at, far=250;
-  for(const m of text.matchAll(new RegExp(`(?<!\\p{L})(?:${ABOUT[topic]})`,'giu')))for(const p of near)if(Math.abs(m.index-p)<far){far=Math.abs(m.index-p);at=m.index}
+  for(const m of text.matchAll(new RegExp(`(?<!\\p{L})(?:${TRANSFERS})`,'giu')))for(const p of near)if(Math.abs(m.index-p)<far){far=Math.abs(m.index-p);at=m.index}
   if(at===undefined)return;
   const from=Math.max(0,at-80), to=at+120, whole=i=>i<=0||i>=text.length||/\s/.test(text[i-1]+text[i]); // is there the edge of a word here?
   const before=text.slice(from,at).replace(whole(from)?'':/^\S*\s/,''), after=text.slice(at,to).replace(whole(to)?'':/\s\S*$/,'');
@@ -187,11 +185,11 @@ const followable=x=>x.watch||!x.about&&x.price!==0; // an approximate or free on
 const phrase=(text,s)=>{const t=plain(text).replaceAll('"',''), w=plain(s);for(let i=t.indexOf(w);i>=0;i=t.indexOf(w,i+1))if(!/[\p{L}\d-]$/u.test(t.slice(0,i))&&!(/\d$/.test(w)&&/^[.,]?\d/.test(t.slice(i+w.length))))return true;return false};
 const findIn=(text,x,c,today)=>{const words=target(x).text;return words?{there:words.every(w=>w.split(' | ').some(one=>phrase(text,one)))}:(where=>({where,there:where.size>0}))(new Set(valid(x.price,today).flatMap(n=>places(text,n,c.cur))))};
 
-// The same for a part of the rule of x: a number, or what the page says about something. known: the sentence it said the last time
+// The same for a part of the rule of x: a number, or what the page says about transfers. known: the sentence it said the last time
 const findPoint=(text,p,x,c,today,known)=>{
-  const at=p=>p.topic?[]:places(text,p.n,c.cur,p.unit);
-  if(!p.topic){const where=new Set(at(p));return{where,there:where.size>0}}
-  const said=known?.[0]??saying(text,p.topic,[...valid(x.price,today).flatMap(n=>places(text,n,c.cur)),...x.points.flatMap(at)]);
+  const at=p=>p.n?places(text,p.n,c.cur,p.unit):[];
+  if(p.n){const where=new Set(at(p));return{where,there:where.size>0}}
+  const said=known?.[0]??saying(text,[...valid(x.price,today).flatMap(n=>places(text,n,c.cur)),...x.points.flatMap(at)]);
   return{labels:[said],there:!!said&&flat(text).includes(said)};
 };
 
@@ -215,7 +213,7 @@ const DATES=new RegExp(`(?:(\\d{1,2}) )?(${MONTHS.join('|')}) (\\d{4})`,'g');
 const dates=text=>[...(text||'').matchAll(DATES)].map(([says,n,m,y])=>({says,day:new Date(Date.UTC(y,MONTHS.indexOf(m)+(n?0:1),n??0)).toJSON().slice(0,10)}));
 
 // In the memory of the check a price it follows has "labels", the words before it on its page. "since" is the day it went missing and "sure" means that it was missing on another day too;
-// "unread" is the day its page stopped opening. A price it can't follow has only "why". The parts of the rules are remembered in the same way, with the page where they were found; for transfers and the airport the label is the sentence itself.
+// "unread" is the day its page stopped opening. A price it can't follow has only "why". The parts of the rules are remembered in the same way, with the page where they were found; for transfers the label is the sentence itself.
 export function compare({cities},state,readings,today){
   const next={checked:today,prices:{},rules:{},pages:{}}, changed=[], rules=[], past=[], gone=[], byHand=[], first=[];
   let known=0, lost=0;
@@ -250,7 +248,7 @@ export function compare({cities},state,readings,today){
       if(m?.sure)changed.push({...place,name:x.name,amount:howMuch(x,c.cur),url:t.url,since:m.since});
       if(!m||t.remind)alone.push(x.name);
       for(const p of x.points){
-        const key=`${c.id}/${p.key}`, pages=[keyOf(t),x.url], find=(text,known)=>findPoint(text,p,x,c,today,known), old=state.rules?.[key], was=p.topic&&`${x.rule} ${c.ride}`;
+        const key=`${c.id}/${p.key}`, pages=[keyOf(t),x.url], find=(text,known)=>findPoint(text,p,x,c,today,known), old=state.rules?.[key], was=p.n?undefined:`${x.rule} ${c.ride}`;
         const corrected=was&&old?.since&&old.was!==was, before=pages.includes(old?.url)&&!corrected?old:undefined; // when somebody writes the rule again, the sentence to follow is the new one
         const url=before?.url??pages.find(u=>find(readings.get(u)?.text??'').there), text=readings.get(url)?.text, m=url&&follow(before,was,c,readings.get(url),find);
         if(!m)continue;

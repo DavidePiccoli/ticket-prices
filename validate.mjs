@@ -73,17 +73,17 @@ const amounts=p=>Array.isArray(p)?[p[0],p[2]]:[p];
 export const numbersIn=text=>[...new Map([
   ...[...text.matchAll(/(?<![\d.,])(\d+)(?:[ -](minute|hour|day|week|month)s?|h)(?!\p{L})/gu)].map(([,n,unit='hour'])=>({says:`${n} ${unit}${n==='1'?'':'s'}`,n:+n,unit})),
   ...[...text.matchAll(/(?<![\d.,])(?:[€£](\d+(?:,\d{3})*(?:\.\d\d?)?)(?!\.?\d)|(\d+(?:,\d{3})*(?:\.\d\d?)?) (?:kr|Ft|Kč|lei|den|KM)(?!\p{L}))/gu)].map(([says,a,b])=>({says,n:+(a??b).replaceAll(',','')}))].map(x=>[x.says,x])).values()];
-// The other parts of a rule that a program can follow: what the official page says about these, next to the ticket.
-const TOPICS={transfers:/\btransfers?\b|\bchang(?:e|es|ing)\b/i,airport:/\bairport\b/i};
+// The other part of a rule that a program can follow: what the official page says about transfers, next to the ticket.
+const TRANSFERS=/\btransfers?\b|\bchang(?:e|es|ing)\b/i;
 const HOURS={hour:1,day:24,week:168,month:720};
 // every price of a city, with its rule, a name for the messages and a key that stays the same from one version to the next
 export const prices=c=>[
   ...CARD.filter(k=>c.tap?.[k]!==undefined).map(k=>({key:'tap.'+k,name:(c.tap.name||'Contactless card')+{price:'',cap:', daily cap',week:', weekly cap',month:', monthly cap'}[k],price:c.tap[k],rule:k==='price'?c.tap.note:undefined,url:c.tap.url,about:k==='price'&&c.tap.about,watch:perPrice(c.tap.watch)?c.tap.watch[k]:c.tap.watch})),
   ...(c.items||[]).map(x=>({...x,key:x.id,rule:x.note})),
   ...(c.air||[]).map(x=>({...x,key:'air.'+x.name,rule:x.note}))].map(({key,name,price,rule,rides,url,about,watch})=>{
-    const text=[name,rule,(rides||key==='tap.price')&&c.ride].filter(Boolean).join('\n'), topics=key.startsWith('air.')?[]:Object.keys(TOPICS).filter(t=>TOPICS[t].test(text));
+    const text=[name,rule,(rides||key==='tap.price')&&c.ride].filter(Boolean).join('\n'), transfers=TRANSFERS.test(text)&&!key.startsWith('air.');
     // points: the parts of its rule that the daily check looks for
-    return{key,name,price,rule,url,about,watch,points:[...numbersIn(text),...topics.map(t=>({says:t,topic:t}))].map(p=>({key:`${key}/${p.says}`,...p}))};
+    return{key,name,price,rule,url,about,watch,points:[...numbersIn(text),...transfers?[{says:'transfers'}]:[]].map(p=>({key:`${key}/${p.says}`,...p}))};
   });
 
 // where the daily check reads a price, and what it looks for there: its amount, or some words. "remind": that page may stay old, so a person has to look too

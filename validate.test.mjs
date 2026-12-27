@@ -149,11 +149,11 @@ test('every price has its rule with it, and for a ride what counts as one ride i
   const all=prices(data.cities[0]).map(x=>[x.key,x.rule,x.points.map(p=>p.key)]);
   assert.deepEqual(all,[['tap.price','Every time you change too.',['tap.price/100 minutes','tap.price/transfers']],['tap.cap',undefined,[]],['bit','100 minutes.',['bit/100 minutes','bit/transfers']],['r24','24 hours.',['r24/24 hours']],['air.Ciampino','From the driver it costs €2.',['air.Ciampino/€2']]]);
 });
-test('it also knows when a rule is about transfers or the airport',()=>{
-  const topics=(note,where='items')=>prices({name:'Rome',items:[],[where]:[{id:'x',name:'X',price:1,note,url:'https://a.it/x'}]})[0].points.map(p=>p.topic);
-  assert.deepEqual(topics('Transfers included, airport not included.'),['transfers','airport']);assert.deepEqual(topics('Straight from the centre, no changes.'),['transfers']);assert.deepEqual(topics('One vehicle, no transfers.'),['transfers']);
-  assert.deepEqual(topics('One month from any day you like, transferable. Needed for airports.'),[],'lending a ticket isn’t a transfer');
-  assert.deepEqual(topics('To the airport, change at St. Marx.','air'),[],'how to get to the airport isn’t the rule of a ticket');
+test('it also knows when a rule is about transfers',()=>{
+  const points=(note,where='items')=>prices({name:'Rome',items:[],[where]:[{id:'x',name:'X',price:1,note,url:'https://a.it/x'}]})[0].points.map(p=>p.says);
+  assert.deepEqual(points('Transfers included, 90 minutes.'),['90 minutes','transfers']);assert.deepEqual(points('Straight from the centre, no changes.'),['transfers']);assert.deepEqual(points('One vehicle, no transfers.'),['transfers']);
+  assert.deepEqual(points('One month from any day you like, transferable.'),[],'lending a ticket isn’t a transfer');
+  assert.deepEqual(points('To the airport, change at St. Marx.','air'),[],'how to get to the airport isn’t the rule of a ticket');
 });
 test('the app counts with "rides" and "span": they have to say the same as the name of the ticket',()=>{
   refused(edited(c=>{c.items[1].name='Roma 48h'}),/Roma 48h.*48 hours.*"span" is 1/);

@@ -1917,12 +1917,6 @@
     "): &bull; "
    ]
   },
-  "athens/s/airport": {
-   "url": "https://www.oasa.gr/en/tickets/prices-of-products/",
-   "labels": [
-    "This applies to the full fare products (Urban and Airport Tickets ): &bull; #-minute €#.# &bull;#-hour €#.# &bull; Airport Express Bus €#.# &bull; Metro €#.#"
-   ]
-  },
   "athens/h24/24 hours": {
    "url": "https://www.oasa.gr/en/tickets/prices-of-products/",
    "labels": [
@@ -1934,23 +1928,11 @@
     "BUS LINES "
    ]
   },
-  "athens/h24/airport": {
-   "url": "https://www.oasa.gr/en/tickets/prices-of-products/",
-   "labels": [
-    "(Urban and Airport Tickets ): &bull; #-minute €#.# &bull;#-hour €#.# &bull; Airport Express Bus €#.# &bull; Metro €#.#"
-   ]
-  },
   "athens/g5/5 days": {
    "url": "https://www.oasa.gr/en/tickets/prices-of-products/",
    "labels": [
     "Airport and metro line # for the route part Koropi &ndash; Airport. ",
     "& X# The "
-   ]
-  },
-  "athens/g5/airport": {
-   "url": "https://www.oasa.gr/en/tickets/prices-of-products/",
-   "labels": [
-    "EXPRESS bus lines to Airport and metro line # for the route part Koropi &ndash; Airport"
    ]
   },
   "athens/t3/3 days": {
@@ -1959,12 +1941,6 @@
     "line, and metro line # for the route part Koropi &ndash; Airport. ",
     "Airport The ",
     "bus lines. "
-   ]
-  },
-  "athens/t3/airport": {
-   "url": "https://www.oasa.gr/en/tickets/prices-of-products/",
-   "labels": [
-    "lines, that is X# bus line, and metro line # for the route part Koropi &ndash; Airport"
    ]
   },
   "athens/m/30 days": {
@@ -2266,30 +2242,12 @@
     "Card Budapest Card for "
    ]
   },
-  "budapest/h24/airport": {
-   "url": "https://bkk.hu/en/tickets-and-passes/prices/",
-   "labels": [
-    "# # Ft Read more Airport shuttle bus single ticket # # Ft Read more Add-on airport shuttle bus single ticket # # Ft Read more Time-based tickets and most popular daily travelcards #-minute"
-   ]
-  },
   "budapest/h72/72 hours": {
    "url": "https://bkk.hu/en/tickets-and-passes/prices/",
    "labels": [
     "# # Ft Read more ",
     "purchase Budapest Card for # hours -#% Now with a #% discount! # # Ft # # Ft Read more, purchase Budapest Card for ",
     "Budapest Card – "
-   ]
-  },
-  "budapest/h72/airport": {
-   "url": "https://bkk.hu/en/tickets-and-passes/prices/",
-   "labels": [
-    "# # Ft Read more Airport shuttle bus single ticket # # Ft Read more Add-on airport shuttle bus single ticket # # Ft Read more Time-based tickets and most popular daily travelcards #-minute"
-   ]
-  },
-  "copenhagen/s3/airport": {
-   "url": "https://m.dk/en/travel-with-the-metro/tickets/",
-   "labels": [
-    "The City Pass covers Zones #–#, which includes the entire Metro as well as the airport, and gives you unlimited travel for # hours"
    ]
   },
   "copenhagen/c1/24 hours": {
@@ -2299,12 +2257,6 @@
     "(zones #-#) ",
     "#-#) # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # ",
     "# # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # "
-   ]
-  },
-  "copenhagen/c1/airport": {
-   "url": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass",
-   "labels": [
-    "You can also buy City Pass Small and Large at Copenhagen Airport, at DSB Ticket machines in the Greater Copenhagen area, as well as from ticket machines at the metro stations"
    ]
   },
   "copenhagen/c2/48 hours": {
@@ -2335,12 +2287,6 @@
     "#-#) # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # ",
     "#-#) # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # ",
     "for #, #, # or "
-   ]
-  },
-  "copenhagen/c5/airport": {
-   "url": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass",
-   "labels": [
-    "Travel freely by bus, train and the metro (zones #-#) Transport to and from airport Free entrance to #+ attractions Experience attractions in both Copenhagen and sorrounding area About Copenhagen"
    ]
   },
   "copenhagen/air.Kastrup/20 kr": {
@@ -2473,12 +2419,6 @@
    "labels": [
     "ABCD Adult, ",
     "Child # to #, "
-   ]
-  },
-  "helsinki/gabc/airport": {
-   "url": "https://helsinkiplanner.com/helsinki-day-ticket/",
-   "labels": [
-    "Going to the airport means ABC at #.#, worth it from three"
    ]
   },
   "kyiv/q90/90 minutes": {
@@ -2802,18 +2742,6 @@
    "url": "https://www.mvv-muenchen.de/tickets-abos-preise/rund-um-tickets/ticket-und-preisuebersicht/",
    "labels": [
     "Eine Mehrfahrtenkarte mit Streifen zum Stempeln – Rückfahrten ausgeschlossen, Umsteigen erlaubt, U#-Version verfügbar"
-   ]
-  },
-  "munich/g5/airport": {
-   "url": "https://www.mvv-muenchen.de/tickets-abos-preise/rund-um-tickets/ticket-und-preisuebersicht/",
-   "labels": [
-    "ab #,# € Airport-City-Day-Ticket Gilt für beliebig viele Fahrten zwischen Flughafen und Stadtgebiet an einem Tag, für Einzelpersonen oder Gruppen bis # Personen"
-   ]
-  },
-  "munich/gr/airport": {
-   "url": "https://www.mvg.de/abos-tickets/einzel-und-tageskarten.html",
-   "labels": [
-    "Gruppe Tageskarte für bis zu # Personen in den Zonen M–#: Von München bis zum Flughafen"
    ]
   },
   "nicosia/s/€3.50": {
