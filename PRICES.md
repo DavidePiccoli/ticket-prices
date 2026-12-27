@@ -22,7 +22,7 @@ How often:
 
 **Prices to check, 38 out of 344:** [Amsterdam](#amsterdam) 1 · [Belgrade](#belgrade) 1 · [Helsinki](#helsinki) 7 · [Kyiv](#kyiv) 4 · [Marseille](#marseille) 1 · [Monaco](#monaco) 1 · [Moscow](#moscow) 5 · [Nicosia](#nicosia) 1 · [Oslo](#oslo) 1 · [Podgorica](#podgorica) 1 · [Sofia](#sofia) 1 · [Tirana](#tirana) 2 · [Vienna](#vienna) 3 · [Zagreb](#zagreb) 9
 
-**How many things to check in each city:** [Amsterdam](#amsterdam) 4 · [Andorra la Vella](#andorra-la-vella) 1 · [Athens](#athens) 5 · [Barcelona](#barcelona) 6 · [Belgrade](#belgrade) 2 · [Berlin](#berlin) 4 · [Bern](#bern) 1 · [Bratislava](#bratislava) 3 · [Brussels](#brussels) 3 · [Bucharest](#bucharest) 2 · [Budapest](#budapest) 5 · [Chișinău](#chi%C8%99in%C4%83u) 0 · [Copenhagen](#copenhagen) 3 · [Dublin](#dublin) 2 · [Helsinki](#helsinki) 8 · [Kyiv](#kyiv) 5 · [Lisbon](#lisbon) 1 · [Ljubljana](#ljubljana) 3 · [London](#london) 2 · [Luxembourg](#luxembourg) 2 · [Madrid](#madrid) 4 · [Marseille](#marseille) 4 · [Milan](#milan) 7 · [Minsk](#minsk) 1 · [Monaco](#monaco) 2 · [Moscow](#moscow) 5 · [Munich](#munich) 3 · [Nicosia](#nicosia) 3 · [Oslo](#oslo) 2 · [Paris](#paris) 6 · [Podgorica](#podgorica) 1 · [Porto](#porto) 5 · [Prague](#prague) 2 · [Pristina](#pristina) 3 · [Reykjavík](#reykjav%C3%ADk) 1 · [Riga](#riga) 2 · [Rome](#rome) 5 · [Rotterdam](#rotterdam) 1 · [San Marino](#san-marino) 2 · [Sarajevo](#sarajevo) 2 · [Skopje](#skopje) 1 · [Sofia](#sofia) 2 · [Stockholm](#stockholm) 1 · [Tallinn](#tallinn) 2 · [Tirana](#tirana) 3 · [Vaduz](#vaduz) 4 · [Valletta](#valletta) 1 · [Vienna](#vienna) 4 · [Vilnius](#vilnius) 1 · [Warsaw](#warsaw) 3 · [Zagreb](#zagreb) 10 · [Zurich](#zurich) 1
+**How many things to check in each city:** [Amsterdam](#amsterdam) 4 · [Andorra la Vella](#andorra-la-vella) 1 · [Athens](#athens) 5 · [Barcelona](#barcelona) 6 · [Belgrade](#belgrade) 2 · [Berlin](#berlin) 4 · [Bern](#bern) 1 · [Bratislava](#bratislava) 3 · [Brussels](#brussels) 3 · [Bucharest](#bucharest) 2 · [Budapest](#budapest) 5 · [Chișinău](#chi%C8%99in%C4%83u) 0 · [Copenhagen](#copenhagen) 3 · [Dublin](#dublin) 2 · [Helsinki](#helsinki) 8 · [Kyiv](#kyiv) 5 · [Lisbon](#lisbon) 1 · [Ljubljana](#ljubljana) 3 · [London](#london) 2 · [Luxembourg](#luxembourg) 2 · [Madrid](#madrid) 3 · [Marseille](#marseille) 4 · [Milan](#milan) 7 · [Minsk](#minsk) 1 · [Monaco](#monaco) 2 · [Moscow](#moscow) 5 · [Munich](#munich) 3 · [Nicosia](#nicosia) 3 · [Oslo](#oslo) 2 · [Paris](#paris) 6 · [Podgorica](#podgorica) 1 · [Porto](#porto) 5 · [Prague](#prague) 2 · [Pristina](#pristina) 3 · [Reykjavík](#reykjav%C3%ADk) 1 · [Riga](#riga) 2 · [Rome](#rome) 5 · [Rotterdam](#rotterdam) 1 · [San Marino](#san-marino) 2 · [Sarajevo](#sarajevo) 2 · [Skopje](#skopje) 1 · [Sofia](#sofia) 2 · [Stockholm](#stockholm) 1 · [Tallinn](#tallinn) 2 · [Tirana](#tirana) 3 · [Vaduz](#vaduz) 4 · [Valletta](#valletta) 1 · [Vienna](#vienna) 4 · [Vilnius](#vilnius) 1 · [Warsaw](#warsaw) 3 · [Zagreb](#zagreb) 10 · [Zurich](#zurich) 1
 
 ## Amsterdam
 
@@ -136,7 +136,7 @@ Where to buy: There's nothing to buy: just get on. You only pay for the fast air
 - **Free:** Since 1 January 2025, Belgrade's buses, trams and trolleybuses have been free for everyone. [open the page](https://www.bgprevoz.rs/index.php/naplata/besplatan-javni-prevoz)
   - **Check if it’s still free.** There’s no price here for the program to look for.
 - **Airport: Minibus A1**, [RSD 400](https://beg.aero/eng/transports/public/a1-mini-bus)<br>Faster, from Slavija Square. You pay the driver in cash.
-  - **Check the price.** The program only finds this on [another page](https://www.busevi.com/red-voznje/linija-a1-trg-slavija-kralja-milutina-aerodrom-nikola-tesla/), which may be out of date.
+  - **Check the price.** The official page doesn’t let programs in. The program only finds this on [another page](https://www.busevi.com/red-voznje/linija-a1-trg-slavija-kralja-milutina-aerodrom-nikola-tesla/), which may be out of date.
 
 **The program checks every day:**
 
@@ -178,7 +178,7 @@ Where to buy: In the öV Plus app or at the ticket machines at every stop.
 **You need to check:**
 
 - **One ride:** up to 60 minutes in zones 100 and 101, transfers included. [open the page](https://www.mylibero.ch/de/tickets/einzelbillette)
-  - **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page.
+  - **Check if transfers are included.** The official page doesn’t open for the program.
 
 **The program checks every day:**
 
@@ -197,9 +197,9 @@ Where to buy: With a contactless card right on board: 30 minutes, 60 minutes or 
 **You need to check:**
 
 - **One ride:** up to 30 minutes within the city, transfers included. [open the page](https://dpb.sk/sk/sprava/dpb-spustil-novinku-tapni-sa-inovovany-system-na-nakup-cestovnych-listkov-priamo-vo-vozidle)
-  - **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page.
+  - **Check if transfers are included.** The official page doesn’t let programs in.
 - **Contactless card**, [€1.09](https://dpb.sk/sk/sprava/dpb-spustil-novinku-tapni-sa-inovovany-system-na-nakup-cestovnych-listkov-priamo-vo-vozidle)<br>This is the 30-minute ticket, from the TAPni machine on board. The same machine also sells the 60-minute ticket and the 24-hour pass. With the same card you never pay more than the 24-hour pass.
-  - **Check the 24 hours.** The program can’t find “24 hours” on the official page: it may be written in another way.
+  - **Check the 24 hours.** The official page doesn’t let programs in.
 - **7-day pass**, [€16.20](https://www.idsbk.sk/en/ticket-prices/day-tickets/)<br>Unlimited travel for 168 hours.
   - **Check that it lasts 7 days.** The program can’t find “7 days” on the official page: it may be written in another way.
 
@@ -347,23 +347,23 @@ Where to buy: Just tap your contactless card on the readers. In the HSL app, a s
 **You need to check:**
 
 - **One ride:** up to 80 minutes in zones A and B, transfers included. [open the page](https://www.hsl.fi/en/customer-service/support-and-instructions/instructions-for-contactless-payment)
-  - **Check the 80 minutes and if transfers are included.** The program only finds this on [another page](https://helsinkiplanner.com/helsinki-public-transport-guide/), which may be out of date.
+  - **Check the 80 minutes and if transfers are included.** The official page doesn’t let programs in. The program only finds this on [another page](https://helsinkiplanner.com/helsinki-public-transport-guide/), which may be out of date.
 - **Contactless card**, [€3.50, from 1 January 2027 €3.55](https://www.hsl.fi/en/customer-service/support-and-instructions/instructions-for-contactless-payment)<br>Zones AB. Always the same card, every time you change too.
-  - **Check the price and if transfers are included.** The program only finds this on [another page](https://helsinkiplanner.com/helsinki-public-transport-guide/), which may be out of date.
+  - **Check the price and if transfers are included.** The official page doesn’t let programs in. The program only finds this on [another page](https://helsinkiplanner.com/helsinki-public-transport-guide/), which may be out of date.
 - **Contactless card, daily cap**, [€10.60, from 1 January 2027 €10.80](https://www.hsl.fi/en/customer-service/support-and-instructions/instructions-for-contactless-payment)
-  - **Check the price.** The program only finds this on [another page](https://helsinkiplanner.com/helsinki-day-ticket/), which may be out of date.
+  - **Check the price.** The official page doesn’t let programs in. The program only finds this on [another page](https://helsinkiplanner.com/helsinki-day-ticket/), which may be out of date.
 - **Single ticket AB, in the app**, [€3.30, from 1 January 2027 €3.35](https://www.hsl.fi/en/tickets-and-fares/single-tickets/single-ticket-prices-in-the-hsl-area)<br>Trams, metro, buses, local trains and the Suomenlinna ferry.
-  - **Check the price.** The program only finds this on [another page](https://helsinkiplanner.com/helsinki-public-transport-guide/), which may be out of date.
+  - **Check the price.** The official page doesn’t let programs in. The program only finds this on [another page](https://helsinkiplanner.com/helsinki-public-transport-guide/), which may be out of date.
 - **1-day pass AB**, [€10.60, from 1 January 2027 €10.80](https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area)<br>Unlimited travel for 24 hours.
-  - **Check the price, that it lasts 1 day and the 24 hours.** The program only finds this on [another page](https://helsinkiplanner.com/helsinki-day-ticket/), which may be out of date.
+  - **Check the price, that it lasts 1 day and the 24 hours.** The official page doesn’t let programs in. The program only finds this on [another page](https://helsinkiplanner.com/helsinki-day-ticket/), which may be out of date.
 - **1-day pass ABC**, [€12.80, from 1 January 2027 €13.20](https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area)<br>As “1-day pass AB”, plus the airport.
-  - **Check the price and that it lasts 1 day.** The program only finds this on [another page](https://helsinkiplanner.com/helsinki-day-ticket/), which may be out of date.
+  - **Check the price and that it lasts 1 day.** The official page doesn’t let programs in. The program only finds this on [another page](https://helsinkiplanner.com/helsinki-day-ticket/), which may be out of date.
   - **Check if the airport is included.** The program can’t understand what the page says about the airport.
 - **30-day pass AB**, [€73.90, from 1 January 2027 €75.30](https://www.hsl.fi/en/tickets-and-fares/single-tickets/single-ticket-prices-in-the-hsl-area)<br>Unlimited travel in the city.
-  - **Check the price.** The program only checks that [another page](https://helsinkiplanner.com/helsinki-public-transport-guide/) still says “3.55”, and that page may be out of date.
-  - **Check that it lasts 30 days.** The program can’t find “30 days” on the official page: it may be written in another way.
+  - **Check the price.** The official page doesn’t let programs in. The program only checks that [another page](https://helsinkiplanner.com/helsinki-public-transport-guide/) still says “3.55”, and that page may be out of date.
+  - **Check that it lasts 30 days.** The official page doesn’t let programs in.
 - **Airport: Vantaa**, [€4.80, from 1 January 2027 €4.90](https://www.hsl.fi/en/travelling/visitors/airport-train)<br>Trains I and P, zones ABC, with a contactless card.
-  - **Check the price.** The program only finds this on [another page](https://helsinkiplanner.com/helsinki-public-transport-guide/), which may be out of date.
+  - **Check the price.** The official page doesn’t let programs in. The program only finds this on [another page](https://helsinkiplanner.com/helsinki-public-transport-guide/), which may be out of date.
 
 ## Kyiv
 
@@ -441,8 +441,7 @@ Where to buy: There's nothing to buy: tap your contactless card or phone when yo
 
 - **Worth checking:** London fares usually change in March.
 - **Buses and trams only**, [£1.85](https://tfl.gov.uk/how-to-pay/check-travel-costs/bus-and-tram-fares)<br>Free transfers for an hour. Never more than £5.55 a day.
-  - **Check the £5.55.** The program can’t find “£5.55” on the official page.
-  - **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page.
+  - **Check the £5.55 and if transfers are included.** The official page doesn’t let programs in.
 
 **The program checks every day:**
 
@@ -477,8 +476,6 @@ Where to buy: At the metro ticket machines, on a Tarjeta Multi card that you pay
 
 **You need to check:**
 
-- **One ride:** a metro trip with all its changes, or one bus. Metro plus bus counts as two. [open the page](https://www.metromadrid.es/en/press-release/2026-05-25/the-community-of-madrid-launches-direct-payment-by-bank-card-at-metro-turnstiles-in-june)
-  - **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page.
 - **10-trip ticket**, [€7.30](https://www.crtm.es/billetes-y-tarifas/buscador/sencillos-y-10-viajes/)<br>Zone A metro and EMT buses; several people can share it.
   - **Check “several people can share it”.** The program can’t understand this: every website writes it in its own way.
 - **Tourist pass, 1 day**, [€10.30](https://www.crtm.es/billetes-y-tarifas/buscador/billete-turistico/)<br>**Tourist pass, 2 days**, [€17.50](https://www.crtm.es/billetes-y-tarifas/buscador/billete-turistico/)<br>**Tourist pass, 3 days**, [€23.10](https://www.crtm.es/billetes-y-tarifas/buscador/billete-turistico/)<br>**Tourist pass, 5 days**, [€33.40](https://www.crtm.es/billetes-y-tarifas/buscador/billete-turistico/)<br>**Tourist pass, 7 days**, [€43.20](https://www.crtm.es/billetes-y-tarifas/buscador/billete-turistico/)<br>Zone A, airport supplement included.
@@ -488,6 +485,7 @@ Where to buy: At the metro ticket machines, on a Tarjeta Multi card that you pay
 
 **The program checks every day:**
 
+- **One ride:** a metro trip with all its changes, or one bus. Metro plus bus counts as two. [open the page](https://www.metromadrid.es/en/press-release/2026-05-25/the-community-of-madrid-launches-direct-payment-by-bank-card-at-metro-turnstiles-in-june)
 - **Contactless card**, [€1.50](https://www.metromadrid.es/en/press-release/2026-05-25/the-community-of-madrid-launches-direct-payment-by-bank-card-at-metro-turnstiles-in-june)<br>One metro ride in zone A.
 - **Single metro ticket**, [€1.50](https://www.metromadrid.es/en/viaja-en-metro/titulos-y-tarifas/tarifas)<br>Zone A. Until 31 December 2026 it costs from €1.50 to €2, depending on the stations.
 - **Airport: Barajas**, [€4.50](https://www.metromadrid.es/en/viaja-en-metro/titulos-y-tarifas/tarifas)<br>Metro L8: the ride plus a €3 supplement, already included in the tourist pass.
@@ -507,8 +505,8 @@ Where to buy: Tap your contactless card at the gates and on board. Multi-trip ti
 - **30-day pass**, [€56.50](https://www.rtm.fr/tarifs/pass-30-jours-pour-tous)<br>You need a card in your name, which is free.
   - **Check “You need a card in your name, which is free”.** The program can’t understand this: every website writes it in its own way.
 - **Airport: Marseille Provence**, [€15](https://www.lametropolemobilite.fr/achat-tarifs/)<br>Direct shuttle to Saint-Charles station. A return ticket costs €26.
-  - **Check the price.** The program only finds this on [another page](https://www.rtm.fr/actualites/validation-par-carte-bancaire), which may be out of date.
-  - **Check the €26.** The program can’t find “€26” on the official page.
+  - **Check the price.** The official page doesn’t let programs in. The program only finds this on [another page](https://www.rtm.fr/actualites/validation-par-carte-bancaire), which may be out of date.
+  - **Check the €26.** The official page doesn’t let programs in.
 
 **The program checks every day:**
 
@@ -562,7 +560,7 @@ Where to buy: Tickets are sold at metro ticket offices, at kiosks and on board. 
 **You need to check:**
 
 - **Single ride by bus, tram or trolleybus**, [BYN 1.20](https://minsktrans.by/oplata-proezda/tarify/)<br>One vehicle, no transfers.
-  - **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page.
+  - **Check if transfers are included.** The official page doesn’t open for the program.
 
 **The program checks every day:**
 
@@ -583,7 +581,7 @@ Where to buy: On board, your contactless card is all you need. The Monapass app 
 - **Contactless card**, [€1.50](https://www.cam.mc/en/commuting)<br>Tap your card on the reader as you board. One card per person, and always the same one.
   - **Check “One card per person, and always the same one”.** The program can’t understand this: every website writes it in its own way.
 - **Airport: Nice, train**, [about €7](https://www.sncf-connect.com/en-en/train/route/nice/monaco)<br>Regional train, half an hour. Nice Saint-Augustin station is a 10-minute walk from Terminal 1.
-  - **Check the price.** The program only checks that [another page](https://www.visitmonaco.com/en/faq) still says “€6.90”, and that page may be out of date.
+  - **Check the price.** The official page doesn’t let programs in. The program only checks that [another page](https://www.visitmonaco.com/en/faq) still says “€6.90”, and that page may be out of date.
 
 **The program checks every day:**
 
@@ -603,7 +601,7 @@ Where to buy: Buy a Troika card at a metro ticket office and top it up in cash: 
 **You need to check:**
 
 - **Single ride with Troika**, [RUB 75, from 2 January 2027 RUB 84](https://transport.mos.ru/mostrans/oplata_proezda/)<br>Each ride is deducted from your credit.
-  - **Check the price.** The program only finds this on [another page](https://www.tutu.ru/2read/articles/moscow_fares/), which may be out of date.
+  - **Check the price.** The official page doesn’t open for the program. The program only finds this on [another page](https://www.tutu.ru/2read/articles/moscow_fares/), which may be out of date.
 - **Single ticket**, [RUB 90, from 2 January 2027 RUB 95](https://tass.ru/obschestvo/28363583)<br>Without a Troika card.
   - **Check the price.** The program only finds this on [another page](https://www.tutu.ru/2read/articles/moscow_fares/), which may be out of date.
 - **1-day pass**, [RUB 415, from 2 January 2027 RUB 465](https://t-j.ru/news/proezd-v-msk-2027/)<br>Unlimited travel.
@@ -691,11 +689,11 @@ Where to buy: In the Île-de-France Mobilités app, which turns your phone into 
 **You need to check:**
 
 - **One ride:** a trip by metro, train and RER, with its transfers. Buses and trams have a separate ticket. [open the page](https://www.iledefrance-mobilites.fr/en/titres-et-tarifs/detail/ticket-metro-train-rer)
-  - **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page.
+  - **Check if transfers are included.** The official page doesn’t let programs in.
 - **Métro-Train-RER ticket**, [€2.55, from 1 January 2027 €2.60](https://www.iledefrance-mobilites.fr/en/titres-et-tarifs/detail/ticket-metro-train-rer)<br>The whole region, including Versailles. Airports not included.
   - **Check if the airport is included.** The program can’t understand what the page says about the airport.
 - **Bus-Tram ticket**, [€2.05, from 1 January 2027 €2.10](https://www.iledefrance-mobilites.fr/en/tarifs-titres-de-transport-en-commun)<br>Buses and trams only, transfers between them included.
-  - **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page.
+  - **Check if transfers are included.** The official page doesn’t let programs in.
 - **Navigo Jour**, [€12.30, from 1 January 2027 €12.60](https://www.iledefrance-mobilites.fr/en/tarifs-titres-de-transport-en-commun)<br>Midnight to midnight across the whole region. Airports not included.
   - **Check if the airport is included.** The program can’t understand what the page says about the airport.
 - **Navigo Semaine**, [€32.40, from 1 January 2027 €33.40](https://www.ratp.fr/en/titres-et-tarifs/weekly-navigo-travel-passes)<br>Monday to Sunday, airports included. You need a personal Navigo card.
@@ -829,9 +827,9 @@ Where to buy: In the Rīgas satiksme app, although several reviews say it only a
 **You need to check:**
 
 - **3-day pass**, [€8](https://www.rigassatiksme.lv/lv/biletes/bilesu-klasts-un-cenas-1/dienas-bilete/)<br>Unlimited travel.
-  - **Check that it lasts 3 days.** The program can’t find “3 days” on the official page: it may be written in another way.
+  - **Check that it lasts 3 days.** The official page doesn’t let programs in.
 - **5-day pass**, [€10](https://www.rigassatiksme.lv/lv/biletes/bilesu-klasts-un-cenas-1/dienas-bilete/)<br>Unlimited travel.
-  - **Check that it lasts 5 days.** The program can’t find “5 days” on the official page: it may be written in another way.
+  - **Check that it lasts 5 days.** The official page doesn’t let programs in.
 
 **The program checks every day:**
 
@@ -850,12 +848,12 @@ Where to buy: With a contactless card there's nothing to buy. Other tickets are 
 **You need to check:**
 
 - **One ride:** up to 100 minutes, transfers included. [open the page](https://www.atac.roma.it/en/tickets-and-passes/tap-go)
-  - **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page.
+  - **Check if transfers are included.** The official page doesn’t let programs in.
 - **Contactless card**, [€1.50](https://www.atac.roma.it/en/tickets-and-passes/tap-go)<br>Tap your card or phone on the reader, every time you change too. One card per person, and always the same one: a card and a phone count as two.
-  - **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page.
+  - **Check if transfers are included.** The official page doesn’t let programs in.
   - **Check “One card per person, and always the same one: a card and a phone count as two”.** The program can’t understand this: every website writes it in its own way.
 - **CIS weekly pass**, [€29](https://www.atac.roma.it/en/tickets-and-passes/cis)<br>7 days, until midnight on the seventh. Sold at ticket offices, ticket machines and authorised shops.
-  - **Check the 7 days.** The program can’t find “7 days” on the official page: it may be written in another way.
+  - **Check the 7 days.** The official page doesn’t let programs in.
 - **Personal monthly pass**, [€35](https://www.atac.roma.it/en/tickets-and-passes/monthly-roma)<br>Valid for one calendar month, not 30 days. In the app you need to register.
   - **Check “In the app you need to register”.** The program can’t understand this: every website writes it in its own way.
 - **Personal annual pass**, [€250](https://www.atac.roma.it/en/tickets-and-passes/annual-roma)<br>365 days from activation. In the app you need to register.
@@ -944,7 +942,7 @@ Where to buy: In the SkopjeBus app, which replaces the old Skopska one, or with 
 **You need to check:**
 
 - **1-day pass**, [MKD 120](https://skopjebus.mk/en/price-list/)<br>Unlimited travel.
-  - **Check that it lasts 1 day.** The program can’t find “1 day” on the official page: it may be written in another way.
+  - **Check that it lasts 1 day.** The official page doesn’t let programs in.
 
 **The program checks every day:**
 
@@ -1096,7 +1094,7 @@ Where to buy: Tickets in the WienMobil app cost less than paper ones. There are 
   - **Check that it lasts 24 hours.** The official page may be out of date, so the program can’t be sure.
   - **Check the €10.60.** The program can’t find “€10.60” on the official page.
 - **7-day pass**, [€25.20, from 1 January 2027 €26.10](https://www.wienerlinien.at/7-tage-wien)<br>App price. From 2027 the paper version costs €30.
-  - **Check the €30.** The program can’t find “€30” on the official page.
+  - **Check the €30.** The official page doesn’t let programs in.
 - **31-day pass**, [€65.20, from 1 January 2027 €67.50](https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027)<br>App price. From 2027 the paper version costs €77.60.
   - **Check the price.** The program looks for it on [another page](https://www.wienerlinien.at/24-stunden-wien), which doesn’t let programs in.
   - **Check that it lasts 31 days.** The official page may be out of date, so the program can’t be sure.
@@ -1138,9 +1136,9 @@ Where to buy: At ticket machines, which take contactless cards: they're in the m
 **You need to check:**
 
 - **One ride:** up to 75 minutes in zone 1, transfers included. [open the page](https://www.wtp.waw.pl/en/ticket-tariff/)
-  - **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page.
+  - **Check if transfers are included.** The official page doesn’t let programs in.
 - **75-minute ticket**, [PLN 4.40](https://www.wtp.waw.pl/en/ticket-tariff/)<br>Zone 1, transfers included.
-  - **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page.
+  - **Check if transfers are included.** The official page doesn’t let programs in.
 - **30-day pass**, [PLN 110](https://www.wtp.waw.pl/en/ticket-tariff/long-term-tickets/)<br>Zone 1, issued in your name.
   - **Check “Zone 1, issued in your name”.** The program can’t understand this: every website writes it in its own way.
 
@@ -1160,30 +1158,30 @@ Where to buy: In the Moj ZET app and at kiosks; from the driver it costs more. C
 **You need to check:**
 
 - **One ride:** up to 30 minutes, transfers included. [open the page](https://www.zet.hr/cijene-prodaja-i-placanje/cijene-karata-grad-zagreb/400)
-  - **Check the 30 minutes.** The program only finds this on [another page](https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses), which may be out of date.
-  - **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page.
+  - **Check the 30 minutes.** The official page doesn’t open for the program. The program only finds this on [another page](https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses), which may be out of date.
+  - **Check if transfers are included.** The official page doesn’t open for the program.
 - **30-minute ticket**, [€0.53](https://www.zet.hr/cijene-prodaja-i-placanje/cijene-karata-grad-zagreb/400)<br>€0.80 from the driver.
-  - **Check the price, that it lasts 30 minutes and the €0.80.** The program only finds this on [another page](https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses), which may be out of date.
+  - **Check the price, that it lasts 30 minutes and the €0.80.** The official page doesn’t open for the program. The program only finds this on [another page](https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses), which may be out of date.
 - **60-minute ticket**, [€0.93](https://www.zet.hr/cijene-prodaja-i-placanje/cijene-karata-grad-zagreb/400)<br>€1.33 from the driver.
-  - **Check the price, that it lasts 60 minutes and the €1.33.** The program only finds this on [another page](https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses), which may be out of date.
+  - **Check the price, that it lasts 60 minutes and the €1.33.** The official page doesn’t open for the program. The program only finds this on [another page](https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses), which may be out of date.
 - **90-minute ticket**, [€1.33](https://www.zet.hr/cijene-prodaja-i-placanje/cijene-karata-grad-zagreb/400)<br>€1.99 from the driver.
-  - **Check the price, that it lasts 90 minutes and the €1.99.** The program only finds this on [another page](https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses), which may be out of date.
+  - **Check the price, that it lasts 90 minutes and the €1.99.** The official page doesn’t open for the program. The program only finds this on [another page](https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses), which may be out of date.
 - **Day pass**, [€3.98](https://www.zet.hr/cijene-prodaja-i-placanje/cijene-karata-grad-zagreb/400)<br>Unlimited travel.
-  - **Check the price.** The program only finds this on [another page](https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses), which may be out of date.
+  - **Check the price.** The official page doesn’t open for the program. The program only finds this on [another page](https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses), which may be out of date.
 - **3-day pass**, [€9.29](https://www.zet.hr/cijene-prodaja-i-placanje/cijene-karata-grad-zagreb/400)<br>Unlimited travel.
-  - **Check the price.** The program only checks that [another page](https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses) still says “daily tickets are 3,98 €”, and that page may be out of date.
-  - **Check that it lasts 3 days.** The program can’t find “3 days” on the official page: it may be written in another way.
+  - **Check the price.** The official page doesn’t open for the program. The program only checks that [another page](https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses) still says “daily tickets are 3,98 €”, and that page may be out of date.
+  - **Check that it lasts 3 days.** The official page doesn’t open for the program.
 - **7-day pass**, [€19.91](https://www.zet.hr/cijene-prodaja-i-placanje/cijene-karata-grad-zagreb/400)<br>Unlimited travel.
-  - **Check the price.** The program only checks that [another page](https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses) still says “daily tickets are 3,98 €”, and that page may be out of date.
-  - **Check that it lasts 7 days.** The program can’t find “7 days” on the official page: it may be written in another way.
+  - **Check the price.** The official page doesn’t open for the program. The program only checks that [another page](https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses) still says “daily tickets are 3,98 €”, and that page may be out of date.
+  - **Check that it lasts 7 days.** The official page doesn’t open for the program.
 - **Monthly pass**, [€47.78](https://www.zet.hr/cijene-prodaja-i-placanje/cijene-karata-grad-zagreb/400)<br>Calendar month, with a personal card.
-  - **Check the price.** The program only checks that [another page](https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses) still says “daily tickets are 3,98 €”, and that page may be out of date.
+  - **Check the price.** The official page doesn’t open for the program. The program only checks that [another page](https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses) still says “daily tickets are 3,98 €”, and that page may be out of date.
   - **Check “Calendar month, with a personal card”.** The program can’t understand this: every website writes it in its own way.
 - **30-day pass**, [€53.09](https://www.zet.hr/cijene-prodaja-i-placanje/cijene-karata-grad-zagreb/400)<br>From any day you like.
-  - **Check the price.** The program only checks that [another page](https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses) still says “daily tickets are 3,98 €”, and that page may be out of date.
-  - **Check that it lasts 30 days.** The program can’t find “30 days” on the official page: it may be written in another way.
+  - **Check the price.** The official page doesn’t open for the program. The program only checks that [another page](https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses) still says “daily tickets are 3,98 €”, and that page may be out of date.
+  - **Check that it lasts 30 days.** The official page doesn’t open for the program.
 - **Airport: Bus 290**, [€2.65](https://www.zet.hr/cijene-prodaja-i-placanje/cijene-karata-izdvojena-podrucja/56)<br>To Kvaternikov trg, with the ticket for two zones: the airport is in zone 2.
-  - **Check the price.** The program only checks that [another page](https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses) still says “daily tickets are 3,98 €”, and that page may be out of date.
+  - **Check the price.** The official page doesn’t open for the program. The program only checks that [another page](https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses) still says “daily tickets are 3,98 €”, and that page may be out of date.
 
 **The program checks every day:**
 
