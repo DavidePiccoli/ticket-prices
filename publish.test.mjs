@@ -74,7 +74,7 @@ test('the list: every city with its date, the link to edit it, and a table with 
   const data=published({rome:city('Rome',{tap:{price:1.5,about:1,cap:8.5,note:'Tap.',url:'https://www.atac.roma.it/tap(1)'}}),london:city('London',{cur:'GBP'}),'san-marino':city('San Marino')});
   const t=list(data,'who/prices');
   assert.ok(t.indexOf('## London')<t.indexOf('## Rome')&&t.indexOf('## Rome')<t.indexOf('## San Marino'),t);
-  assert.match(t,/\[London\]\(#london\) \d+ · \[Rome\]\(#rome\) \d+ · \[San Marino\]\(#san-marino\) \d+\n/,'an index, because on a phone it’s a long page');
+  assert.match(t,/\n- \[London\]\(#london\): .*\n- \[Rome\]\(#rome\): .*\n- \[San Marino\]\(#san-marino\): .*\n/,'the list at the top leads to each city, because on a phone it’s a long page');
   assert.match(t,/## Rome\n\nLast checked: 23 December 2026 · \[edit\]\(https:\/\/github\.com\/who\/prices\/edit\/main\/cities\/rome\.json\)/);
   assert.match(t,/\n\n\| Ticket and rule \| Price \| What you need to check, and why \|\n\|:--\|:--\|:--\|\n\| \*\*Contactless card\*\*/);
   assert.deepEqual(rows(t).map(r=>r.slice(0,2)),[['**Contactless card**<br>Tap.','[about €1.50](https://www.atac.roma.it/tap%281%29)'],['**Contactless card, daily cap**','[€8.50](https://www.atac.roma.it/tap%281%29)'],
@@ -83,9 +83,20 @@ test('the list: every city with its date, the link to edit it, and a table with 
 test('the last column says what a person has to check and why, or that there’s nothing to check',()=>{
   const t=write(city('Rome'),{prices:{'rome/bit':{labels:['BIT €']},'rome/r24':{why:'refused'}},rules:{'rome/bit/100 minutes':{url:BIT,labels:[]},'rome/r24/24 hours':{why:'absent'}},pages:{[DAY]:{why:'refused'}}});
   assert.deepEqual(rows(t).map(r=>r[2]),[DONE,'**Check the price and that it lasts 24 hours.** The official page doesn’t let programs in.']);
-  assert.match(t,/\*\*Prices to check, 1 out of 2:\*\* \[Rome\]\(#rome\) 1\n/);assert.match(t,/\*\*How many things to check in each city:\*\* \[Rome\]\(#rome\) 1\n/);
   const all=write(city('Rome'),{prices:{'rome/bit':{labels:[]},'rome/r24':{labels:[]}},rules:{'rome/bit/100 minutes':{url:BIT,labels:[]},'rome/r24/24 hours':{url:DAY,labels:[]}},pages:{}});
-  assert.deepEqual(rows(all).map(r=>r[2]),[DONE,DONE]);assert.match(all,/\*\*Prices to check, 0 out of 2\*\*/);assert.match(all,/\[Rome\]\(#rome\) 0\n/);
+  assert.deepEqual(rows(all).map(r=>r[2]),[DONE,DONE]);
+});
+test('the list at the top says in which cities there’s something to check, how many things and of which kind',()=>{
+  const all={doubt:'It usually changes in March.',free:{note:'Buses are free.',url:'https://a.it/free'},air:[{name:'Ciampino',price:2.7,note:'€2 on board.',url:'https://a.it/air',go:'Stops'}]}, rome=city('Rome',all), milan=city('Milan'), oslo=city('Oslo');
+  rome.items[0].note='100 minutes, transfers included. Not valid to the airport. For one person only.';
+  const followed=id=>({[id+'/bit']:{labels:[]},[id+'/r24']:{labels:[]}}), rules=id=>({[id+'/bit/100 minutes']:{url:BIT,labels:[]},[id+'/r24/24 hours']:{url:DAY,labels:[]}});
+  const top=(cities,state)=>list(published(cities),'who/prices',state).split('\n## ')[0].split('once a year.\n\n')[1].trim().replaceAll('\u00a0',' ').split('\n');
+  const state={prices:{...followed('milan'),...followed('oslo')},rules:{...rules('milan'),...rules('oslo')},pages:{}}, ROME='3 prices, 2 durations, 1 transfer rule, 1 airport rule, 1 rule on who can use it, 1 other amount, 1 rule on free travel, 1 doubt';
+  assert.deepEqual(top({rome,milan,oslo},state),[`**To check: 11 things in 1 city** (${ROME})`,'',`- [Rome](#rome): **11** (${ROME})`,'','Nothing to check in [Milan](#milan) and [Oslo](#oslo).']);
+  delete state.prices['milan/r24'];delete state.rules['oslo/bit/100 minutes'];
+  assert.deepEqual(top({milan,oslo},state),['**To check: 3 things in 2 cities** (1 price, 2 durations)','','- [Milan](#milan): **2** (1 price, 1 duration)','- [Oslo](#oslo): **1** (1 duration)']);
+  assert.deepEqual(top({milan},{prices:followed('milan'),rules:rules('milan'),pages:{}}),['Nothing to check in [Milan](#milan).']);
+  assert.match(write(city('Rome')),/\(2\u00a0prices, 2\u00a0durations\)/,'on a phone the number stays on the same line as its word');
 });
 test('the reason why a person has to check a price',()=>{
   const why=(memory,watch,page)=>{const c=city('Rome');c.items[0].watch=watch;return checks(write(c,{prices:{'rome/bit':memory,'rome/r24':{labels:[]}},rules:{'rome/bit/100 minutes':{url:DAY,labels:[]}},pages:page?{[BIT]:{why:page}}:{}}),'BIT').join('<br>')};
@@ -128,7 +139,7 @@ test('what has gone from its page is marked “Check now”, and the top says in
   const t=write(c,{prices:{'rome/bit':{labels:[],since,was:'1.5'},'rome/r24':{labels:[]}},rules:{'rome/bit/100 minutes':{why:'absent'},'rome/r24/24 hours':{url:`${NEWS} → Price list`,labels:[],since}},pages:{}});
   assert.deepEqual(checks(t,'BIT'),['**Check now: the price.** This was on the official page, but it’s been missing since 2 January 2027. It may have changed.','**Check the 100 minutes.** The program can’t find “100 minutes” on the official page: it may be written in another way.']);
   assert.deepEqual(checks(t,'Roma 24h'),[`**Check now: that it lasts 24 hours.** This was on [another page](${NEWS}), but it’s been missing since 2 January 2027. It may have changed.`]);
-  assert.match(t,/\n\*\*To check now:\*\* \[Rome\]\(#rome\) 2\n/);assert.doesNotMatch(write(city('Rome')),/To check now/);
+  assert.match(t,/\n\*\*To check: 3 things in 1 city\*\* \(1\sprice, 2\sdurations\), \*\*2 to check now\*\*\n\n- \[Rome\]\(#rome\): \*\*3\*\* \(1\sprice, 2\sdurations\), \*\*2 to check now\*\*\n/);assert.doesNotMatch(write(city('Rome')),/to check now/);
 });
 test('a price with a new one to accept or reject says which one, and once it has been decided the list knows straight away',()=>{
   const missing={labels:['BIT €'],since:'2027-01-02',was:'1.5',now:1.6}, price=(m,rejected,change)=>{const c=city('Rome');Object.assign(c.items[0],change);return checks(write(c,{prices:{'rome/bit':m,'rome/r24':{labels:[]}},rules:{'rome/bit/100 minutes':{url:BIT,labels:[]}},pages:{},rejected}),'BIT')[0]};
@@ -175,7 +186,7 @@ test('the rest of what the app says about a city is in the list too',()=>{
   const t=list(published({rome:city('Rome',{doubt:'It usually changes in March.',air:[{name:'Ciampino',price:2.7,note:'Bus 520 | bus 720.',url:'https://a.it/air',go:'Stops'}],
     more:['Already use Urbi?','https://a.it/urbi(1)','See how'],tip:['Your hotel gives you a free ticket.','https://a.it/tip','Read more']}),milan:city('Milan',{more:['The 48-hour ticket is gone.']})}),'who/prices'), [milan,rome]=t.split(/^## /m).slice(1);
   assert.match(rome,/\n\nWhere to buy: At ticket machines\.\n\n/);assert.deepEqual(rows(t).at(-1).slice(0,2),['**Airport: Ciampino**<br>Bus 520 \\| bus 720.','[€2.70](https://a.it/air)'],'a | in the text doesn’t start a new column');
-  assert.match(rome,/\n\n\*\*Worth checking:\*\* It usually changes in March\.\n\n\|/,'the same words as in the app, just above the table');assert.match(t,/\*\*How many things to check in each city:\*\* \[Milan\]\(#milan\) 2 · \[Rome\]\(#rome\) 4\n/,'it counts too');
+  assert.match(rome,/\n\n\*\*Worth checking:\*\* It usually changes in March\.\n\n\|/,'the same words as in the app, just above the table');assert.match(t,/\n- \[Rome\]\(#rome\): .* 1\sdoubt\)\n/,'it counts too');
   assert.match(rome,/\|\n\nAlso in the app: Already use Urbi\? \[See how\]\(https:\/\/a\.it\/urbi%281%29\)\n/);assert.match(rome,/\n\nAlso in the app: Your hotel gives you a free ticket\. \[Read more\]/);
   assert.match(milan,/\n\nAlso in the app: The 48-hour ticket is gone\.\n/);assert.doesNotMatch(t,/undefined|null|NaN/);
 });
@@ -183,7 +194,7 @@ test('at the top the list says when the last automatic check was, how to read th
   const data=published({rome:city('Rome')}), top=state=>list(data,'who/prices',state).split('\n## ')[0];
   assert.match(top({checked:'2026-12-27',prices:{}}),/^# Prices and rules\n\n\*\*Last automatic check: 27 December 2026\.\*\*.*\[Check prices\]\(https:\/\/github\.com\/who\/prices\/actions\/workflows\/watch\.yml\)/);
   assert.match(top(),/The automatic check hasn’t run yet/);
-  for(const words of[/\n- \*\*Check…\*\* /,/\n- \*\*✓ Nothing to check\*\* /,/\n- \*\*Check now\*\* /,/\n1\. Tap the price/,/\n4\. .*`"checked"`/,/every three months/,/once a year/])assert.match(top(),words);
+  for(const words of[/\n- \*\*Check…\*\* /,/\n- \*\*✓ Nothing to check\*\* /,/\n- \*\*Check now\*\* /,/\n- \*\*Worth checking\*\* /,/\n1\. Tap the price/,/\n4\. .*`"checked"`/,/every three months/,/once a year/])assert.match(top(),words);
 });
 test('the memory of the daily check ends up in the published list',t=>{
   const b=base(t);b.write('Price check',{'state.json':{prices:{'rome/bit':{labels:['BIT €']}},pages:{}}});

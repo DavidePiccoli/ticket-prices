@@ -43,34 +43,41 @@ const whyPart=(x,p,m,kept,shut)=>HAND[p.says]??(!m?NOT_YET:m.url?found(x,m,addre
 const WHAT={transfers:'if transfers are included',airport:'if the airport is included'};
 const what=(p,x)=>WHAT[p.says]??(p.hand?`“${sentences(x.rule,p.says)||x.name}”`:p.unit&&numbersIn(x.name).some(n=>n.says===p.says)?`that it lasts ${p.says}`:`the ${p.says}`);
 
-// The rows of the table of a city: name and rule, price with its page, what somebody has to check: [what, why, whether it has gone from its page].
+// the kinds of things to check, as the list at the top counts them
+const KINDS={price:['price','prices'],duration:['duration','durations'],transfers:['transfer rule','transfer rules'],airport:['airport rule','airport rules'],'who can use it':['rule on who can use it','rules on who can use it'],
+  amount:['other amount','other amounts'],free:['rule on free travel','rules on free travel'],doubt:['doubt','doubts']};
+const count=(n,one,many)=>`${n} ${n===1?one:many}`, kind=p=>p.unit?'duration':p.n?'amount':p.says;
+
+// The rows of the table of a city: name and rule, price with its page, what somebody has to check: [what, why, whether it has gone from its page, its kind].
 function rows(c,state={}){
   const all=prices(c), part=p=>state.rules?.[`${c.id}/${p.key}`];
   // a price that somebody has corrected or rejected since the last check is already up to date here
   const memory=x=>{const m=priceMemory(state,c,x);return m?.now?{...m,now:howMuch({...x,price:m.now},c.cur)}:m??(state.prices?.[`${c.id}/${x.key}`]&&{why:'absent'})};
   const kept=new Set(all.filter(x=>memory(x)?.labels&&!target(x).remind).map(x=>keyOf(target(x)))); // the pages that are kept up to date, as far as we know
   const page=u=>state.pages?.[u], open=[...kept].map(address), shut=x=>open.includes(x.url)?undefined:page(x.url)?.why; // where a price is followed the page isn't closed, even if today it didn't open
-  const checks=(x,parts)=>parts.map(p=>[what(p,x),whyPart(x,p,part(p),kept,shut(x)),part(p)?.since]).filter(([,why])=>why);
+  const checks=(x,parts)=>parts.map(p=>[what(p,x),whyPart(x,p,part(p),kept,shut(x)),part(p)?.since,kind(p)]).filter(([,why])=>why);
   // what counts as one ride has no page of its own. It opens where the program has found all of it, or else the page of the ticket that says the same things; the one of a card comes last, because it often only says how to pay
   const one=ride(c), seen=one.points.map(p=>part(p)?.url), same=x=>x.points.filter(p=>one.points.some(q=>q.says===p.says)).length, card=x=>x.key.startsWith('tap.');
   const about=all.filter(x=>x.ride).sort((a,b)=>same(b)-same(a)||seen.includes(b.url)-seen.includes(a.url)||card(a)-card(b))[0]??all[0], trip={...about,name:'',rule:c.ride,...seen.every(u=>kept.has(u))&&seen.length&&{url:address(seen[0])}};
   return[
-    c.free&&{text:`**Free:** ${c.free.note}`,price:link('open the page',c.free.url),checks:[['if it’s still free','There’s no price here for the program to look for.']]},
+    c.free&&{text:`**Free:** ${c.free.note}`,price:link('open the page',c.free.url),checks:[['if it’s still free','There’s no price here for the program to look for.',undefined,'free']]},
     one.points.length&&about&&{text:c.ride.replace(/^One ride:/,'**One ride:**'),price:link('open the page',trip.url),checks:checks(trip,one.points)},
     ...all.map(x=>{
       const lost=[x.url,target(x).url].find(u=>page(u)?.since), why=whyPrice(x,memory(x),shut(x),lost);
-      return{text:`**${x.key.startsWith('air.')?'Airport: ':''}${x.name}**${x.rule?`<br>${x.rule}`:''}`,price:link(howMuch(x,c.cur),x.url),byHand:!!why,
-        checks:[...why?[['the price',why,lost||memory(x)?.since]]:[],...checks(x,x.points)]};
+      return{text:`**${x.key.startsWith('air.')?'Airport: ':''}${x.name}**${x.rule?`<br>${x.rule}`:''}`,price:link(howMuch(x,c.cur),x.url),
+        checks:[...why?[['the price',why,lost||memory(x)?.since,'price']]:[],...checks(x,x.points)]};
     })].filter(Boolean);
 }
 // the same reason is written once: “Check the price and that it lasts 24 hours.”
 const last=checks=>[...Map.groupBy(checks,([,why])=>why)].map(([why,l])=>`**Check${l.some(([,,gone])=>gone)?' now:':''} ${and(l.map(([what])=>what))}.** ${why}`).join('<br>')||'✓ Nothing to check';
 export function list({cities},repo,state={}){
-  const sentence=([text,url,label])=>text+(url?' '+link(label,url):''), all=cities.map(c=>{
-    const l=rows(c,state), many=f=>l.filter(f).length;
-    return{c,l,prices:many(x=>x.byHand),todo:many(x=>x.checks.length)+(c.doubt?1:0),now:many(x=>x.checks.some(([,,gone])=>gone))};
-  }), amounts=cities.flatMap(prices).length, byHand=all.reduce((n,r)=>n+r.prices,0);
-  const index=(l,n)=>l.map(r=>`[${r.c.name}](#${anchor(r.c.name)}) ${n(r)}`).join(' · '), now=all.filter(r=>r.now);
+  const sentence=([text,url,label])=>text+(url?' '+link(label,url):'');
+  const all=cities.map(c=>{const l=rows(c,state);return{c,l,todo:[...l.flatMap(x=>x.checks),...c.doubt?[[c.doubt,'',undefined,'doubt']]:[]]}});
+  const left=all.filter(r=>r.todo.length), done=all.filter(r=>!r.todo.length), things=all.flatMap(r=>r.todo), name=r=>`[${r.c.name}](#${anchor(r.c.name)})`;
+  const sorted=todo=>{ // “(1 price, 2 durations)”
+    const now=todo.filter(([,,gone])=>gone).length, l=Object.keys(KINDS).map(k=>[todo.filter(([,,,is])=>is===k).length,...KINDS[k]]).filter(([n])=>n);
+    return`(${l.map(x=>count(...x).replace(' ','\u00a0')).join(', ')})${now?`, **${now} to check now**`:''}`;
+  };
   return`# Prices and rules
 
 ${state.checked?`**Last automatic check: ${day(state.checked)}.** There’s one every day, sometimes a few hours late. If this date is more than two days old, it has stopped`:'**The automatic check hasn’t run yet.** To start it'}: open [Check prices](https://github.com/${repo}/actions/workflows/watch.yml) and tap **Run workflow**.
@@ -80,6 +87,7 @@ Every day a program opens the official pages and looks for what the app says: th
 - **Check…** is something to compare with the official page. The sentence after it says why the program can’t do it.
 - **✓ Nothing to check** means that the program looks at it every day. If something changes you get an email, with the new price to accept or reject.
 - **Check now** means that something is no longer on its page, so it may have changed. You only see this when it happens.
+- **Worth checking** is a doubt about the city, like a day when prices may change. It’s above the table.
 
 How to check a ticket:
 
@@ -92,10 +100,9 @@ How often:
 
 - **The first time** compare every row, also the ones with ✓: the program sees that a price is on the page, but it can’t tell if it’s the price of that ticket.
 - **After that** only do what the last column says: the prices every three months, when an email reminds you, the rest once a year.
-${now.length?`\n**To check now:** ${index(now,r=>r.now)}\n`:''}
-**Prices to check, ${byHand} out of ${amounts}${byHand?`:** ${index(all.filter(r=>r.prices),r=>r.prices)}`:'**'}
 
-**How many things to check in each city:** ${index(all,r=>r.todo)}
+${[left.length&&`**To check: ${count(things.length,'thing','things')} in ${count(left.length,'city','cities')}** ${sorted(things)}`,left.map(r=>`- ${name(r)}: **${r.todo.length}** ${sorted(r.todo)}`).join('\n'),
+    done.length&&`Nothing to check in ${and(done.map(name))}.`].filter(Boolean).join('\n\n')}
 
 ${all.map(({c,l})=>[`## ${c.name}`,
     `Last checked: ${day(c.checked)} · [edit](https://github.com/${repo}/edit/main/cities/${c.id}.json)`,
@@ -123,7 +130,7 @@ function publish({NOW,GITHUB_REPOSITORY,GITHUB_STEP_SUMMARY}){
   writeFileSync('data.json',JSON.stringify(data)+'\n');
   const memory=f=>existsSync(f)?JSON.parse(read(f)):{};
   writeFileSync('PRICES.md',list(data,GITHUB_REPOSITORY,{...memory('state.json'),rejected:memory('rejected.json')}));
-  const count=(n,one,many)=>`${n} ${n===1?one:many}`, done=`${count(data.cities.length,'city','cities')} and ${count(data.cities.flatMap(prices).length,'price','prices')}`;
+  const done=`${count(data.cities.length,'city','cities')} and ${count(data.cities.flatMap(prices).length,'price','prices')}`;
   console.log(done);summary(`## Prices published\n\n${done}. People who open the app see them within about ten minutes.`);
   return 0;
 }

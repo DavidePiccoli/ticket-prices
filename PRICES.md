@@ -7,6 +7,7 @@ Every day a program opens the official pages and looks for what the app says: th
 - **Check…** is something to compare with the official page. The sentence after it says why the program can’t do it.
 - **✓ Nothing to check** means that the program looks at it every day. If something changes you get an email, with the new price to accept or reject.
 - **Check now** means that something is no longer on its page, so it may have changed. You only see this when it happens.
+- **Worth checking** is a doubt about the city, like a day when prices may change. It’s above the table.
 
 How to check a ticket:
 
@@ -20,9 +21,61 @@ How often:
 - **The first time** compare every row, also the ones with ✓: the program sees that a price is on the page, but it can’t tell if it’s the price of that ticket.
 - **After that** only do what the last column says: the prices every three months, when an email reminds you, the rest once a year.
 
-**Prices to check, 39 out of 345:** [Amsterdam](#amsterdam) 1 · [Belgrade](#belgrade) 1 · [Helsinki](#helsinki) 7 · [Kyiv](#kyiv) 4 · [Madrid](#madrid) 1 · [Marseille](#marseille) 1 · [Monaco](#monaco) 1 · [Moscow](#moscow) 5 · [Nicosia](#nicosia) 1 · [Oslo](#oslo) 1 · [Podgorica](#podgorica) 1 · [Sofia](#sofia) 1 · [Tirana](#tirana) 2 · [Vienna](#vienna) 3 · [Zagreb](#zagreb) 9
+**To check: 225 things in 51 cities** (39 prices, 48 durations, 36 transfer rules, 40 airport rules, 38 rules on who can use it, 11 other amounts, 4 rules on free travel, 9 doubts)
 
-**How many things to check in each city:** [Amsterdam](#amsterdam) 5 · [Andorra la Vella](#andorra-la-vella) 1 · [Athens](#athens) 6 · [Barcelona](#barcelona) 10 · [Belgrade](#belgrade) 2 · [Berlin](#berlin) 4 · [Bern](#bern) 1 · [Bratislava](#bratislava) 3 · [Brussels](#brussels) 3 · [Bucharest](#bucharest) 2 · [Budapest](#budapest) 7 · [Chișinău](#chi%C8%99in%C4%83u) 0 · [Copenhagen](#copenhagen) 7 · [Dublin](#dublin) 4 · [Helsinki](#helsinki) 8 · [Kyiv](#kyiv) 5 · [Lisbon](#lisbon) 3 · [Ljubljana](#ljubljana) 3 · [London](#london) 2 · [Luxembourg](#luxembourg) 2 · [Madrid](#madrid) 9 · [Marseille](#marseille) 4 · [Milan](#milan) 7 · [Minsk](#minsk) 1 · [Monaco](#monaco) 2 · [Moscow](#moscow) 5 · [Munich](#munich) 3 · [Nicosia](#nicosia) 3 · [Oslo](#oslo) 2 · [Paris](#paris) 6 · [Podgorica](#podgorica) 1 · [Porto](#porto) 5 · [Prague](#prague) 2 · [Pristina](#pristina) 3 · [Reykjavík](#reykjav%C3%ADk) 1 · [Riga](#riga) 2 · [Rome](#rome) 5 · [Rotterdam](#rotterdam) 1 · [San Marino](#san-marino) 2 · [Sarajevo](#sarajevo) 2 · [Skopje](#skopje) 1 · [Sofia](#sofia) 2 · [Stockholm](#stockholm) 1 · [Tallinn](#tallinn) 2 · [Tirana](#tirana) 3 · [Vaduz](#vaduz) 4 · [Valletta](#valletta) 1 · [Vienna](#vienna) 4 · [Vilnius](#vilnius) 1 · [Warsaw](#warsaw) 3 · [Zagreb](#zagreb) 10 · [Zurich](#zurich) 1
+- [Amsterdam](#amsterdam): **5** (1 price, 1 duration, 1 transfer rule, 2 airport rules)
+- [Andorra la Vella](#andorra-la-vella): **1** (1 rule on who can use it)
+- [Athens](#athens): **6** (1 transfer rule, 4 airport rules, 1 rule on who can use it)
+- [Barcelona](#barcelona): **14** (2 durations, 3 transfer rules, 6 airport rules, 2 rules on who can use it, 1 doubt)
+- [Belgrade](#belgrade): **2** (1 price, 1 rule on free travel)
+- [Berlin](#berlin): **4** (2 airport rules, 2 rules on who can use it)
+- [Bern](#bern): **1** (1 transfer rule)
+- [Bratislava](#bratislava): **3** (2 durations, 1 transfer rule)
+- [Brussels](#brussels): **3** (2 rules on who can use it, 1 doubt)
+- [Bucharest](#bucharest): **2** (1 transfer rule, 1 doubt)
+- [Budapest](#budapest): **7** (3 transfer rules, 2 airport rules, 2 rules on who can use it)
+- [Copenhagen](#copenhagen): **7** (1 transfer rule, 6 airport rules)
+- [Dublin](#dublin): **4** (3 airport rules, 1 doubt)
+- [Helsinki](#helsinki): **15** (7 prices, 5 durations, 2 transfer rules, 1 airport rule)
+- [Kyiv](#kyiv): **7** (4 prices, 1 duration, 1 transfer rule, 1 rule on free travel)
+- [Lisbon](#lisbon): **4** (1 duration, 2 transfer rules, 1 rule on who can use it)
+- [Ljubljana](#ljubljana): **3** (2 durations, 1 rule on who can use it)
+- [London](#london): **3** (1 transfer rule, 1 other amount, 1 doubt)
+- [Luxembourg](#luxembourg): **2** (1 duration, 1 rule on free travel)
+- [Madrid](#madrid): **11** (1 price, 1 duration, 1 transfer rule, 6 airport rules, 2 rules on who can use it)
+- [Marseille](#marseille): **5** (1 price, 1 transfer rule, 2 rules on who can use it, 1 other amount)
+- [Milan](#milan): **8** (1 duration, 2 transfer rules, 5 rules on who can use it)
+- [Minsk](#minsk): **1** (1 transfer rule)
+- [Monaco](#monaco): **2** (1 price, 1 rule on who can use it)
+- [Moscow](#moscow): **8** (5 prices, 3 durations)
+- [Munich](#munich): **4** (2 airport rules, 1 rule on who can use it, 1 other amount)
+- [Nicosia](#nicosia): **3** (1 price, 2 rules on who can use it)
+- [Oslo](#oslo): **3** (1 price, 1 duration, 1 doubt)
+- [Paris](#paris): **8** (2 transfer rules, 4 airport rules, 2 rules on who can use it)
+- [Podgorica](#podgorica): **1** (1 price)
+- [Porto](#porto): **6** (1 duration, 1 transfer rule, 2 airport rules, 1 rule on who can use it, 1 doubt)
+- [Prague](#prague): **3** (1 duration, 1 transfer rule, 1 rule on who can use it)
+- [Pristina](#pristina): **3** (3 durations)
+- [Reykjavík](#reykjav%C3%ADk): **2** (1 duration, 1 transfer rule)
+- [Riga](#riga): **2** (2 durations)
+- [Rome](#rome): **6** (1 duration, 2 transfer rules, 3 rules on who can use it)
+- [Rotterdam](#rotterdam): **1** (1 doubt)
+- [San Marino](#san-marino): **2** (1 duration, 1 rule on free travel)
+- [Sarajevo](#sarajevo): **2** (2 durations)
+- [Skopje](#skopje): **1** (1 duration)
+- [Sofia](#sofia): **3** (1 price, 2 rules on who can use it)
+- [Stockholm](#stockholm): **1** (1 other amount)
+- [Tallinn](#tallinn): **2** (1 transfer rule, 1 rule on who can use it)
+- [Tirana](#tirana): **3** (2 prices, 1 transfer rule)
+- [Vaduz](#vaduz): **4** (4 durations)
+- [Valletta](#valletta): **1** (1 rule on who can use it)
+- [Vienna](#vienna): **9** (3 prices, 2 durations, 4 other amounts)
+- [Vilnius](#vilnius): **1** (1 doubt)
+- [Warsaw](#warsaw): **3** (2 transfer rules, 1 rule on who can use it)
+- [Zagreb](#zagreb): **21** (9 prices, 7 durations, 1 transfer rule, 1 rule on who can use it, 3 other amounts)
+- [Zurich](#zurich): **2** (1 duration, 1 transfer rule)
+
+Nothing to check in [Chișinău](#chi%C8%99in%C4%83u).
 
 ## Amsterdam
 
