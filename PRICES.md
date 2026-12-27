@@ -20,35 +20,35 @@ How often:
 - **The first time** compare every row, also the ones with ✓: the program sees that a price is on the page, but it can’t tell if it’s the price of that ticket.
 - **After that** only do what the last column says: the prices every three months, when an email reminds you, the rest once a year.
 
-**To check: 225 things in 51 cities** (39 prices, 48 durations, 36 transfer rules, 40 airport rules, 38 rules on who can use it, 11 other amounts, 4 rules on free travel, 9 doubts)
+**To check: 248 things in 51 cities** (40 prices, 58 durations, 39 transfer rules, 42 airport rules, 40 rules on who can use it, 17 other amounts, 4 rules on free travel, 8 doubts)
 
 - [Amsterdam](#amsterdam): **5** (1 price, 1 duration, 1 transfer rule, 2 airport rules)
-- [Andorra la Vella](#andorra-la-vella): **1** (1 rule on who can use it)
-- [Athens](#athens): **6** (1 transfer rule, 4 airport rules, 1 rule on who can use it)
+- [Andorra la Vella](#andorra-la-vella): **6** (4 durations, 1 transfer rule, 1 rule on who can use it)
+- [Athens](#athens): **7** (1 transfer rule, 5 airport rules, 1 rule on who can use it)
 - [Barcelona](#barcelona): **14** (2 durations, 3 transfer rules, 6 airport rules, 2 rules on who can use it, 1 doubt)
 - [Belgrade](#belgrade): **2** (1 price, 1 rule on free travel)
 - [Berlin](#berlin): **4** (2 airport rules, 2 rules on who can use it)
 - [Bern](#bern): **1** (1 transfer rule)
-- [Bratislava](#bratislava): **3** (2 durations, 1 transfer rule)
+- [Bratislava](#bratislava): **4** (2 durations, 1 transfer rule, 1 rule on who can use it)
 - [Brussels](#brussels): **3** (2 rules on who can use it, 1 doubt)
-- [Bucharest](#bucharest): **2** (1 transfer rule, 1 doubt)
+- [Bucharest](#bucharest): **2** (1 price, 1 transfer rule)
 - [Budapest](#budapest): **7** (3 transfer rules, 2 airport rules, 2 rules on who can use it)
 - [Copenhagen](#copenhagen): **7** (1 transfer rule, 6 airport rules)
 - [Dublin](#dublin): **4** (3 airport rules, 1 doubt)
 - [Helsinki](#helsinki): **15** (7 prices, 5 durations, 2 transfer rules, 1 airport rule)
 - [Kyiv](#kyiv): **7** (4 prices, 1 duration, 1 transfer rule, 1 rule on free travel)
 - [Lisbon](#lisbon): **4** (1 duration, 2 transfer rules, 1 rule on who can use it)
-- [Ljubljana](#ljubljana): **3** (2 durations, 1 rule on who can use it)
+- [Ljubljana](#ljubljana): **4** (2 durations, 1 rule on who can use it, 1 other amount)
 - [London](#london): **3** (1 transfer rule, 1 other amount, 1 doubt)
 - [Luxembourg](#luxembourg): **2** (1 duration, 1 rule on free travel)
 - [Madrid](#madrid): **11** (1 price, 1 duration, 1 transfer rule, 6 airport rules, 2 rules on who can use it)
-- [Marseille](#marseille): **5** (1 price, 1 transfer rule, 2 rules on who can use it, 1 other amount)
-- [Milan](#milan): **8** (1 duration, 2 transfer rules, 5 rules on who can use it)
+- [Marseille](#marseille): **6** (1 price, 1 transfer rule, 3 rules on who can use it, 1 other amount)
+- [Milan](#milan): **9** (2 durations, 2 transfer rules, 5 rules on who can use it)
 - [Minsk](#minsk): **1** (1 transfer rule)
-- [Monaco](#monaco): **2** (1 price, 1 rule on who can use it)
+- [Monaco](#monaco): **5** (1 price, 1 duration, 1 transfer rule, 1 rule on who can use it, 1 other amount)
 - [Moscow](#moscow): **8** (5 prices, 3 durations)
 - [Munich](#munich): **4** (2 airport rules, 1 rule on who can use it, 1 other amount)
-- [Nicosia](#nicosia): **3** (1 price, 2 rules on who can use it)
+- [Nicosia](#nicosia): **5** (1 price, 1 duration, 1 transfer rule, 2 rules on who can use it)
 - [Oslo](#oslo): **3** (1 price, 1 duration, 1 doubt)
 - [Paris](#paris): **8** (2 transfer rules, 4 airport rules, 2 rules on who can use it)
 - [Podgorica](#podgorica): **1** (1 price)
@@ -58,17 +58,17 @@ How often:
 - [Reykjavík](#reykjav%C3%ADk): **2** (1 duration, 1 transfer rule)
 - [Riga](#riga): **2** (2 durations)
 - [Rome](#rome): **6** (1 duration, 2 transfer rules, 3 rules on who can use it)
-- [Rotterdam](#rotterdam): **1** (1 doubt)
+- [Rotterdam](#rotterdam): **2** (1 other amount, 1 doubt)
 - [San Marino](#san-marino): **2** (1 duration, 1 rule on free travel)
 - [Sarajevo](#sarajevo): **2** (2 durations)
 - [Skopje](#skopje): **1** (1 duration)
 - [Sofia](#sofia): **3** (1 price, 2 rules on who can use it)
-- [Stockholm](#stockholm): **1** (1 other amount)
+- [Stockholm](#stockholm): **2** (2 other amounts)
 - [Tallinn](#tallinn): **2** (1 transfer rule, 1 rule on who can use it)
 - [Tirana](#tirana): **3** (2 prices, 1 transfer rule)
-- [Vaduz](#vaduz): **4** (4 durations)
-- [Valletta](#valletta): **1** (1 rule on who can use it)
-- [Vienna](#vienna): **9** (3 prices, 2 durations, 4 other amounts)
+- [Vaduz](#vaduz): **6** (6 durations)
+- [Valletta](#valletta): **4** (1 duration, 1 airport rule, 1 rule on who can use it, 1 other amount)
+- [Vienna](#vienna): **10** (3 prices, 2 durations, 5 other amounts)
 - [Vilnius](#vilnius): **1** (1 doubt)
 - [Warsaw](#warsaw): **3** (2 transfer rules, 1 rule on who can use it)
 - [Zagreb](#zagreb): **21** (9 prices, 7 durations, 1 transfer rule, 1 rule on who can use it, 3 other amounts)
@@ -89,7 +89,7 @@ In brackets:
 
 ## Amsterdam
 
-Last checked: 23 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/amsterdam.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/amsterdam.json)
 
 One ride: about 4 km, enough for the centre. With a card you pay by the kilometre.
 
@@ -110,24 +110,23 @@ Where to buy: Your contactless card is all you need: tap it when you get on and 
 
 ## Andorra la Vella
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/andorra-la-vella.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/andorra-la-vella.json)
 
-One ride: a bus trip within one zone.
-
-Where to buy: Buy your ticket on board or in the FEDA Mou-te app. Card payment on all buses has also been announced, starting in November 2026.
+Where to buy: Buy your ticket on board or in the FEDA Mou-te app. You can't pay with a contactless card yet: it's planned for the winter of 2026-27.
 
 | Ticket and rule | Price | What you need to check, and why |
 |:--|:--|:--|
+| **One ride:** up to 60 minutes within one zone, transfers in the same direction included. | [open the page](https://bus.ad/tarifes/) | **Check the 60 minutes and if transfers are included.** The program hasn’t looked for this yet. |
 | **Single ride, 1 zone**<br>For getting around the capital and the neighbouring towns. | [€1.90](https://bus.ad/tarifes/) | ✓ Nothing to check |
-| **Single ride, 2 zones**<br>For the nearest valleys. | [€3.45](https://bus.ad/tarifes/) | ✓ Nothing to check |
-| **Single ride, 3 zones**<br>For going as far as the country's borders. | [€4.80](https://bus.ad/tarifes/) | ✓ Nothing to check |
-| **Monthly pass for residents**<br>Only for people who live in Andorra. | [€30](https://bus.ad/tarifes/) | **Check “Only for people who live in Andorra”.** The program can’t understand this: every website writes it in its own way. |
+| **Single ride, 2 zones**<br>For the nearest valleys, up to 70 minutes. | [€3.45](https://bus.ad/tarifes/) | **Check the 70 minutes.** The program hasn’t looked for this yet. |
+| **Single ride, 3 zones**<br>For going as far as the country's borders, up to 90 minutes. | [€4.80](https://bus.ad/tarifes/) | **Check the 90 minutes.** The program hasn’t looked for this yet. |
+| **30-day pass, all zones**<br>Unlimited travel. Only you can use it, and you need an ID. People who live in Andorra have a free one. | [€30](https://bus.ad/tarifes/) | **Check that it lasts 30 days.** The program hasn’t looked for this yet.<br>**Check “Only you can use it, and you need an ID. People who live in Andorra have a free one”.** The program can’t understand this: every website writes it in its own way. |
 
 Also in the app: Andorra has no trains: most people arrive by coach, from Barcelona or Toulouse.
 
 ## Athens
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/athens.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/athens.json)
 
 Where to buy: Your contactless card is all you need, at the metro gates and on board. Other tickets are loaded onto a transport card at the metro ticket machines.
 
@@ -140,13 +139,13 @@ Where to buy: Your contactless card is all you need, at the metro gates and on b
 | **24-hour pass**<br>Unlimited travel, airport not included. | [€4.10](https://www.oasa.gr/en/tickets/prices-of-products/) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
 | **5-day pass**<br>Unlimited travel, airport not included. | [€8.20](https://www.oasa.gr/en/tickets/prices-of-products/) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
 | **Tourist pass, 3 days**<br>Includes one trip from the airport and one back to it. | [€20](https://www.oasa.gr/en/tickets/prices-of-products/) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
-| **30-day pass**<br>Price from an official page that isn't recent: check it first. | [€27](https://www.oasa.gr/en/tickets/prices-of-products/) | ✓ Nothing to check |
+| **30-day pass**<br>Unlimited travel, airport not included. | [€27](https://www.oasa.gr/en/tickets/prices-of-products/) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
 | **Airport: Metro line 3**<br>Straight from the centre, no changes. You need the special airport ticket. | [€9](https://www.oasa.gr/en/visit-athens/) | ✓ Nothing to check |
 | **Airport: Express bus**<br>The X95 bus runs to Syntagma Square, day and night. | [€5.50](https://www.oasa.gr/en/visit-athens/airport-express-bus-lines/) | ✓ Nothing to check |
 
 ## Barcelona
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/barcelona.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/barcelona.json)
 
 Where to buy: In the TMB App, which turns your phone into a T-mobilitat card, or at the metro ticket machines.
 
@@ -167,7 +166,7 @@ Where to buy: In the TMB App, which turns your phone into a T-mobilitat card, or
 
 ## Belgrade
 
-Last checked: 23 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/belgrade.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/belgrade.json)
 
 Where to buy: There's nothing to buy: just get on. You only pay for the fast airport minibus.
 
@@ -179,7 +178,7 @@ Where to buy: There's nothing to buy: just get on. You only pay for the fast air
 
 ## Berlin
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/berlin.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/berlin.json)
 
 Where to buy: In the BVG Tickets app or at ticket machines. Paper tickets must be stamped before you set off; bank cards don't work on the validators.
 
@@ -192,14 +191,14 @@ Where to buy: In the BVG Tickets app or at ticket machines. Paper tickets must b
 | **24-hour pass AB**<br>Unlimited travel from when you stamp it. | [€11.20, from 1 January 2027 €11.50](https://www.bvg.de/en/tourists/tickets) | ✓ Nothing to check |
 | **24-hour pass ABC**<br>Same as the 24-hour pass AB, plus the airport and Potsdam. | [€12.90, from 1 January 2027 €13.20](https://www.bvg.de/en/tourists/tickets) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
 | **Deutschlandticket**<br>Buses, metro and regional trains all over Germany for the current month. It's a subscription: remember to cancel it. | [€63, from 1 January 2027 €66.80](https://www.bahn.de/angebot/regio/deutschland-ticket) | ✓ Nothing to check |
-| **Monthly pass AB**<br>One month from any day you like, transferable. | [€113, from 1 January 2027 €117.20](https://www.vbb.de/en/tickets/monthly-tickets/vbb-umweltkarte/) | **Check “One month from any day you like, transferable”.** The program can’t understand this: every website writes it in its own way. |
+| **Monthly pass AB**<br>One month from any day you like. You can lend it to other people, unless it's on your phone. | [€113, from 1 January 2027 €117.20](https://www.vbb.de/en/tickets/monthly-tickets/vbb-umweltkarte/) | **Check “You can lend it to other people, unless it's on your phone”.** The program can’t understand this: every website writes it in its own way. |
 | **Airport: BER Brandenburg**<br>It's in zone C: you need the single ticket ABC, valid on trains, S-Bahn and buses. | [€5, from 1 January 2027 €5.20](https://www.vbb.de/tickets/einzelfahrausweise/einzelfahrausweis/) | ✓ Nothing to check |
 
 Also in the app: The 7-day ticket was discontinued in 2026. The WelcomeCard and CityTourCard combine public transport with museum discounts. [Tickets for tourists](https://www.bvg.de/en/tourists/tickets)
 
 ## Bern
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/bern.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/bern.json)
 
 Where to buy: In the öV Plus app or at the ticket machines at every stop.
 
@@ -207,21 +206,21 @@ Where to buy: In the öV Plus app or at the ticket machines at every stop.
 |:--|:--|:--|
 | **One ride:** up to 60 minutes in zones 100 and 101, transfers included. | [open the page](https://www.mylibero.ch/de/tickets/einzelbillette) | **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page. |
 | **Single ticket, zones 100/101**<br>Buses, trams and trains in the city. Price since 13 December 2026. | [CHF 5.40](https://www.mylibero.ch/de/tickets/einzelbillette) | ✓ Nothing to check |
-| **Day pass, zones 100/101**<br>Unlimited travel for one day. It costs the same as two single tickets. | [CHF 10.80](https://www.mylibero.ch/de/tickets/tageskarte-bern) | ✓ Nothing to check |
+| **Day pass, zones 100/101**<br>Unlimited travel until 5 am the next day. It costs the same as two single tickets. | [CHF 10.80](https://www.mylibero.ch/de/tickets/tageskarte-bern) | ✓ Nothing to check |
 | **Monthly pass, zones 100/101**<br>For long stays: with the Bern Ticket, tourists don't need it. | [CHF 82](https://www.mylibero.ch/de/libero-abo/bern) | ✓ Nothing to check |
 
 Also in the app: Staying overnight in Bern? Your hotel gives you the Bern Ticket: free public transport for your whole stay. [How to get it](https://bern.com/en/inform/bern-ticket/bern-ticket-for-overnight-guests)
 
 ## Bratislava
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/bratislava.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/bratislava.json)
 
 Where to buy: With a contactless card right on board: 30 minutes, 60 minutes or 24 hours. Or in the IDS BK app, at the same price.
 
 | Ticket and rule | Price | What you need to check, and why |
 |:--|:--|:--|
 | **One ride:** up to 30 minutes within the city, transfers included. | [open the page](https://www.idsbk.sk/en/ticket-prices/single-tickets/) | **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page. |
-| **Contactless card**<br>This is the 30-minute ticket, from the TAPni machine on board. The same machine also sells the 60-minute ticket and the 24-hour pass. With the same card you never pay more than the 24-hour pass. | [€1.09](https://dpb.sk/sk/sprava/dpb-spustil-novinku-tapni-sa-inovovany-system-na-nakup-cestovnych-listkov-priamo-vo-vozidle) | **Check the 24 hours.** The official page doesn’t let programs in. |
+| **Contactless card**<br>This is the 30-minute ticket, from the TAPni machine on board. The same machine also sells the 60-minute ticket and the 24-hour pass. With the same card you never pay more than the 24-hour pass. It can also pay for other people. | [€1.09](https://dpb.sk/sk/sprava/dpb-spustil-novinku-tapni-sa-inovovany-system-na-nakup-cestovnych-listkov-priamo-vo-vozidle) | **Check the 24 hours.** The official page doesn’t let programs in.<br>**Check “It can also pay for other people”.** The program can’t understand this: every website writes it in its own way. |
 | **Contactless card, daily cap** | [€4.85](https://dpb.sk/sk/sprava/dpb-spustil-novinku-tapni-sa-inovovany-system-na-nakup-cestovnych-listkov-priamo-vo-vozidle) | ✓ Nothing to check |
 | **30-minute paper ticket**<br>From ticket machines or by text message. With a card or in the app you pay less. | [€1.20](https://www.idsbk.sk/en/ticket-prices/single-tickets/) | ✓ Nothing to check |
 | **60-minute ticket**<br>By card or in the app. The paper version costs €1.80. | [€1.60](https://www.idsbk.sk/en/ticket-prices/single-tickets/) | ✓ Nothing to check |
@@ -233,7 +232,7 @@ Where to buy: With a contactless card right on board: 30 minutes, 60 minutes or 
 
 ## Brussels
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/brussels.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/brussels.json)
 
 Where to buy: Your contactless card is all you need, at the gates and on board. Multi-ride tickets and passes are loaded onto a MOBIB card at the ticket machines.
 
@@ -250,15 +249,13 @@ Where to buy: Your contactless card is all you need, at the gates and on board. 
 | **Brupass, 1 day**<br>Also valid on trains within the city. | [€9.50](https://www.stib-mivb.be/buy/brupass-and-brupass-xl-tickets-and-season-tickets) | ✓ Nothing to check |
 | **STIB monthly pass**<br>One month from any day you like. You need a personal MOBIB card. | [€56](https://www.stib-mivb.be/home/client-support/fares-and-transport-tickets) | **Check “You need a personal MOBIB card”.** The program can’t understand this: every website writes it in its own way. |
 | **Brupass monthly pass**<br>As above, plus trains, De Lijn and TEC. | [€68](https://www.stib-mivb.be/buy/brupass-and-brupass-xl-tickets-and-season-tickets) | ✓ Nothing to check |
-| **Airport: Zaventem**<br>Bus 12 to the European Quarter, with a contactless card. The paper ticket costs €8.40. | [€7.90](https://www.stib-mivb.be/travel/other-mobility-solutions/airport-line) | ✓ Nothing to check |
+| **Airport: Zaventem**<br>Bus 12 from the airport to the European Quarter, with a contactless card. The paper ticket costs €8.40. To go to the airport, any STIB ticket is enough. | [€7.90](https://www.stib-mivb.be/travel/other-mobility-solutions/airport-line) | ✓ Nothing to check |
 
 ## Bucharest
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/bucharest.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/bucharest.json)
 
-Where to buy: At the metro ticket machines and STB kiosks. On buses, trams and trolleybuses you can also tap your contactless card on the validator.
-
-**Worth checking:** Bucharest's metro fares went up in 2026, and higher figures are also going around for the combined ticket: 9 and 22 lei. Check at the ticket machine.
+Where to buy: At the metro ticket machines and STB kiosks. You can also tap your contactless card at the metro gates and on board buses, trams and trolleybuses.
 
 | Ticket and rule | Price | What you need to check, and why |
 |:--|:--|:--|
@@ -266,6 +263,7 @@ Where to buy: At the metro ticket machines and STB kiosks. On buses, trams and t
 | **Bus and metro, 120 minutes**<br>One ticket for the metro and all surface transport. | [RON 7](https://tpbi.ro/en/tickets-and-integrated-subscriptions/) | ✓ Nothing to check |
 | **Bus and metro, 10 rides**<br>Ten rides of 120 minutes each. | [RON 59](https://tpbi.ro/en/tickets-and-integrated-subscriptions/) | ✓ Nothing to check |
 | **Buses, trams and trolleybuses only**<br>90 minutes, metro not included. You can also pay for it by tapping your contactless card. | [RON 3](https://tpbi.ro/en/tickets-and-subscriptions-for-surface-transport/) | ✓ Nothing to check |
+| **Metro only**<br>One trip on the metro. Buses, trams and trolleybuses not included. | [RON 5](https://www.metrorex.ro/titluri-de-calatorie-tarife) | **Check the price.** The program hasn’t looked for this yet. |
 | **Bus and metro, 24 hours**<br>Unlimited travel in the city. | [RON 18](https://tpbi.ro/en/tickets-and-integrated-subscriptions/) | ✓ Nothing to check |
 | **Bus and metro, 72 hours**<br>Unlimited travel in the city. | [RON 49](https://tpbi.ro/en/tickets-and-integrated-subscriptions/) | ✓ Nothing to check |
 | **Bus and metro, 1 month**<br>Unlimited travel in the city. | [RON 160](https://tpbi.ro/en/tickets-and-integrated-subscriptions/) | ✓ Nothing to check |
@@ -274,9 +272,9 @@ Where to buy: At the metro ticket machines and STB kiosks. On buses, trams and t
 
 ## Budapest
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/budapest.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/budapest.json)
 
-Where to buy: In the BudapestGO app or at BKK ticket machines. On the metro you can also tap your contactless card at the gate: you pay for a single ticket.
+Where to buy: In the BudapestGO app or at BKK ticket machines. On the metro and on bus 100E you can also tap your contactless card, but not on trams and other buses. At the metro gate you pay for a single ticket.
 
 | Ticket and rule | Price | What you need to check, and why |
 |:--|:--|:--|
@@ -292,11 +290,11 @@ Where to buy: In the BudapestGO app or at BKK ticket machines. On the metro you 
 
 ## Chișinău
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/chisinau.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/chisinau.json)
 
 One ride: a trip on one vehicle only.
 
-Where to buy: You pay the conductor on board, almost always in cash. Contactless cards only work on trolleybuses 22, 23, 24 and 30 and on some buses.
+Where to buy: You pay the conductor on board, almost always in cash. Contactless cards only work on trolleybuses 22, 23, 24 and 30 and on buses 2 and 5.
 
 | Ticket and rule | Price | What you need to check, and why |
 |:--|:--|:--|
@@ -306,7 +304,7 @@ Where to buy: You pay the conductor on board, almost always in cash. Contactless
 
 ## Copenhagen
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/copenhagen.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/copenhagen.json)
 
 Where to buy: In the Rejsebillet app, which has replaced DOT Billetter, or at station ticket machines.
 
@@ -315,18 +313,18 @@ Where to buy: In the Rejsebillet app, which has replaced DOT Billetter, or at st
 | **One ride:** two zones, enough for the centre, transfers included. | [open the page](https://m.dk/en/travel-with-the-metro/tickets/) | **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page. |
 | **Single ticket, 2 zones**<br>Metro, trains, buses and boats. | [DKK 24](https://m.dk/en/travel-with-the-metro/tickets/) | ✓ Nothing to check |
 | **Single ticket, 3 zones**<br>Needed for the airport. | [DKK 30](https://m.dk/en/travel-with-the-metro/tickets/) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
-| **City Pass Small 24 hours**<br>Zones 1-4, airport included. | [DKK 100](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
-| **City Pass Small 48 hours**<br>Zones 1-4, airport included. | [DKK 160](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
-| **City Pass Small 72 hours**<br>Zones 1-4, airport included. | [DKK 220](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
-| **City Pass Small 96 hours**<br>Zones 1-4, airport included. | [DKK 280](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
-| **City Pass Small 120 hours**<br>Zones 1-4, airport included. | [DKK 340](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
+| **City Pass Small 24 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 100](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
+| **City Pass Small 48 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 160](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
+| **City Pass Small 72 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 220](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
+| **City Pass Small 96 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 280](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
+| **City Pass Small 120 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 340](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
 | **Airport: Kastrup**<br>Metro M2 or train. From 17 January 2027 the single ticket carries a 20 kr surcharge. | [DKK 30, from 17 January 2027 DKK 50](https://m.dk/en/travel-with-the-metro/tickets/) | ✓ Nothing to check |
 
 Also in the app: With the Rejsekort app you check in and check out, and the same ride costs 22 kr. [Metro tickets](https://m.dk/en/travel-with-the-metro/tickets/)
 
 ## Dublin
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/dublin.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/dublin.json)
 
 Where to buy: You need a TFI Leap Card, also sold at the airport: a €5 deposit plus at least €5 of credit. Bank cards don't work on the readers.
 
@@ -345,15 +343,15 @@ Where to buy: You need a TFI Leap Card, also sold at the airport: a €5 deposit
 
 ## Helsinki
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/helsinki.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/helsinki.json)
 
 Where to buy: Just tap your contactless card on the readers. In the HSL app, a single ticket costs a few cents less.
 
 | Ticket and rule | Price | What you need to check, and why |
 |:--|:--|:--|
-| **One ride:** up to 80 minutes in zones A and B, transfers included. | [open the page](https://www.hsl.fi/en/customer-service/support-and-instructions/instructions-for-contactless-payment) | **Check the 80 minutes and if transfers are included.** The official page doesn’t let programs in. The program only finds this on [another page](https://helsinkiplanner.com/helsinki-public-transport-guide/), which may be out of date. |
-| **Contactless card**<br>Zones AB. Always the same card, every time you change too. | [€3.50, from 1 January 2027 €3.55](https://www.hsl.fi/en/customer-service/support-and-instructions/instructions-for-contactless-payment) | **Check the price and if transfers are included.** The official page doesn’t let programs in. The program only finds this on [another page](https://helsinkiplanner.com/helsinki-public-transport-guide/), which may be out of date. |
-| **Contactless card, daily cap** | [€10.60, from 1 January 2027 €10.80](https://www.hsl.fi/en/customer-service/support-and-instructions/instructions-for-contactless-payment) | **Check the price.** The official page doesn’t let programs in. The program only finds this on [another page](https://helsinkiplanner.com/helsinki-day-ticket/), which may be out of date. |
+| **One ride:** up to 80 minutes in zones A and B, transfers included. | [open the page](https://www.hsl.fi/en/support-and-instructions/instructions-for-contactless-payment) | **Check the 80 minutes and if transfers are included.** The program only finds this on [another page](https://helsinkiplanner.com/helsinki-public-transport-guide/), which may be out of date. |
+| **Contactless card**<br>Zones AB. Always the same card, every time you change too. | [€3.50, from 1 January 2027 €3.55](https://www.hsl.fi/en/support-and-instructions/instructions-for-contactless-payment) | **Check the price and if transfers are included.** The program only finds this on [another page](https://helsinkiplanner.com/helsinki-public-transport-guide/), which may be out of date. |
+| **Contactless card, daily cap** | [€10.60, from 1 January 2027 €10.80](https://www.hsl.fi/en/support-and-instructions/instructions-for-contactless-payment) | **Check the price.** The program only finds this on [another page](https://helsinkiplanner.com/helsinki-day-ticket/), which may be out of date. |
 | **Single ticket AB, in the app**<br>Trams, metro, buses, local trains and the Suomenlinna ferry. | [€3.30, from 1 January 2027 €3.35](https://www.hsl.fi/en/tickets-and-fares/single-tickets/single-ticket-prices-in-the-hsl-area) | **Check the price.** The official page doesn’t let programs in. The program only finds this on [another page](https://helsinkiplanner.com/helsinki-public-transport-guide/), which may be out of date. |
 | **1-day pass AB**<br>Unlimited travel for 24 hours. | [€10.60, from 1 January 2027 €10.80](https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area) | **Check the price, that it lasts 1 day and the 24 hours.** The official page doesn’t let programs in. The program only finds this on [another page](https://helsinkiplanner.com/helsinki-day-ticket/), which may be out of date. |
 | **1-day pass ABC**<br>As above, plus the airport. | [€12.80, from 1 January 2027 €13.20](https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area) | **Check the price and that it lasts 1 day.** The official page doesn’t let programs in. The program only finds this on [another page](https://helsinkiplanner.com/helsinki-day-ticket/), which may be out of date.<br>**Check if the airport is included.** The program can’t understand what the page says about the airport. |
@@ -362,7 +360,7 @@ Where to buy: Just tap your contactless card on the readers. In the HSL app, a s
 
 ## Kyiv
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/kyiv.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/kyiv.json)
 
 One ride: a trip on one vehicle only.
 
@@ -371,14 +369,14 @@ Where to buy: Until 15 April 2027 you don't need a ticket: the metro gates are o
 | Ticket and rule | Price | What you need to check, and why |
 |:--|:--|:--|
 | **Free:** The metro, buses, trams, trolleybuses and the funicular are free for everyone until 15 April 2027. You still pay on minibuses and on the city train. | [open the page](https://en.lb.ua/news/2026/12/20/55452_kyiv_make_municipal_transport.html) | **Check if it’s still free.** There’s no price here for the program to look for. |
-| **Contactless card**<br>At the metro gate or on board, one ride at a time. | [UAH 30](https://kyivcity.gov.ua/dorohy_transport_ta_parkovky/miskyi_transport/skilki_koshtuye_kvitokprozniy_ta_de_yogo_kupiti/) | **Check the price.** The official page doesn’t let programs in. |
-| **Single ride with QR code**<br>QR code in the app, or the Kyiv Smart Card. | [UAH 30](https://kyivcity.gov.ua/dorohy_transport_ta_parkovky/miskyi_transport/skilki_koshtuye_kvitokprozniy_ta_de_yogo_kupiti/) | **Check the price.** The official page doesn’t let programs in. |
+| **Contactless card**<br>At the metro gate or on board, one ride at a time. | [UAH 30](https://kyivcity.gov.ua/for_foreigners/kyiv_transport/public_transport_fares/) | **Check the price.** The official page doesn’t let programs in. |
+| **Single ride with QR code**<br>QR code in the app, or the Kyiv Smart Card. | [UAH 30](https://kyivcity.gov.ua/for_foreigners/kyiv_transport/public_transport_fares/) | **Check the price.** The official page doesn’t let programs in. |
 | **90-minute ticket**<br>QR code with transfers included between all types of transport. | [UAH 60](https://dikt.kyivcity.gov.ua/news/platit-odyn-raz-podorozhuite-mistom-15-hodyny-u-zastosunku-kyiv-tsyfrovyi-zapustyly-peresadkovyi-qr-kvytok) | **Check the price, that it lasts 90 minutes and if transfers are included.** The official page may be out of date, so the program can’t be sure. |
 | **Monthly pass, all transport**<br>Unlimited travel for the month. | [UAH 3,656](https://kyivcity.gov.ua/news/iz_15_lipnya_vartist_razovogo_prozdu_v_komunalnomu_transporti_stanovitime_30_grn_dlya_postiynikh_pasazhiriv_diyatime_sistema_znizhok/) | **Check the price.** The official page doesn’t let programs in. |
 
 ## Lisbon
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/lisbon.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/lisbon.json)
 
 Where to buy: Your contactless card is all you need, on the metro and on Carris trams and buses. To pay less, load credit onto a navegante card at the metro ticket machines: it's called zapping.
 
@@ -395,7 +393,7 @@ Where to buy: Your contactless card is all you need, on the metro and on Carris 
 
 ## Ljubljana
 
-Last checked: 23 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/ljubljana.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/ljubljana.json)
 
 Where to buy: On the bus you can tap your contactless card, but you pay again every time you change. With Urbana, card or app, transfers are free for 90 minutes.
 
@@ -406,12 +404,12 @@ Where to buy: On the bus you can tap your contactless card, but you pay again ev
 | **Single ride with Urbana**<br>Zone 1, transfers included for 90 minutes. | [€1.50](https://www.lpp.si/en/public-transport/price-list/) | ✓ Nothing to check |
 | **Slovenia pass, 1 day**<br>Buses and trains all over the country. | [€18](https://www.lpp.si/vozovnica-slovenija/) | **Check that it lasts 1 day.** The program can’t find “1 day” on the official page: it may be written in another way. |
 | **Slovenia pass, 7 days**<br>Buses and trains all over the country. | [€36](https://www.lpp.si/vozovnica-slovenija/) | **Check that it lasts 7 days.** The program can’t find “7 days” on the official page: it may be written in another way. |
-| **Monthly pass, zone 1**<br>You can lend it to other people. | [€37](https://www.lpp.si/en/public-transport/price-list/) | **Check “You can lend it to other people”.** The program can’t understand this: every website writes it in its own way. |
+| **Monthly pass, zone 1**<br>It's personal: the one you can lend to other people costs €42.50. | [€37](https://www.lpp.si/en/public-transport/price-list/) | **Check the €42.50.** The program hasn’t looked for this yet.<br>**Check “It's personal: the one you can lend to other people costs €42.50”.** The program can’t understand this: every website writes it in its own way. |
 | **Airport: Brnik**<br>Regular bus to the main station: €3 at weekends and on public holidays. Few departures in the evening. Shared shuttles cost more. | [€4](https://www.lju-airport.si/en/transport/bus/) | ✓ Nothing to check |
 
 ## London
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/london.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/london.json)
 
 One ride: a peak-time Tube trip in zone 1. Buses cost less.
 
@@ -430,7 +428,7 @@ Where to buy: There's nothing to buy: tap your contactless card or phone when yo
 
 ## Luxembourg
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/luxembourg.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/luxembourg.json)
 
 Where to buy: There's nothing to buy: just get on. You only pay for first class on trains.
 
@@ -444,7 +442,7 @@ Where to buy: There's nothing to buy: just get on. You only pay for first class 
 
 ## Madrid
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/madrid.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/madrid.json)
 
 Where to buy: At the metro ticket machines, on a Tarjeta Multi card that you pay for separately the first time. You can also tap your contactless card at the gate.
 
@@ -465,32 +463,32 @@ Where to buy: At the metro ticket machines, on a Tarjeta Multi card that you pay
 
 ## Marseille
 
-Last checked: 23 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/marseille.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/marseille.json)
 
 Where to buy: Tap your contactless card at the gates and on board. Multi-trip tickets and passes are sold at the metro ticket machines.
 
 | Ticket and rule | Price | What you need to check, and why |
 |:--|:--|:--|
 | **One ride:** up to 59 minutes on metro, trams and buses, transfers included. | [open the page](https://www.rtm.fr/tarifs/carte-10-voyages) | ✓ Nothing to check |
-| **Contactless card**<br>Tap the same card every time you change, too. | [€2](https://www.rtm.fr/tarifs) | **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page. |
+| **Contactless card**<br>Tap the same card every time you change, too. One card can pay for up to five people. | [€2](https://www.rtm.fr/tarifs) | **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page.<br>**Check “One card can pay for up to five people”.** The program can’t understand this: every website writes it in its own way. |
 | **10-trip ticket**<br>Ten rides, which several people can share. | [€16](https://www.rtm.fr/tarifs/carte-10-voyages) | **Check “Ten rides, which several people can share”.** The program can’t understand this: every website writes it in its own way. |
 | **24-hour pass**<br>Unlimited travel from first validation. | [€6.70](https://www.rtm.fr/tarifs/pass-24h) | ✓ Nothing to check |
 | **30-day pass**<br>You need a card in your name, which is free. | [€56.50](https://www.rtm.fr/tarifs/pass-30-jours-pour-tous) | **Check “You need a card in your name, which is free”.** The program can’t understand this: every website writes it in its own way. |
-| **Airport: Marseille Provence**<br>Direct shuttle to Saint-Charles station. A return ticket costs €26. | [€15](https://www.lametropolemobilite.fr/achat-tarifs/) | **Check the price.** The official page doesn’t let programs in. The program only finds this on [another page](https://www.rtm.fr/actualites/validation-par-carte-bancaire), which may be out of date.<br>**Check the €26.** The official page doesn’t let programs in. |
+| **Airport: Marseille Provence**<br>Direct shuttle to Saint-Charles station. A return ticket costs €25. | [€15](https://www.lametropolemobilite.fr/achat-tarifs/) | **Check the price.** The official page doesn’t let programs in. The program only finds this on [another page](https://www.rtm.fr/actualites/validation-par-carte-bancaire), which may be out of date.<br>**Check the €25.** The program hasn’t looked for this yet. |
 
 Also in the app: The 72-hour and 7-day passes were discontinued on 1 November 2026. [RTM price list](https://www.rtm.fr/tarifs)
 
 ## Milan
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/milan.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/milan.json)
 
 Where to buy: With a contactless card there's nothing to buy. Other tickets are sold in the ATM app, at ticket machines and at newsstands.
 
 | Ticket and rule | Price | What you need to check, and why |
 |:--|:--|:--|
-| **One ride:** up to 90 minutes, transfers included. | [open the page](https://www.atm.it/en/ViaggiaConNoi/Biglietti/Pages/tickets_milan.aspx) | **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page. |
-| **Contactless card**<br>Tap your card or phone on the reader, and on the metro when you leave too. One card per person, and always the same one. Not valid on S lines. | [€2.20](https://www.atm.it/en/ViaggiaConNoi/pagamenti_servizi_digitali/Pages/contactless_cards_metro.aspx) | **Check “One card per person, and always the same one”.** The program can’t understand this: every website writes it in its own way. |
-| **Contactless card, daily cap** | [€7.60](https://www.atm.it/en/ViaggiaConNoi/pagamenti_servizi_digitali/Pages/contactless_cards_metro.aspx) | ✓ Nothing to check |
+| **One ride:** up to 90 minutes, transfers included. | [open the page](https://www.atm.it/en/ViaggiaConNoi/Biglietti/Pages/tickets_milan.aspx) | **Check the 90 minutes.** The program only finds this on [another page](https://www.atm.it/en/ViaggiaConNoi/pagamenti_servizi_digitali/Pages/contactless_cards_metro.aspx), which may be out of date.<br>**Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page. |
+| **Contactless card**<br>Tap your card or phone on the reader, and on the metro when you leave too. One card per person, and always the same one. Not valid on S lines. | [€2.20](https://www.atm.it/en/ViaggiaConNoi/Biglietti/Pages/contactless_cards_metro.aspx) | **Check “One card per person, and always the same one”.** The program can’t understand this: every website writes it in its own way. |
+| **Contactless card, daily cap** | [€7.60](https://www.atm.it/en/ViaggiaConNoi/Biglietti/Pages/contactless_cards_metro.aspx) | ✓ Nothing to check |
 | **Mi1-Mi3 ticket**<br>90 minutes from first validation, metro and surface transport, with as many transfers as you like. | [€2.20](https://www.atm.it/en/ViaggiaConNoi/Biglietti/Pages/tickets_milan.aspx) | **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page. |
 | **10-trip carnet**<br>Ten 90-minute tickets, for one person at a time. | [€19.50](https://www.atm.it/en/ViaggiaConNoi/Biglietti/Pages/tickets_milan.aspx) | **Check “Ten 90-minute tickets, for one person at a time”.** The program can’t understand this: every website writes it in its own way. |
 | **Day pass**<br>Unlimited travel for 24 hours from first validation. | [€7.60](https://www.atm.it/en/ViaggiaConNoi/Biglietti/Pages/tickets_milan.aspx) | ✓ Nothing to check |
@@ -499,13 +497,13 @@ Where to buy: With a contactless card there's nothing to buy. Other tickets are 
 | **Monthly urban pass**<br>First to last day of the month, only within the city of Milan. You need the transport card. Under 27s: €22. | [€39](https://www.atm.it/en/ViaggiaConNoi/Abbonamenti/Pages/Tipologie.aspx) | **Check “You need the transport card. Under 27s: €22”.** The program can’t understand this: every website writes it in its own way. |
 | **Annual urban pass**<br>12 months, only within the city of Milan. You need the transport card. Under 27s: €200. | [€330](https://www.atm.it/en/ViaggiaConNoi/Abbonamenti/Pages/Tipologie.aspx) | **Check the 12 months.** The program can’t find “12 months” on the official page: it may be written in another way.<br>**Check “You need the transport card. Under 27s: €200”.** The program can’t understand this: every website writes it in its own way. |
 | **Airport: Linate**<br>Metro M4 to San Babila in 12 minutes. The Mi1-Mi3 ticket and contactless cards are valid. | [€2.20](https://www.atm.it/en/ViaggiaConNoi/InfoTraffico/Pages/M4passengerserviceinformation2.aspx) | ✓ Nothing to check |
-| **Airport: Malpensa**<br>Malpensa Express from Milan. ATM tickets aren't valid: it has its own ticket. | [€15](https://www.malpensaexpress.it/en/biglietti/modalita-di-acquisto/acquista-online/) | ✓ Nothing to check |
+| **Airport: Malpensa**<br>Malpensa Express from Milan. ATM tickets aren't valid: it has its own ticket. | [€15](https://www.malpensaexpress.it/en/tickets/purchase-method/online-purchasing/) | ✓ Nothing to check |
 
 Also in the app: Already use Telepass or Urbi? They sell ATM tickets too, and cover Rome as well. [Public transport on Telepass](https://www.telepass.com/en/consumer/services/public-transport)
 
 ## Minsk
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/minsk.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/minsk.json)
 
 One ride: a trip on one vehicle only.
 
@@ -513,7 +511,7 @@ Where to buy: Tickets are sold at metro ticket offices, at kiosks and on board. 
 
 | Ticket and rule | Price | What you need to check, and why |
 |:--|:--|:--|
-| **Single ride by bus, tram or trolleybus**<br>One vehicle, no transfers. | [BYN 1.20](https://minsktrans.by/oplata-proezda/tarify/) | **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page. |
+| **Single ride by bus, tram or trolleybus**<br>One vehicle, no transfers. From the driver it costs 1.25 rubles. | [BYN 1.20](https://minsktrans.by/oplata-proezda/tarify/) | **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page. |
 | **Single metro ride**<br>One token for the whole network. | [BYN 1.25](https://metropoliten.by/information/fare/tarif/) | ✓ Nothing to check |
 | **1-day pass, all transport**<br>Unlimited travel, metro included. | [BYN 6.06](https://minsktrans.by/oplata-proezda/tarify/) | ✓ Nothing to check |
 | **3-day pass, all transport**<br>Unlimited travel, metro included. | [BYN 18.18](https://minsktrans.by/oplata-proezda/tarify/) | ✓ Nothing to check |
@@ -521,15 +519,14 @@ Where to buy: Tickets are sold at metro ticket offices, at kiosks and on board. 
 
 ## Monaco
 
-Last checked: 23 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/monaco.json)
-
-One ride: a trip on CAM buses.
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/monaco.json)
 
 Where to buy: On board, your contactless card is all you need. The Monapass app has the 24-hour pass and the 10-ride ticket: you scan a QR code every time you board, so you need an internet connection.
 
 | Ticket and rule | Price | What you need to check, and why |
 |:--|:--|:--|
-| **Contactless card**<br>Tap your card on the reader as you board. One card per person, and always the same one. | [€1.50](https://www.cam.mc/en/commuting) | **Check “One card per person, and always the same one”.** The program can’t understand this: every website writes it in its own way. |
+| **One ride:** a trip on CAM buses. With a single ticket, in the app or on paper, transfers within 30 minutes are included. With a contactless card you pay every time. | [open the page](https://www.cam.mc/en/commuting) | **Check the 30 minutes and if transfers are included.** The program hasn’t looked for this yet. |
+| **Contactless card**<br>Tap your card on the reader as you board, always the same one. One card can pay for up to six people, €1.50 each. | [€1.50](https://www.cam.mc/en/commuting) | **Check the €1.50.** The program hasn’t looked for this yet.<br>**Check “One card can pay for up to six people, €1.50 each”.** The program can’t understand this: every website writes it in its own way. |
 | **Contactless card, daily cap** | [€5.50](https://www.cam.mc/en/commuting) | ✓ Nothing to check |
 | **Contactless card, weekly cap** | [€15](https://www.cam.mc/en/commuting) | ✓ Nothing to check |
 | **Contactless card, monthly cap** | [€22](https://www.cam.mc/en/commuting) | ✓ Nothing to check |
@@ -541,7 +538,7 @@ Where to buy: On board, your contactless card is all you need. The Monapass app 
 
 ## Moscow
 
-Last checked: 23 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/moscow.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/moscow.json)
 
 One ride: a trip on the metro or on one surface vehicle.
 
@@ -557,7 +554,7 @@ Where to buy: Buy a Troika card at a metro ticket office and top it up in cash: 
 
 ## Munich
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/munich.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/munich.json)
 
 Where to buy: In the MVGO app, even without signing up, or at ticket machines. Paper tickets must be stamped before you board.
 
@@ -576,14 +573,13 @@ Where to buy: In the MVGO app, even without signing up, or at ticket machines. P
 
 ## Nicosia
 
-Last checked: 23 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/nicosia.json)
-
-One ride: a bus trip.
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/nicosia.json)
 
 Where to buy: From the driver, in cash. With a Motion card or credit in the Pame app, rides cost less.
 
 | Ticket and rule | Price | What you need to check, and why |
 |:--|:--|:--|
+| **One ride:** a bus trip. With a Motion card, up to two transfers within 60 minutes are included. | [open the page](https://publictransport.com.cy/cms/page/fares-and-cards) | **Check the 60 minutes and if transfers are included.** The program hasn’t looked for this yet. |
 | **Single ride with Motion card or app**<br>At night it costs €3.50. | [€2](https://publictransport.com.cy/cms/page/fares-and-cards) | ✓ Nothing to check |
 | **Single ride in cash**<br>From the driver. At night it costs €4.70. | [€2.70](https://www.publictransport.com.cy/cms/page/cash-tickets) | ✓ Nothing to check |
 | **4-ride day pass**<br>After the fourth, all other rides that day are free. | [€8.70](https://publictransport.com.cy/cms/page/fares-and-cards) | ✓ Nothing to check |
@@ -593,11 +589,11 @@ Where to buy: From the driver, in cash. With a Motion card or credit in the Pame
 
 ## Oslo
 
-Last checked: 23 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/oslo.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/oslo.json)
 
 Where to buy: In the Ruter app, or at kiosks with a Reisekort card. On trams and the metro you can't pay on board, or by tapping your bank card.
 
-**Worth checking:** In Oslo, prices change on the third Sunday in January: in 2027, that's the 17th.
+**Worth checking:** In Oslo, prices usually change in January. The 2027 ones aren't out yet.
 
 | Ticket and rule | Price | What you need to check, and why |
 |:--|:--|:--|
@@ -605,13 +601,13 @@ Where to buy: In the Ruter app, or at kiosks with a Reisekort card. On trams and
 | **Single ticket, zone 1**<br>Metro, trams, buses and the island ferries. | [NOK 46](https://ruter.no/en/about-our-tickets/single-ticket) | ✓ Nothing to check |
 | **24-hour pass, zone 1**<br>Unlimited travel. | [NOK 137](https://ruter.no/en/about-our-tickets/ticket-prices) | ✓ Nothing to check |
 | **7-day pass, zone 1**<br>Unlimited travel. | [NOK 379](https://ruter.no/en/about-our-tickets/ticket-prices) | ✓ Nothing to check |
-| **30-day pass, zone 1**<br>Reduced price since 1 November 2026, for a limited time. | [NOK 495](https://ruter.no/aktuelt/produkter/billigere-maanedskort-november) | **Check the price and that it lasts 30 days.** The official page may be out of date, so the program can’t be sure. |
+| **30-day pass, zone 1**<br>Reduced price from 1 November 2026 to the end of April 2027. | [NOK 495](https://ruter.no/aktuelt/produkter/billigere-maanedskort-november) | **Check the price and that it lasts 30 days.** The official page may be out of date, so the program can’t be sure. |
 | **Airport: Gardermoen, Vy train**<br>A regional train, with a 4-zone ticket from the Ruter app. | [NOK 134](https://ruter.no/en/about-our-tickets/additional-zones) | ✓ Nothing to check |
 | **Airport: Gardermoen, Flytoget**<br>A few minutes faster, twice the price. | [NOK 276](https://flytoget.no/en/tickets) | ✓ Nothing to check |
 
 ## Paris
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/paris.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/paris.json)
 
 Where to buy: In the Île-de-France Mobilités app, which turns your phone into a transport card, or at ticket machines on a Navigo Easy card. Bank cards don't work at the gates.
 
@@ -628,7 +624,7 @@ Where to buy: In the Île-de-France Mobilités app, which turns your phone into 
 
 ## Podgorica
 
-Last checked: 23 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/podgorica.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/podgorica.json)
 
 Where to buy: Tickets are usually bought on board. I couldn't find an official app that sells them.
 
@@ -642,7 +638,7 @@ Where to buy: Tickets are usually bought on board. I couldn't find an official a
 
 ## Porto
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/porto.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/porto.json)
 
 Where to buy: At the metro ticket machines, on an Andante card. With the Anda app your phone is your ticket, but only on Android: on iPhone it tops up the card.
 
@@ -663,7 +659,7 @@ Where to buy: At the metro ticket machines, on an Andante card. With the Anda ap
 
 ## Prague
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/prague.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/prague.json)
 
 Where to buy: In the PID Lítačka app you pay a few koruna less. With a contactless card you can buy tickets from the machines on board and in the metro.
 
@@ -675,11 +671,11 @@ Where to buy: In the PID Lítačka app you pay a few koruna less. With a contact
 | **24-hour pass**<br>Unlimited travel. The paper version costs 150 Kč. | [CZK 140](https://pid.cz/en/tickets-and-fare/) | ✓ Nothing to check |
 | **72-hour pass**<br>Unlimited travel. The paper version costs 350 Kč. | [CZK 340](https://pid.cz/en/tickets-and-fare/) | ✓ Nothing to check |
 | **30-day pass**<br>Issued in your name: you need to register. | [CZK 550](https://pidlitacka.cz/cs/pricing/prague) | **Check that it lasts 30 days.** The program can’t find “30 days” on the official page: it may be written in another way.<br>**Check “Issued in your name: you need to register”.** The program can’t understand this: every website writes it in its own way. |
-| **Airport: Václav Havel**<br>Trolleybus 59, or buses 100 and 119, to the metro: the 90-minute ticket gets you to the centre. | [CZK 46](https://pid.cz/en/tickets-and-fare/) | ✓ Nothing to check |
+| **Airport: Václav Havel**<br>Trolleybus 59, or buses 100 and 191, to the metro: the 90-minute ticket gets you to the centre. | [CZK 46](https://pid.cz/en/tickets-and-fare/) | ✓ Nothing to check |
 
 ## Pristina
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/pristina.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/pristina.json)
 
 One ride: a bus trip.
 
@@ -688,14 +684,14 @@ Where to buy: Cheaper in the Trafiku Urban app. Otherwise there's the paper tick
 | Ticket and rule | Price | What you need to check, and why |
 |:--|:--|:--|
 | **Single ride in the app**<br>The paper version costs €0.80. | [€0.60](https://trafikurban-pr.com/2022/cmimet/) | ✓ Nothing to check |
-| **1-day pass**<br>The paper version costs €1.20. | [€1](https://trafikurban-pr.com/2022/cmimet/) | **Check that it lasts 1 day.** The program can’t find “1 day” on the official page: it may be written in another way. |
+| **1-day pass**<br>Until midnight. The paper version costs €1.20. | [€1](https://trafikurban-pr.com/2022/cmimet/) | **Check that it lasts 1 day.** The program can’t find “1 day” on the official page: it may be written in another way. |
 | **1-week pass**<br>The paper version costs €6. | [€5](https://trafikurban-pr.com/2022/cmimet/) | **Check that it lasts 1 week.** The program can’t find “1 week” on the official page: it may be written in another way. |
 | **1-month pass**<br>The paper version costs €18. | [€14.50](https://trafikurban-pr.com/2022/cmimet/) | **Check that it lasts 1 month.** The program can’t find “1 month” on the official page: it may be written in another way. |
 | **Airport: Bus 1A**<br>From the airport to the city with the digital ticket. The paper version costs €6. | [€5](https://trafikurban-pr.com/2022/linja-e-aeroportit/) | ✓ Nothing to check |
 
 ## Reykjavík
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/reykjavik.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/reykjavik.json)
 
 Where to buy: Tap your contactless card or phone on board, or use the Klappið app or a Klapp card.
 
@@ -711,7 +707,7 @@ Where to buy: Tap your contactless card or phone on board, or use the Klappið a
 
 ## Riga
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/riga.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/riga.json)
 
 Where to buy: In the Rīgas satiksme app, although several reviews say it only accepts Baltic phone numbers. Otherwise, at ticket machines and kiosks.
 
@@ -727,7 +723,7 @@ Where to buy: In the Rīgas satiksme app, although several reviews say it only a
 
 ## Rome
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/rome.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/rome.json)
 
 Where to buy: With a contactless card there's nothing to buy. Other tickets are sold in the Atac app, at ticket machines and at tobacconists.
 
@@ -750,7 +746,7 @@ Also in the app: Already use MooneyGo, Telepass, TicketAppy, DropTicket, Tabnet,
 
 ## Rotterdam
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/rotterdam.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/rotterdam.json)
 
 One ride: about 5 km. With a card you pay by the kilometre.
 
@@ -760,15 +756,15 @@ Where to buy: Your contactless card is all you need: tap it when you get on and 
 
 | Ticket and rule | Price | What you need to check, and why |
 |:--|:--|:--|
-| **Contactless card**<br>Always use the same card, tapping on and off. You pay €1.16 plus €0.178 per kilometre: the price here is for 5 km. | [about €2.05](https://www.ret.nl/en/home/travel-products/fares.html) | ✓ Nothing to check |
+| **Contactless card**<br>Always use the same card, tapping on and off. You pay €1.16 plus €0.178 per kilometre, and from 2027 €1.21 plus €0.186: the price here is for 5 km. | [about €2.05, from 1 January 2027 €2.14](https://www.ret.nl/en/home/travel-products/fares.html) | **Check the €1.21.** The program hasn’t looked for this yet. |
 | **2-hour ticket**<br>RET metro, trams and buses. | [€5.50](https://www.ret.nl/en/home/travel-products/fares.html) | ✓ Nothing to check |
 | **1-day pass**<br>RET metro, trams and buses. | [€12](https://www.ret.nl/en/home/travel-products/fares.html) | ✓ Nothing to check |
 | **Tourist Day Ticket**<br>Also covers The Hague, Delft and the surrounding area. | [€17.50](https://www.ret.nl/en/webshop.html) | ✓ Nothing to check |
-| **Airport: Rotterdam The Hague**<br>Bus 33 to the centre, with a contactless card. You pay by the kilometre: the price here is for 7 km. | [about €2.40](https://www.ret.nl/en/home/travel-products/fares.html) | ✓ Nothing to check |
+| **Airport: Rotterdam The Hague**<br>Bus 33 to the centre, with a contactless card. You pay by the kilometre: the price here is for 7 km. | [about €2.40, from 1 January 2027 €2.51](https://www.ret.nl/en/home/travel-products/fares.html) | ✓ Nothing to check |
 
 ## San Marino
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/san-marino.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/san-marino.json)
 
 One ride: a bus trip.
 
@@ -786,7 +782,7 @@ Where to buy: Until 31 March 2027 you can board the buses without a ticket: afte
 
 ## Sarajevo
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/sarajevo.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/sarajevo.json)
 
 One ride: a trip by tram, trolleybus or bus.
 
@@ -801,7 +797,7 @@ Where to buy: At kiosks near the stops, or in the Javni prevoz KS app.
 
 ## Skopje
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/skopje.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/skopje.json)
 
 One ride: a bus trip.
 
@@ -817,7 +813,7 @@ Where to buy: In the SkopjeBus app, which replaces the old Skopska one, or with 
 
 ## Sofia
 
-Last checked: 23 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/sofia.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/sofia.json)
 
 Where to buy: Your contactless card is all you need, in the metro and on board. Once you've spent the price of a day pass, you pay nothing more.
 
@@ -828,14 +824,14 @@ Where to buy: Your contactless card is all you need, in the metro and on board. 
 | **Contactless card, daily cap** | [€2](https://www.sofiatraffic.bg/en/info-center/bilet) | ✓ Nothing to check |
 | **60-minute ticket (“60+”)**<br>Only on the city's transport card. | [€1.10](https://www.metropolitan.bg/en/information-for-citizens/trip-cards-sofia-metro) | ✓ Nothing to check |
 | **Day pass**<br>Until the end of service. With a contactless card it kicks in by itself. | [€2](https://www.sofiatraffic.bg/en/info-center/daily-pass) | ✓ Nothing to check |
-| **24-hour pass**<br>From first validation. | [€3](https://www.sofiatraffic.bg/en/info-center/24-hour-pass) | ✓ Nothing to check |
-| **72-hour pass**<br>From first validation. | [€7.60](https://www.sofiatraffic.bg/en/info-center/72-hour-card) | ✓ Nothing to check |
+| **24-hour pass**<br>From the moment you buy it. | [€3](https://www.sofiatraffic.bg/en/info-center/24-hour-pass) | ✓ Nothing to check |
+| **72-hour pass**<br>From the moment you buy it. | [€7.60](https://www.sofiatraffic.bg/en/info-center/72-hour-card) | ✓ Nothing to check |
 | **Monthly pass**<br>All routes. You need a personal card. | [€25.50](https://www.sofiatraffic.bg/bg/info-center/prevozni-dokumenti-2026) | **Check the price.** The official page may be out of date, so the program can’t be sure.<br>**Check “You need a personal card”.** The program can’t understand this: every website writes it in its own way. |
 | **Airport: Metro M4**<br>From Terminal 2 to the centre, same fare as in the city. | [€0.80](https://sofia-airport.eu/en/access/transportation/) | ✓ Nothing to check |
 
 ## Stockholm
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/stockholm.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/stockholm.json)
 
 Where to buy: Your contactless card is all you need across the whole network. Day passes are sold in the SL app or at ticket machines, on a card that costs 50 kr.
 
@@ -848,18 +844,18 @@ Where to buy: Your contactless card is all you need across the whole network. Da
 | **72-hour pass**<br>Unlimited travel. | [SEK 360](https://sl.se/en/fares-and-tickets/visitor-tickets/travelcards) | ✓ Nothing to check |
 | **7-day pass**<br>Unlimited travel. | [SEK 470](https://sl.se/en/fares-and-tickets/visitor-tickets/travelcards) | ✓ Nothing to check |
 | **30-day pass**<br>Unlimited travel. | [SEK 1,060](https://sl.se/en/fares-and-tickets/visitor-tickets/travelcards) | ✓ Nothing to check |
-| **Airport: Arlanda**<br>Commuter train: a 43 kr ticket plus a 157 kr supplement, which goes up on 7 January 2027. | [SEK 200](https://sl.se/en/fares-and-tickets/visitor-tickets/travel-to-and-from-arlanda-airport) | **Check the 43 kr.** The program can’t find “43 kr” on the official page. |
+| **Airport: Arlanda**<br>Commuter train: a 43 kr ticket plus a 157 kr supplement, which goes up to 162 kr on 7 January 2027. | [SEK 200, from 7 January 2027 SEK 205](https://sl.se/en/fares-and-tickets/visitor-tickets/travel-to-and-from-arlanda-airport) | **Check the 43 kr.** The program can’t find “43 kr” on the official page.<br>**Check the 162 kr.** The program hasn’t looked for this yet. |
 
 ## Tallinn
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/tallinn.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/tallinn.json)
 
 Where to buy: Just tap your contactless card on the reader by the front door. For multi-day passes, use the QR code in the Pilet.ee app.
 
 | Ticket and rule | Price | What you need to check, and why |
 |:--|:--|:--|
 | **One ride:** up to 1 hour, transfers included. | [open the page](https://www.visittallinn.ee/eng/visitor/plan/transport/public-transport) | **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page. |
-| **Contactless card**<br>Trams, buses and trolleybuses. One card per person, and always the same one. | [€2](https://www.visittallinn.ee/eng/visitor/plan/transport/public-transport) | **Check “One card per person, and always the same one”.** The program can’t understand this: every website writes it in its own way. |
+| **Contactless card**<br>Trams, buses and trolleybuses. Always use the same card. It can pay for up to six people, but the daily cap only counts for you. | [€2](https://www.visittallinn.ee/eng/visitor/plan/transport/public-transport) | **Check “It can pay for up to six people, but the daily cap only counts for you”.** The program can’t understand this: every website writes it in its own way. |
 | **Contactless card, daily cap** | [€5.50](https://www.visittallinn.ee/eng/visitor/plan/transport/public-transport) | ✓ Nothing to check |
 | **1-day pass**<br>With a contactless card it kicks in by itself. | [€5.50](https://www.visittallinn.ee/eng/visitor/plan/transport/public-transport) | ✓ Nothing to check |
 | **3-day pass**<br>Unlimited travel. | [€9](https://www.visittallinn.ee/eng/visitor/plan/transport/public-transport) | ✓ Nothing to check |
@@ -869,7 +865,7 @@ Where to buy: Just tap your contactless card on the reader by the front door. Fo
 
 ## Tirana
 
-Last checked: 23 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/tirana.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/tirana.json)
 
 Where to buy: You pay the conductor on board, in cash. I couldn't find an app that sells tickets.
 
@@ -882,16 +878,15 @@ Where to buy: You pay the conductor on board, in cash. I couldn't find an app th
 
 ## Vaduz
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/vaduz.json)
-
-One ride: a bus trip within one zone.
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/vaduz.json)
 
 Where to buy: From the driver, or in the FAIRTIQ and SBB Mobile apps.
 
 | Ticket and rule | Price | What you need to check, and why |
 |:--|:--|:--|
+| **One ride:** up to 30 minutes within one zone. | [open the page](https://liemobil.li/en/passes-tickets/) | **Check the 30 minutes.** The program hasn’t looked for this yet. |
 | **Single ride, 1 zone**<br>Enough for getting around Vaduz. | [CHF 3](https://liemobil.li/en/passes-tickets/) | ✓ Nothing to check |
-| **Single ride, whole country**<br>For three zones or more. | [CHF 5](https://liemobil.li/en/passes-tickets/) | ✓ Nothing to check |
+| **Single ride, whole country**<br>For three zones or more, up to 2 hours. | [CHF 5](https://liemobil.li/en/passes-tickets/) | **Check the 2 hours.** The program hasn’t looked for this yet. |
 | **1-day pass, 1 zone**<br>Unlimited travel within the zone. | [CHF 5](https://liemobil.li/en/passes-tickets/) | **Check that it lasts 1 day.** The program can’t find “1 day” on the official page: it may be written in another way. |
 | **1-day pass, whole country**<br>Unlimited travel all over Liechtenstein. | [CHF 9](https://liemobil.li/en/passes-tickets/) | **Check that it lasts 1 day.** The program can’t find “1 day” on the official page: it may be written in another way. |
 | **1-month pass, 1 zone**<br>Unlimited travel within the zone. | [CHF 25](https://liemobil.li/en/passes-tickets/) | **Check that it lasts 1 month.** The program can’t find “1 month” on the official page: it may be written in another way. |
@@ -901,7 +896,7 @@ Also in the app: Vaduz has no airport or railway station: people usually come fr
 
 ## Valletta
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/valletta.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/valletta.json)
 
 Where to buy: You pay on board, in cash or with a contactless card. Multi-day cards are sold in the Tallinja app.
 
@@ -909,18 +904,18 @@ Where to buy: You pay on board, in cash or with a contactless card. Multi-day ca
 |:--|:--|:--|
 | **One ride:** up to 2 hours anywhere on the island, transfers included. | [open the page](https://www.publictransport.com.mt/fares-and-tickets/) | ✓ Nothing to check |
 | **Contactless card**<br>Tap your card on the reader next to the driver. At night a ride costs €3. | [€2, from 13 June 2027 €2.50](https://www.publictransport.com.mt/fares-and-tickets/) | ✓ Nothing to check |
-| **12-ride ticket**<br>Twelve daytime rides, which several people can share. | [€19](https://www.publictransport.com.mt/fares-and-tickets/) | **Check “Twelve daytime rides, which several people can share”.** The program can’t understand this: every website writes it in its own way. |
+| **12-ride ticket**<br>Twelve daytime rides within 6 months, which several people can share. On night buses and Airport Direct each ride counts as two. | [€19](https://www.publictransport.com.mt/fares-and-tickets/) | **Check the 6 months.** The program hasn’t looked for this yet.<br>**Check if the airport is included.** The program can’t understand what the page says about the airport.<br>**Check “Twelve daytime rides within 6 months, which several people can share”.** The program can’t understand this: every website writes it in its own way. |
 | **Explore Flex, 4 days**<br>Four days, not necessarily in a row, direct routes included. | [€21](https://www.publictransport.com.mt/fares-and-tickets/) | ✓ Nothing to check |
 | **Explore, 7 days**<br>Unlimited travel in Malta and Gozo. | [€25](https://www.publictransport.com.mt/fares-and-tickets/) | ✓ Nothing to check |
 | **Explore Flex, 7 days**<br>Seven days, not necessarily in a row, direct routes included. | [€27](https://www.publictransport.com.mt/fares-and-tickets/) | ✓ Nothing to check |
 | **Airport: Bus X4**<br>From the airport to Valletta with the normal ticket. | [€2, from 13 June 2027 €2.50](https://www.publictransport.com.mt/fares-and-tickets/) | ✓ Nothing to check |
-| **Airport: TD direct routes**<br>Fewer stops, to the hotel areas. | [€3](https://www.publictransport.com.mt/fares-and-tickets/) | ✓ Nothing to check |
+| **Airport: TD direct routes**<br>Fewer stops, to the hotel areas. Route TD1 costs €3.50. | [€3](https://www.publictransport.com.mt/fares-and-tickets/) | **Check the €3.50.** The program hasn’t looked for this yet. |
 
 ## Vienna
 
-Last checked: 23 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/vienna.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/vienna.json)
 
-Where to buy: Tickets in the WienMobil app cost less than paper ones. There are also ticket machines in the metro.
+Where to buy: Tickets in the WienMobil app cost less than paper ones. There are also ticket machines in the metro. In nine metro stations you can also buy a single ticket by tapping a contactless card on a Tap+Ride reader: it's a one-year trial.
 
 | Ticket and rule | Price | What you need to check, and why |
 |:--|:--|:--|
@@ -929,14 +924,14 @@ Where to buy: Tickets in the WienMobil app cost less than paper ones. There are 
 | **24-hour pass**<br>App price. From 2027 the paper version costs €10.60. | [€9.70, from 1 January 2027 €10.10](https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027) | **Check the price.** The program looks for it on [another page](https://www.wienerlinien.at/24-stunden-wien), which doesn’t let programs in.<br>**Check that it lasts 24 hours.** The official page may be out of date, so the program can’t be sure.<br>**Check the €10.60.** The program can’t find “€10.60” on the official page. |
 | **7-day pass**<br>App price. From 2027 the paper version costs €30. | [€25.20, from 1 January 2027 €26.10](https://www.wienerlinien.at/7-tage-wien) | **Check the €30.** The official page doesn’t let programs in. |
 | **31-day pass**<br>App price. From 2027 the paper version costs €77.60. | [€65.20, from 1 January 2027 €67.50](https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027) | **Check the price.** The program looks for it on [another page](https://www.wienerlinien.at/24-stunden-wien), which doesn’t let programs in.<br>**Check that it lasts 31 days.** The official page may be out of date, so the program can’t be sure.<br>**Check the €77.60.** The program can’t find “€77.60” on the official page. |
-| **Airport: Schwechat, train**<br>If you already have a Vienna pass, you pay only €2.30. Until October 2027 the S7 only runs as far as St. Marx: change there. | [about €5.50](https://www.wien.info/en/travel-info/arrival-departure/airport-to-center/express-train-s7-345644) | ✓ Nothing to check |
+| **Airport: Schwechat, train**<br>If you already have a Vienna pass, you pay only €2.30, or €2.40 from 2027. Until October 2027 the S7 only runs as far as St. Marx: change there. | [about €5.50, from 1 January 2027 €5.70](https://www.wien.info/en/travel-info/arrival-departure/airport-to-center/express-train-s7-345644) | **Check the €2.40.** The program hasn’t looked for this yet. |
 | **Airport: Schwechat, CAT**<br>The express train is replaced by a bus until October 2027. A return ticket costs €24.90. | [€14.90](https://www.cityairporttrain.com/en/info-service/vienna-airport-transfer/) | ✓ Nothing to check |
 
 Also in the app: The 48-hour and 72-hour tickets were discontinued in 2026. [2027 fares](https://www.wienerlinien.at/tarifanpassung-2027)
 
 ## Vilnius
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/vilnius.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/vilnius.json)
 
 Where to buy: In the JUDU app, or with a contactless card on the validator. Drivers don't sell tickets.
 
@@ -951,12 +946,12 @@ Where to buy: In the JUDU app, or with a contactless card on the validator. Driv
 | **1-day pass**<br>Unlimited travel. | [€7.50](https://judu.lt/en/for-public-transport-passengers/ticket-types-and-prices/) | ✓ Nothing to check |
 | **3-day pass**<br>Unlimited travel. | [€13.50](https://judu.lt/en/for-public-transport-passengers/ticket-types-and-prices/) | ✓ Nothing to check |
 | **30-day pass**<br>Unlimited travel. | [€38](https://judu.lt/en/for-public-transport-passengers/ticket-types-and-prices/) | ✓ Nothing to check |
-| **Airport: Vilnius, bus**<br>Routes 1, 2, 88 and 3G, with a contactless card. | [€1.25](https://visitvilnius.lt/en/vilnius-airport-to-city-centre) | ✓ Nothing to check |
-| **Airport: Vilnius, train**<br>Central station in 7-8 minutes, few trains a day. | [€0.90](https://visitvilnius.lt/en/vilnius-airport-to-city-centre) | ✓ Nothing to check |
+| **Airport: Vilnius, bus**<br>Routes 1, 2, 88 and 3G, with a contactless card. | [€1.25](https://visitvilnius.lt/en/articles/vilnius-airport-to-city-centre) | ✓ Nothing to check |
+| **Airport: Vilnius, train**<br>Central station in 7-8 minutes, few trains a day. | [€0.90](https://visitvilnius.lt/en/articles/vilnius-airport-to-city-centre) | ✓ Nothing to check |
 
 ## Warsaw
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/warsaw.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/warsaw.json)
 
 Where to buy: At ticket machines, which take contactless cards: they're in the metro, at many stops and on board. Or in third-party apps such as Jakdojade.
 
@@ -973,7 +968,7 @@ Where to buy: At ticket machines, which take contactless cards: they're in the m
 
 ## Zagreb
 
-Last checked: 23 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/zagreb.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/zagreb.json)
 
 Where to buy: In the Moj ZET app and at kiosks; from the driver it costs more. Contactless payment on board has been announced for summer 2027.
 
@@ -993,7 +988,7 @@ Where to buy: In the Moj ZET app and at kiosks; from the driver it costs more. C
 
 ## Zurich
 
-Last checked: 26 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/zurich.json)
+Last checked: 27 December 2026 · [edit](https://github.com/DavidePiccoli/ticket-prices/edit/main/cities/zurich.json)
 
 Where to buy: In the ZVV app or at the ticket machines at every stop.
 

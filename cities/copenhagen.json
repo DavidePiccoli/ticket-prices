@@ -2,7 +2,7 @@
   "name": "Copenhagen",
   "country": "Denmark",
   "alias": "København Kobenhavn Copenaghen",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "cur": "DKK",
   "ride": "One ride: two zones, enough for the centre, transfers included.",
   "where": "In the Rejsebillet app, which has replaced DOT Billetter, or at station ticket machines.",
@@ -36,7 +36,7 @@
       "name": "City Pass Small 24 hours",
       "price": 100,
       "span": 1,
-      "note": "Zones 1-4, airport included.",
+      "note": "Zones 1-4, airport included, with no surcharge.",
       "url": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass"
     },
     {
@@ -45,7 +45,7 @@
       "name": "City Pass Small 48 hours",
       "price": 160,
       "span": 2,
-      "note": "Zones 1-4, airport included.",
+      "note": "Zones 1-4, airport included, with no surcharge.",
       "url": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass"
     },
     {
@@ -54,7 +54,7 @@
       "name": "City Pass Small 72 hours",
       "price": 220,
       "span": 3,
-      "note": "Zones 1-4, airport included.",
+      "note": "Zones 1-4, airport included, with no surcharge.",
       "url": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass"
     },
     {
@@ -63,7 +63,7 @@
       "name": "City Pass Small 96 hours",
       "price": 280,
       "span": 4,
-      "note": "Zones 1-4, airport included.",
+      "note": "Zones 1-4, airport included, with no surcharge.",
       "url": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass"
     },
     {
@@ -72,7 +72,7 @@
       "name": "City Pass Small 120 hours",
       "price": 340,
       "span": 5,
-      "note": "Zones 1-4, airport included.",
+      "note": "Zones 1-4, airport included, with no surcharge.",
       "url": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass"
     }
   ],

@@ -2,7 +2,7 @@
   "name": "Helsinki",
   "country": "Finland",
   "alias": "Helsingfors",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "ride": "One ride: up to 80 minutes in zones A and B, transfers included.",
   "where": "Just tap your contactless card on the readers. In the HSL app, a single ticket costs a few cents less.",
   "app": {
@@ -14,7 +14,7 @@
   "tap": {
     "price": [3.50, "2027-01-01", 3.55],
     "cap": [10.60, "2027-01-01", 10.80],
-    "url": "https://www.hsl.fi/en/customer-service/support-and-instructions/instructions-for-contactless-payment",
+    "url": "https://www.hsl.fi/en/support-and-instructions/instructions-for-contactless-payment",
     "watch": {"price": {"url": "https://helsinkiplanner.com/helsinki-public-transport-guide/", "remind": 1}, "cap": {"url": "https://helsinkiplanner.com/helsinki-day-ticket/", "remind": 1}},
     "note": "Zones AB. Always the same card, every time you change too."
   },

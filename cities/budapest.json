@@ -2,15 +2,15 @@
   "name": "Budapest",
   "country": "Hungary",
   "alias": "",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "cur": "HUF",
   "ride": "One ride: one vehicle only. Changing between metro lines is included, other transfers aren't.",
-  "where": "In the BudapestGO app or at BKK ticket machines. On the metro you can also tap your contactless card at the gate: you pay for a single ticket.",
+  "where": "In the BudapestGO app or at BKK ticket machines. On the metro and on bus 100E you can also tap your contactless card, but not on trams and other buses. At the metro gate you pay for a single ticket.",
   "app": {
     "name": "BudapestGO",
     "ios": 916193835,
     "android": "hu.webvalto.bkkfutar",
-    "web": "https://bkk.hu/en/getbudapestgo/"
+    "web": "https://bkk.hu/en/tickets-and-passes/budapestgo/"
   },
   "items": [
     {

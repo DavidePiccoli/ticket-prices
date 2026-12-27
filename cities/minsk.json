@@ -2,7 +2,7 @@
   "name": "Minsk",
   "country": "Belarus",
   "alias": "",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "cur": "BYN",
   "ride": "One ride: a trip on one vehicle only.",
   "where": "Tickets are sold at metro ticket offices, at kiosks and on board. I found no confirmation that foreign cards work: better to carry cash.",
@@ -13,7 +13,7 @@
       "name": "Single ride by bus, tram or trolleybus",
       "price": 1.20,
       "rides": 1,
-      "note": "One vehicle, no transfers.",
+      "note": "One vehicle, no transfers. From the driver it costs 1.25 rubles.",
       "url": "https://minsktrans.by/oplata-proezda/tarify/",
       "watch": {"link": "СТОИМОСТЬ проездных документов на городские перевозки"}
     },

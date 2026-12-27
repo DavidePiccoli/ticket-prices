@@ -2,7 +2,7 @@
   "name": "Tallinn",
   "country": "Estonia",
   "alias": "",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "ride": "One ride: up to 1 hour, transfers included.",
   "where": "Just tap your contactless card on the reader by the front door. For multi-day passes, use the QR code in the Pilet.ee app.",
   "app": {
@@ -15,7 +15,7 @@
     "price": 2,
     "cap": 5.50,
     "url": "https://www.visittallinn.ee/eng/visitor/plan/transport/public-transport",
-    "note": "Trams, buses and trolleybuses. One card per person, and always the same one."
+    "note": "Trams, buses and trolleybuses. Always use the same card. It can pay for up to six people, but the daily cap only counts for you."
   },
   "items": [
     {

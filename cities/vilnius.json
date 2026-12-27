@@ -2,7 +2,7 @@
   "name": "Vilnius",
   "country": "Lithuania",
   "alias": "Vilna",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "ride": "One ride: up to 30 minutes in the app, 60 with a contactless card, transfers included.",
   "where": "In the JUDU app, or with a contactless card on the validator. Drivers don't sell tickets.",
   "app": {
@@ -68,7 +68,7 @@
       "name": "Vilnius, bus",
       "price": 1.25,
       "note": "Routes 1, 2, 88 and 3G, with a contactless card.",
-      "url": "https://visitvilnius.lt/en/vilnius-airport-to-city-centre",
+      "url": "https://visitvilnius.lt/en/articles/vilnius-airport-to-city-centre",
       "watch": "https://judu.lt/en/for-public-transport-passengers/ticket-types-and-prices/",
       "go": "How to get there"
     },
@@ -76,7 +76,7 @@
       "name": "Vilnius, train",
       "price": 0.90,
       "note": "Central station in 7-8 minutes, few trains a day.",
-      "url": "https://visitvilnius.lt/en/vilnius-airport-to-city-centre",
+      "url": "https://visitvilnius.lt/en/articles/vilnius-airport-to-city-centre",
       "watch": "https://ltglink.lt/en/trip-planning/vilnius-airport",
       "go": "How to get there"
     }

@@ -2,9 +2,9 @@
   "name": "Vienna",
   "country": "Austria",
   "alias": "Wien",
-  "checked": "2026-12-23",
+  "checked": "2026-12-27",
   "ride": "One ride: up to 80 minutes in one direction, transfers included.",
-  "where": "Tickets in the WienMobil app cost less than paper ones. There are also ticket machines in the metro.",
+  "where": "Tickets in the WienMobil app cost less than paper ones. There are also ticket machines in the metro. In nine metro stations you can also buy a single ticket by tapping a contactless card on a Tap+Ride reader: it's a one-year trial.",
   "app": {
     "name": "WienMobil",
     "ios": 1107918142,
@@ -61,9 +61,9 @@
   "air": [
     {
       "name": "Schwechat, train",
-      "price": 5.50,
+      "price": [5.50, "2027-01-01", 5.70],
       "about": 1,
-      "note": "If you already have a Vienna pass, you pay only €2.30. Until October 2027 the S7 only runs as far as St. Marx: change there.",
+      "note": "If you already have a Vienna pass, you pay only €2.30, or €2.40 from 2027. Until October 2027 the S7 only runs as far as St. Marx: change there.",
       "url": "https://www.wien.info/en/travel-info/arrival-departure/airport-to-center/express-train-s7-345644",
       "watch": "https://www.wien.info/en/travel-info/arrival-departure/airport-to-center/express-train-s7-345644",
       "go": "How to get there"

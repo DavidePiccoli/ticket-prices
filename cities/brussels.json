@@ -2,7 +2,7 @@
   "name": "Brussels",
   "country": "Belgium",
   "alias": "Bruxelles Brussel",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "ride": "One ride: up to 60 minutes on metro, trams and buses, transfers included.",
   "where": "Your contactless card is all you need, at the gates and on board. Multi-ride tickets and passes are loaded onto a MOBIB card at the ticket machines.",
   "app": {
@@ -85,7 +85,7 @@
     {
       "name": "Zaventem",
       "price": 7.90,
-      "note": "Bus 12 to the European Quarter, with a contactless card. The paper ticket costs €8.40.",
+      "note": "Bus 12 from the airport to the European Quarter, with a contactless card. The paper ticket costs €8.40. To go to the airport, any STIB ticket is enough.",
       "url": "https://www.stib-mivb.be/travel/other-mobility-solutions/airport-line",
       "go": "Airport bus"
     }

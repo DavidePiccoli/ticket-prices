@@ -2,7 +2,7 @@
   "name": "Stockholm",
   "country": "Sweden",
   "alias": "Stoccolma",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "cur": "SEK",
   "ride": "One ride: up to 75 minutes, transfers included.",
   "where": "Your contactless card is all you need across the whole network. Day passes are sold in the SL app or at ticket machines, on a card that costs 50 kr.",
@@ -67,8 +67,8 @@
   "air": [
     {
       "name": "Arlanda",
-      "price": 200,
-      "note": "Commuter train: a 43 kr ticket plus a 157 kr supplement, which goes up on 7 January 2027.",
+      "price": [200, "2027-01-07", 205],
+      "note": "Commuter train: a 43 kr ticket plus a 157 kr supplement, which goes up to 162 kr on 7 January 2027.",
       "url": "https://sl.se/en/fares-and-tickets/visitor-tickets/travel-to-and-from-arlanda-airport",
       "go": "Arlanda tickets"
     }

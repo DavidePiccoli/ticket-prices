@@ -2,7 +2,7 @@
   "name": "Athens",
   "country": "Greece",
   "alias": "Athina Atene",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "ride": "One ride: up to 90 minutes on metro, buses and trams, transfers included.",
   "where": "Your contactless card is all you need, at the metro gates and on board. Other tickets are loaded onto a transport card at the metro ticket machines.",
   "app": {
@@ -60,7 +60,7 @@
       "name": "30-day pass",
       "price": 27,
       "span": 30,
-      "note": "Price from an official page that isn't recent: check it first.",
+      "note": "Unlimited travel, airport not included.",
       "url": "https://www.oasa.gr/en/tickets/prices-of-products/"
     }
   ],

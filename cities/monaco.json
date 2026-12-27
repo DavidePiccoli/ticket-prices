@@ -2,14 +2,14 @@
   "name": "Monaco",
   "country": "Principality of Monaco",
   "alias": "Monte Carlo Montecarlo",
-  "checked": "2026-12-23",
-  "ride": "One ride: a trip on CAM buses.",
+  "checked": "2026-12-27",
+  "ride": "One ride: a trip on CAM buses. With a single ticket, in the app or on paper, transfers within 30 minutes are included. With a contactless card you pay every time.",
   "where": "On board, your contactless card is all you need. The Monapass app has the 24-hour pass and the 10-ride ticket: you scan a QR code every time you board, so you need an internet connection.",
   "app": {
     "name": "Monapass",
     "ios": 1542802881,
     "android": "group.flowbird.monaco",
-    "web": "https://www.cam.mc/index.php/en/a-la-une-fr/monapass"
+    "web": "https://www.cam.mc/en/monapass"
   },
   "tap": {
     "price": 1.50,
@@ -18,7 +18,7 @@
     "month": 22,
     "url": "https://www.cam.mc/en/commuting",
     "watch": {"week": "https://www.cam.mc/en/regular%20routes", "month": "https://www.cam.mc/en/regular%20routes"},
-    "note": "Tap your card on the reader as you board. One card per person, and always the same one."
+    "note": "Tap your card on the reader as you board, always the same one. One card can pay for up to six people, €1.50 each."
   },
   "items": [
     {

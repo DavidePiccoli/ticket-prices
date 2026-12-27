@@ -2,7 +2,7 @@
   "name": "Oslo",
   "country": "Norway",
   "alias": "",
-  "checked": "2026-12-23",
+  "checked": "2026-12-27",
   "cur": "NOK",
   "ride": "One ride: up to 60 minutes in zone 1, transfers included.",
   "where": "In the Ruter app, or at kiosks with a Reisekort card. On trams and the metro you can't pay on board, or by tapping your bank card.",
@@ -48,12 +48,12 @@
       "name": "30-day pass, zone 1",
       "price": 495,
       "span": 30,
-      "note": "Reduced price since 1 November 2026, for a limited time.",
+      "note": "Reduced price from 1 November 2026 to the end of April 2027.",
       "url": "https://ruter.no/aktuelt/produkter/billigere-maanedskort-november",
       "watch": {"remind": 1}
     }
   ],
-  "doubt": "In Oslo, prices change on the third Sunday in January: in 2027, that's the 17th.",
+  "doubt": "In Oslo, prices usually change in January. The 2027 ones aren't out yet.",
   "air": [
     {
       "name": "Gardermoen, Vy train",

@@ -2,9 +2,9 @@
   "name": "Vaduz",
   "country": "Liechtenstein",
   "alias": "",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "cur": "CHF",
-  "ride": "One ride: a bus trip within one zone.",
+  "ride": "One ride: up to 30 minutes within one zone.",
   "where": "From the driver, or in the FAIRTIQ and SBB Mobile apps.",
   "app": {
     "name": "FAIRTIQ",
@@ -28,7 +28,7 @@
       "kind": "ticket",
       "name": "Single ride, whole country",
       "price": 5,
-      "note": "For three zones or more.",
+      "note": "For three zones or more, up to 2 hours.",
       "url": "https://liemobil.li/en/passes-tickets/"
     },
     {

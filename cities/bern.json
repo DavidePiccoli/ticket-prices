@@ -2,7 +2,7 @@
   "name": "Bern",
   "country": "Switzerland",
   "alias": "Berne Berna",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "cur": "CHF",
   "ride": "One ride: up to 60 minutes in zones 100 and 101, transfers included.",
   "where": "In the öV Plus app or at the ticket machines at every stop.",
@@ -33,7 +33,7 @@
       "name": "Day pass, zones 100/101",
       "price": 10.80,
       "span": 1,
-      "note": "Unlimited travel for one day. It costs the same as two single tickets.",
+      "note": "Unlimited travel until 5 am the next day. It costs the same as two single tickets.",
       "url": "https://www.mylibero.ch/de/tickets/tageskarte-bern"
     },
     {

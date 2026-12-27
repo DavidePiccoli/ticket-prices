@@ -2,10 +2,10 @@
   "name": "Bucharest",
   "country": "Romania",
   "alias": "Bucuresti Bucarest",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "cur": "RON",
   "ride": "One ride: up to 120 minutes on buses, trams and metro, transfers included.",
-  "where": "At the metro ticket machines and STB kiosks. On buses, trams and trolleybuses you can also tap your contactless card on the validator.",
+  "where": "At the metro ticket machines and STB kiosks. You can also tap your contactless card at the metro gates and on board buses, trams and trolleybuses.",
   "app": {
     "name": "Info Transport București",
     "ios": 1454773234,
@@ -42,6 +42,14 @@
       "url": "https://tpbi.ro/en/tickets-and-subscriptions-for-surface-transport/"
     },
     {
+      "id": "me",
+      "kind": "ticket",
+      "name": "Metro only",
+      "price": 5,
+      "note": "One trip on the metro. Buses, trams and trolleybuses not included.",
+      "url": "https://www.metrorex.ro/titluri-de-calatorie-tarife"
+    },
+    {
       "id": "h24",
       "kind": "day",
       "name": "Bus and metro, 24 hours",
@@ -69,7 +77,6 @@
       "url": "https://tpbi.ro/en/tickets-and-integrated-subscriptions/"
     }
   ],
-  "doubt": "Bucharest's metro fares went up in 2026, and higher figures are also going around for the combined ticket: 9 and 22 lei. Check at the ticket machine.",
   "air": [
     {
       "name": "Otopeni, bus 100",

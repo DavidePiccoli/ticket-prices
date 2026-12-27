@@ -2,7 +2,7 @@
   "name": "Bratislava",
   "country": "Slovakia",
   "alias": "",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "ride": "One ride: up to 30 minutes within the city, transfers included.",
   "where": "With a contactless card right on board: 30 minutes, 60 minutes or 24 hours. Or in the IDS BK app, at the same price.",
   "app": {
@@ -16,7 +16,7 @@
     "cap": 4.85,
     "url": "https://dpb.sk/sk/sprava/dpb-spustil-novinku-tapni-sa-inovovany-system-na-nakup-cestovnych-listkov-priamo-vo-vozidle",
     "watch": {"price": "https://www.idsbk.sk/en/ticket-prices/single-tickets/", "cap": "https://www.idsbk.sk/en/ticket-prices/day-tickets/"},
-    "note": "This is the 30-minute ticket, from the TAPni machine on board. The same machine also sells the 60-minute ticket and the 24-hour pass. With the same card you never pay more than the 24-hour pass."
+    "note": "This is the 30-minute ticket, from the TAPni machine on board. The same machine also sells the 60-minute ticket and the 24-hour pass. With the same card you never pay more than the 24-hour pass. It can also pay for other people."
   },
   "items": [
     {

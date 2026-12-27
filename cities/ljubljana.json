@@ -2,7 +2,7 @@
   "name": "Ljubljana",
   "country": "Slovenia",
   "alias": "Lubiana",
-  "checked": "2026-12-23",
+  "checked": "2026-12-27",
   "ride": "One ride: a bus trip. With Urbana, transfers within 90 minutes are included.",
   "where": "On the bus you can tap your contactless card, but you pay again every time you change. With Urbana, card or app, transfers are free for 90 minutes.",
   "app": {
@@ -52,7 +52,8 @@
       "name": "Monthly pass, zone 1",
       "price": 37,
       "span": 30,
-      "note": "You can lend it to other people.",
+      "personal": 1,
+      "note": "It's personal: the one you can lend to other people costs €42.50.",
       "url": "https://www.lpp.si/en/public-transport/price-list/",
       "watch": {"link": "PRICE LIST OF TICKETS"}
     }

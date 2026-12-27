@@ -2,7 +2,7 @@
   "name": "Pristina",
   "country": "Kosovo",
   "alias": "Prishtina Pristine",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "ride": "One ride: a bus trip.",
   "where": "Cheaper in the Trafiku Urban app. Otherwise there's the paper ticket, sold on board.",
   "app": {
@@ -27,7 +27,7 @@
       "name": "1-day pass",
       "price": 1,
       "span": 1,
-      "note": "The paper version costs €1.20.",
+      "note": "Until midnight. The paper version costs €1.20.",
       "url": "https://trafikurban-pr.com/2022/cmimet/"
     },
     {

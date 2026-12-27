@@ -2,7 +2,7 @@
   "name": "Milan",
   "country": "Italy",
   "alias": "Milano",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "ride": "One ride: up to 90 minutes, transfers included.",
   "where": "With a contactless card there's nothing to buy. Other tickets are sold in the ATM app, at ticket machines and at newsstands.",
   "app": {
@@ -15,7 +15,7 @@
     "price": 2.20,
     "cap": 7.60,
     "per": "in 24 hours",
-    "url": "https://www.atm.it/en/ViaggiaConNoi/pagamenti_servizi_digitali/Pages/contactless_cards_metro.aspx",
+    "url": "https://www.atm.it/en/ViaggiaConNoi/Biglietti/Pages/contactless_cards_metro.aspx",
     "note": "Tap your card or phone on the reader, and on the metro when you leave too. One card per person, and always the same one. Not valid on S lines."
   },
   "items": [
@@ -99,7 +99,7 @@
       "name": "Malpensa",
       "price": 15,
       "note": "Malpensa Express from Milan. ATM tickets aren't valid: it has its own ticket.",
-      "url": "https://www.malpensaexpress.it/en/biglietti/modalita-di-acquisto/acquista-online/",
+      "url": "https://www.malpensaexpress.it/en/tickets/purchase-method/online-purchasing/",
       "watch": "https://www.malpensaexpress.it/en/tickets/travel-documents/prices/",
       "go": "Buy on Malpensa Express"
     }

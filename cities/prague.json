@@ -2,7 +2,7 @@
   "name": "Prague",
   "country": "Czech Republic",
   "alias": "Praha Czechia Praga",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "cur": "CZK",
   "ride": "One ride: up to 30 minutes, transfers included.",
   "where": "In the PID Lítačka app you pay a few koruna less. With a contactless card you can buy tickets from the machines on board and in the metro.",
@@ -63,7 +63,7 @@
     {
       "name": "Václav Havel",
       "price": 46,
-      "note": "Trolleybus 59, or buses 100 and 119, to the metro: the 90-minute ticket gets you to the centre.",
+      "note": "Trolleybus 59, or buses 100 and 191, to the metro: the 90-minute ticket gets you to the centre.",
       "url": "https://pid.cz/en/tickets-and-fare/",
       "go": "Official tickets"
     }

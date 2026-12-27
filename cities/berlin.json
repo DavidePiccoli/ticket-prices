@@ -2,7 +2,7 @@
   "name": "Berlin",
   "country": "Germany",
   "alias": "Berlino",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "ride": "One ride: up to 2 hours in one direction in zones A and B, transfers included.",
   "where": "In the BVG Tickets app or at ticket machines. Paper tickets must be stamped before you set off; bank cards don't work on the validators.",
   "app": {
@@ -76,7 +76,7 @@
       "name": "Monthly pass AB",
       "price": [113, "2027-01-01", 117.20],
       "span": 30,
-      "note": "One month from any day you like, transferable.",
+      "note": "One month from any day you like. You can lend it to other people, unless it's on your phone.",
       "url": "https://www.vbb.de/en/tickets/monthly-tickets/vbb-umweltkarte/"
     }
   ],

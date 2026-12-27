@@ -2,10 +2,10 @@
   "name": "Chișinău",
   "country": "Moldova",
   "alias": "Kishinev",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "cur": "MDL",
   "ride": "One ride: a trip on one vehicle only.",
-  "where": "You pay the conductor on board, almost always in cash. Contactless cards only work on trolleybuses 22, 23, 24 and 30 and on some buses.",
+  "where": "You pay the conductor on board, almost always in cash. Contactless cards only work on trolleybuses 22, 23, 24 and 30 and on buses 2 and 5.",
   "items": [
     {
       "id": "s",

@@ -2,7 +2,7 @@
   "name": "Kyiv",
   "country": "Ukraine",
   "alias": "Kiev",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "cur": "UAH",
   "free": {
     "until": "2027-04-15",
@@ -19,7 +19,7 @@
   },
   "tap": {
     "price": 30,
-    "url": "https://kyivcity.gov.ua/dorohy_transport_ta_parkovky/miskyi_transport/skilki_koshtuye_kvitokprozniy_ta_de_yogo_kupiti/",
+    "url": "https://kyivcity.gov.ua/for_foreigners/kyiv_transport/public_transport_fares/",
     "note": "At the metro gate or on board, one ride at a time."
   },
   "items": [
@@ -30,7 +30,7 @@
       "price": 30,
       "rides": 1,
       "note": "QR code in the app, or the Kyiv Smart Card.",
-      "url": "https://kyivcity.gov.ua/dorohy_transport_ta_parkovky/miskyi_transport/skilki_koshtuye_kvitokprozniy_ta_de_yogo_kupiti/"
+      "url": "https://kyivcity.gov.ua/for_foreigners/kyiv_transport/public_transport_fares/"
     },
     {
       "id": "q90",

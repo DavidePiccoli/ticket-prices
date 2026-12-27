@@ -2,9 +2,9 @@
   "name": "Andorra la Vella",
   "country": "Andorra",
   "alias": "",
-  "checked": "2026-12-26",
-  "ride": "One ride: a bus trip within one zone.",
-  "where": "Buy your ticket on board or in the FEDA Mou-te app. Card payment on all buses has also been announced, starting in November 2026.",
+  "checked": "2026-12-27",
+  "ride": "One ride: up to 60 minutes within one zone, transfers in the same direction included.",
+  "where": "Buy your ticket on board or in the FEDA Mou-te app. You can't pay with a contactless card yet: it's planned for the winter of 2026-27.",
   "app": {
     "name": "FEDA Mou-te",
     "ios": 1473798601,
@@ -26,7 +26,7 @@
       "kind": "ticket",
       "name": "Single ride, 2 zones",
       "price": 3.45,
-      "note": "For the nearest valleys.",
+      "note": "For the nearest valleys, up to 70 minutes.",
       "url": "https://bus.ad/tarifes/"
     },
     {
@@ -34,15 +34,17 @@
       "kind": "ticket",
       "name": "Single ride, 3 zones",
       "price": 4.80,
-      "note": "For going as far as the country's borders.",
+      "note": "For going as far as the country's borders, up to 90 minutes.",
       "url": "https://bus.ad/tarifes/"
     },
     {
       "id": "m",
       "kind": "pass",
-      "name": "Monthly pass for residents",
+      "name": "30-day pass, all zones",
       "price": 30,
-      "note": "Only for people who live in Andorra.",
+      "span": 30,
+      "personal": 1,
+      "note": "Unlimited travel. Only you can use it, and you need an ID. People who live in Andorra have a free one.",
       "url": "https://bus.ad/tarifes/",
       "watch": {"text": ["T-Mensual: 30"]}
     }

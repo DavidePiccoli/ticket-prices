@@ -2,7 +2,7 @@
   "name": "Rotterdam",
   "country": "Netherlands",
   "alias": "The Netherlands Holland",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "ride": "One ride: about 5 km. With a card you pay by the kilometre.",
   "where": "Your contactless card is all you need: tap it when you get on and when you get off. Timed tickets are sold in the RET app or at ticket machines.",
   "app": {
@@ -12,11 +12,11 @@
     "web": "https://www.ret.nl/en/webshop.html"
   },
   "tap": {
-    "price": 2.05,
+    "price": [2.05, "2027-01-01", 2.14],
     "about": 1,
     "url": "https://www.ret.nl/en/home/travel-products/fares.html",
-    "watch": {"text": ["Basic fare € 1,16", "Rotterdam metropolitan area € 0,18"]},
-    "note": "Always use the same card, tapping on and off. You pay €1.16 plus €0.178 per kilometre: the price here is for 5 km."
+    "watch": {"text": ["Basic fare € 1,16 | Basic fare € 1,21", "Rotterdam metropolitan area € 0,18 | Rotterdam metropolitan area € 0,19"]},
+    "note": "Always use the same card, tapping on and off. You pay €1.16 plus €0.178 per kilometre, and from 2027 €1.21 plus €0.186: the price here is for 5 km."
   },
   "items": [
     {
@@ -53,11 +53,11 @@
   "air": [
     {
       "name": "Rotterdam The Hague",
-      "price": 2.40,
+      "price": [2.40, "2027-01-01", 2.51],
       "about": 1,
       "note": "Bus 33 to the centre, with a contactless card. You pay by the kilometre: the price here is for 7 km.",
       "url": "https://www.ret.nl/en/home/travel-products/fares.html",
-      "watch": {"text": ["Basic fare € 1,16", "Rotterdam metropolitan area € 0,18"]},
+      "watch": {"text": ["Basic fare € 1,16 | Basic fare € 1,21", "Rotterdam metropolitan area € 0,18 | Rotterdam metropolitan area € 0,19"]},
       "go": "RET fares"
     }
   ]

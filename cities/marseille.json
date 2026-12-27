@@ -2,7 +2,7 @@
   "name": "Marseille",
   "country": "France",
   "alias": "Marseilles Marsiglia",
-  "checked": "2026-12-23",
+  "checked": "2026-12-27",
   "ride": "One ride: up to 59 minutes on metro, trams and buses, transfers included.",
   "where": "Tap your contactless card at the gates and on board. Multi-trip tickets and passes are sold at the metro ticket machines.",
   "app": {
@@ -17,7 +17,7 @@
     "price": 2,
     "url": "https://www.rtm.fr/tarifs",
     "watch": "https://api.rtm.fr/documents/tarifs/rtm_grille_tarifaire.pdf",
-    "note": "Tap the same card every time you change, too."
+    "note": "Tap the same card every time you change, too. One card can pay for up to five people."
   },
   "items": [
     {
@@ -58,7 +58,7 @@
     {
       "name": "Marseille Provence",
       "price": 15,
-      "note": "Direct shuttle to Saint-Charles station. A return ticket costs €26.",
+      "note": "Direct shuttle to Saint-Charles station. A return ticket costs €25.",
       "url": "https://www.lametropolemobilite.fr/achat-tarifs/",
       "watch": {"url": "https://www.rtm.fr/actualites/validation-par-carte-bancaire", "remind": 1},
       "go": "Official fares"

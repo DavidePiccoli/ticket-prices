@@ -2,7 +2,7 @@
   "name": "Sofia",
   "country": "Bulgaria",
   "alias": "",
-  "checked": "2026-12-23",
+  "checked": "2026-12-27",
   "ride": "One ride: up to 30 minutes, transfers included.",
   "where": "Your contactless card is all you need, in the metro and on board. Once you've spent the price of a day pass, you pay nothing more.",
   "app": {
@@ -41,7 +41,7 @@
       "name": "24-hour pass",
       "price": 3,
       "span": 1,
-      "note": "From first validation.",
+      "note": "From the moment you buy it.",
       "url": "https://www.sofiatraffic.bg/en/info-center/24-hour-pass"
     },
     {
@@ -50,7 +50,7 @@
       "name": "72-hour pass",
       "price": 7.60,
       "span": 3,
-      "note": "From first validation.",
+      "note": "From the moment you buy it.",
       "url": "https://www.sofiatraffic.bg/en/info-center/72-hour-card"
     },
     {

@@ -2,7 +2,7 @@
   "name": "Valletta",
   "country": "Malta",
   "alias": "La Valletta",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "ride": "One ride: up to 2 hours anywhere on the island, transfers included.",
   "where": "You pay on board, in cash or with a contactless card. Multi-day cards are sold in the Tallinja app.",
   "app": {
@@ -23,7 +23,7 @@
       "name": "12-ride ticket",
       "price": 19,
       "rides": 12,
-      "note": "Twelve daytime rides, which several people can share.",
+      "note": "Twelve daytime rides within 6 months, which several people can share. On night buses and Airport Direct each ride counts as two.",
       "url": "https://www.publictransport.com.mt/fares-and-tickets/"
     },
     {
@@ -65,7 +65,7 @@
     {
       "name": "TD direct routes",
       "price": 3,
-      "note": "Fewer stops, to the hotel areas.",
+      "note": "Fewer stops, to the hotel areas. Route TD1 costs €3.50.",
       "url": "https://www.publictransport.com.mt/fares-and-tickets/",
       "go": "Tickets and cards"
     }
