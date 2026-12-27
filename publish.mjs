@@ -6,7 +6,7 @@ import {pathToFileURL} from 'node:url';
 import {isDeepStrictEqual} from 'node:util';
 import {prices,target,validate} from './validate.mjs';
 
-// ---------------------------------------------------------------- the list for people
+// ---------------------------------------------------------------- the list for people: every price and every rule, with the page where they can be checked
 const day=s=>new Date(s).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
 const money=(n,cur='EUR')=>n?n.toLocaleString('en-GB',{style:'currency',currency:cur,minimumFractionDigits:Number.isInteger(n)?0:2}).replace('\u00a0',' '):'free';
 export const howMuch=(x,cur)=>(x.about?'about ':'')+(Array.isArray(x.price)?`${money(x.price[0],cur)}, from ${day(x.price[1])} ${money(x.price[2],cur)}`:money(x.price,cur));
@@ -24,24 +24,38 @@ function followed(x,memory){
   return'No: '+{absent:words?`the words ${words} aren’t on ${page}`:`that amount isn’t on ${page}`,about:'it’s approximate, or free: there’s no amount to look for',forbidden:`the website asks programs not to read ${page}`,
     refused:'the website turns programs away',unreachable:`${page} doesn’t open for the program`,gone:`${page} no longer exists`}[memory.why];
 }
-export function list({cities},repo,state={prices:{}}){
-  const all=cities.flatMap(c=>prices(c).map(x=>followed(x,state.prices[`${c.id}/${x.key}`]))), ok=all.filter(s=>s.startsWith('✓')).length;
-  return`# Prices
+export function list({cities},repo,state={}){
+  const rows=cities.map(c=>prices(c).map(x=>{
+    const seen=x.numbers.map(n=>({...n,...state.rules?.[`${c.id}/${n.key}`]})).filter(n=>n.labels); // the numbers in its rule that the daily check has found
+    return{x,price:followed(x,state.prices?.[`${c.id}/${x.key}`]),there:seen.filter(n=>!n.since),missing:seen.filter(n=>n.since)};
+  })), all=rows.flat(), total=l=>l.flat().length;
+  const count=(n,one,of)=>`${n} ${one}${n===1?'':'s'} out of ${of}`, sentence=([text,url,label])=>text+(url?' '+link(label,url):'');
+  return`# Prices and rules
 
-This page is written again at every edit. To correct a price, tap **edit** next to the city.
+${state.checked?`**Last automatic check: ${day(state.checked)}.** There’s one every day, sometimes a few hours late. If this date is more than two days old, it has stopped`:'**The automatic check hasn’t run yet.** To start it'}: open [Check prices](https://github.com/${repo}/actions/workflows/watch.yml) and tap **Run workflow**.
 
-✓ means that a program looks at that price again every day and lets you know if it changes: ${ok} ${ok===1?'price':'prices'} out of ${all.length}. “In part” means that it does, but on a page that may be out of date: every three months it also asks you to have a look. Only a person can check the others.
+Tap a price to open its official page. To correct a price or a rule, tap **edit** next to the city: the app has it within about ten minutes. This page is written again at every edit.
+
+In the last column:
+
+- **✓** means that a program looks at that price every day, and lets you know if it changes: ${count(all.filter(r=>r.price.startsWith('✓')).length,'price',all.length)}.
+- **✓ rule** means that it does the same with a number written in the rule, like 100 minutes or €3: ${count(total(all.map(r=>r.there)),'number',total(all.map(r=>r.x.numbers)))}.
+- **In part** means that the price is on a page that may be out of date: every three months the program also asks you to have a look.
+
+Only a person can check the rest: the prices without a ✓, and the words of the rules, like transfers, the airport and who can buy a ticket.
 
 ${cities.map(c=>`[${c.name}](#${anchor(c.name)})`).join(' · ')}
 
-${cities.map(c=>`## ${c.name}
-
-Last checked: ${day(c.checked)} · [edit](https://github.com/${repo}/edit/main/cities/${c.id}.json)
-${c.free?`\nFree: ${c.free.note} ${link('open',c.free.url)}\n`:''}
-| Ticket | Price in the app | Official page | Checked every day |
-|:--|:--|:--|:--|
-${prices(c).map(x=>`| ${cell(x.name)} | ${howMuch(x,c.cur)} | ${link('open',x.url)} | ${followed(x,state.prices[`${c.id}/${x.key}`])} |`).join('\n')}
-${c.doubt?`\nTo verify: ${c.doubt}\n`:''}`).join('\n')}`;
+${cities.map((c,i)=>[`## ${c.name}`,
+    `Last checked: ${day(c.checked)} · [edit](https://github.com/${repo}/edit/main/cities/${c.id}.json)`,
+    c.free&&`Free: ${sentence([c.free.note,c.free.url,'open'])}`,
+    c.ride,`Where to buy: ${c.where}`,
+    ['| Ticket and rule | Price | Checked every day |','|:--|:--|:--|',
+      ...rows[i].map(({x,price,there,missing})=>`| **${cell(x.name)}**${x.rule?`<br>${cell(x.rule)}`:''} | ${link(howMuch(x,c.cur),x.url)} | ${[price,
+        ...there.length?[`✓ rule: ${there.map(n=>n.says).join(', ')}`]:[],...missing.map(n=>`To check: ${n.says} missing since ${day(n.since)}`)].join('<br>')} |`)].join('\n'),
+    ...[c.more,c.tip].filter(Boolean).map(v=>`Also in the app: ${sentence(v)}`),
+    c.doubt&&`To verify: ${c.doubt}`].filter(Boolean).join('\n\n')).join('\n\n')}
+`;
 }
 
 // ---------------------------------------------------------------- publishing

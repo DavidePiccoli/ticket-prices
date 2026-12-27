@@ -69,11 +69,17 @@ function read(text,say){
 
 // ---------------------------------------------------------------- the check
 const amounts=p=>Array.isArray(p)?[p[0],p[2]]:[p];
-// every price of a city with a name for the messages and a key that stays the same from one version to the next
+// The numbers in a rule: how long a ticket lasts and the amounts, like “90 minutes” or “€1.80”. They are what a program can look for by itself.
+export const numbersIn=text=>[...new Map([
+  ...[...text.matchAll(/(?<![\d.,])(\d+)(?:[ -](minute|hour|day|week|month)s?|h)(?!\p{L})/gu)].map(([,n,unit='hour'])=>({says:`${n} ${unit}${n==='1'?'':'s'}`,n:+n,unit})),
+  ...[...text.matchAll(/(?<![\d.,])(?:[€£](\d+(?:,\d{3})*(?:\.\d\d?)?)(?!\.?\d)|(\d+(?:,\d{3})*(?:\.\d\d?)?) (?:kr|Ft|Kč|lei|den|KM)(?!\p{L}))/gu)].map(([says,a,b])=>({says,n:+(a??b).replaceAll(',','')}))].map(x=>[x.says,x])).values()];
+const HOURS={hour:1,day:24,week:168,month:720};
+// every price of a city, with its rule, a name for the messages and a key that stays the same from one version to the next
 export const prices=c=>[
-  ...CARD.filter(k=>c.tap?.[k]!==undefined).map(k=>({key:'tap.'+k,name:(c.tap.name||'Contactless card')+{price:'',cap:', daily cap',week:', weekly cap',month:', monthly cap'}[k],price:c.tap[k],url:c.tap.url,about:k==='price'&&c.tap.about,watch:perPrice(c.tap.watch)?c.tap.watch[k]:c.tap.watch})),
-  ...(c.items||[]).map(x=>({...x,key:x.id})),
-  ...(c.air||[]).map(x=>({...x,key:'air.'+x.name}))].map(({key,name,price,url,about,watch})=>({key,name,price,url,about,watch}));
+  ...CARD.filter(k=>c.tap?.[k]!==undefined).map(k=>({key:'tap.'+k,name:(c.tap.name||'Contactless card')+{price:'',cap:', daily cap',week:', weekly cap',month:', monthly cap'}[k],price:c.tap[k],rule:k==='price'?c.tap.note:undefined,url:c.tap.url,about:k==='price'&&c.tap.about,watch:perPrice(c.tap.watch)?c.tap.watch[k]:c.tap.watch})),
+  ...(c.items||[]).map(x=>({...x,key:x.id,rule:x.note})),
+  ...(c.air||[]).map(x=>({...x,key:'air.'+x.name,rule:x.note}))].map(({key,name,price,rule,rides,url,about,watch})=>({key,name,price,rule,url,about,watch,
+    numbers:numbersIn([name,rule,(rides||key==='tap.price')&&c.ride].filter(Boolean).join('\n')).map(n=>({key:`${key}/${n.says}`,...n}))}));
 
 // where the daily check reads a price, and what it looks for there: its amount, or some words. "remind": that page may stay old, so a person has to look too
 export const target=x=>typeof x.watch==='object'?{url:x.url,link:'',...x.watch}:{url:x.watch??x.url,link:''};
@@ -97,6 +103,11 @@ export function validate({cities,rates,updated,previous=null,confirmed=()=>false
     }
     if(errors.length>here)return null;
     const seen=new Set;for(const x of c.items){if(seen.has(x.id))say(`${name}: the ticket with id "${x.id}" is there twice`);seen.add(x.id)}
+    for(const x of c.items){ // the app counts with these two, not with the words
+      const rides=x.name.match(/(\d+)[ -](?:ride|trip)/)?.[1], time=numbersIn(x.name).find(n=>n.unit in HOURS);
+      if(rides&&x.rides&&+rides!==x.rides)say(`${name}, “${x.name}”: the name says ${rides} rides, but "rides" is ${x.rides}`);
+      if(time&&typeof x.span==='number'&&time.n*HOURS[time.unit]!==x.span*24)say(`${name}, “${x.name}”: the name says ${time.says}, but "span" is ${x.span}`);
+    }
     if(!c.tap&&!c.items.some(x=>x.rides===1)&&!(c.free&&!c.free.until))say(`${name}: it needs at least a single ticket ("rides": 1), the card ("tap") or free transport ("free"), otherwise the app doesn’t know what to recommend`);
     if(c.cur&&!CURRENCIES.includes(c.cur))say(`${name}: the app doesn’t know how to write the currency "${c.cur}"`);
     else if(c.cur&&money&&!money.values?.[c.cur])say(`${name}: the currency "${c.cur}" has no exchange rate in rates.json`);

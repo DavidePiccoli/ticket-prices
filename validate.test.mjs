@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {prices,validate} from './validate.mjs';
+import {numbersIn,prices,validate} from './validate.mjs';
 
 const ROME={name:'Rome',country:'Italy',alias:'Roma',checked:'2026-12-23',where:'At ticket machines.',items:[
   {id:'bit',kind:'ticket',name:'BIT',price:1.5,rides:1,note:'100 minutes.',url:'https://www.atac.roma.it/bit'},
@@ -131,4 +131,28 @@ test('the card can have a page for each of its prices',()=>{
   assert.deepEqual(pages('https://a.it/fares'),['https://a.it/fares','https://a.it/fares']);
   assert.deepEqual(pages({cap:{url:'https://a.it/caps',link:'PDF'}}),[undefined,{url:'https://a.it/caps',link:'PDF'}]);
   refused(card({cap:'a.it'}),/tap.*"watch".*https/);refused(card({cap:'https://a.it/caps',day:'https://a.it'}),/"day"/);
+});
+
+// ---------------------------------------------------------------- the rules
+test('in a rule, a program can recognise how long a ticket lasts and the amounts',()=>{
+  const says=t=>numbersIn(t).map(x=>x.says);
+  assert.deepEqual(says('100 minutes from first validation. Unlimited buses and trams, metro once only.'),['100 minutes']);
+  assert.deepEqual(says('Roma 24h, 90-minute ticket, 1-day pass, 7 days, 1-week pass, 12 months'),['24 hours','90 minutes','1 day','7 days','1 week','12 months']);
+  assert.deepEqual(says('24-hour pass. Unlimited travel for 24 hours.'),['24 hours'],'once is enough');
+  assert.deepEqual(says('It costs from €1.50 to €2, depending on the stations. From the driver: £5.55, 700 Ft, 39 Kč, 14 lei, 20 kr, 8 KM.'),['€1.50','€2','£5.55','700 Ft','39 Kč','14 lei','20 kr','8 KM']);
+  assert.deepEqual(says('Zones 1-4, line 10, 10 trips, under 27, 5 km, 1 November 2026, until 6 am, €0.178 per kilometre, “30+”.'),[]);
+  assert.deepEqual(numbersIn('With all routes it costs 1,600 den.'),[{says:'1,600 den',n:1600}]);
+  assert.deepEqual(numbersIn('90-minute ticket'),[{says:'90 minutes',n:90,unit:'minute'}]);
+});
+test('every price has its rule with it, and for a ride what counts as one ride is a rule too',()=>{
+  const{data}=edited(c=>{c.ride='One ride: up to 100 minutes, transfers included.';c.tap={price:1.5,cap:8.5,note:'Every time you change too.',url:'https://a.it/tap'};c.air=[{name:'Ciampino',price:1.5,note:'From the driver it costs €2.',url:'https://a.it/air',go:'Stops'}]});
+  const all=prices(data.cities[0]).map(x=>[x.key,x.rule,x.numbers.map(n=>n.key)]);
+  assert.deepEqual(all,[['tap.price','Every time you change too.',['tap.price/100 minutes']],['tap.cap',undefined,[]],['bit','100 minutes.',['bit/100 minutes']],['r24','24 hours.',['r24/24 hours']],['air.Ciampino','From the driver it costs €2.',['air.Ciampino/€2']]]);
+});
+test('the app counts with "rides" and "span": they have to say the same as the name of the ticket',()=>{
+  refused(edited(c=>{c.items[1].name='Roma 48h'}),/Roma 48h.*48 hours.*"span" is 1/);
+  refused(edited(c=>{c.items[1].name='7-day pass'}),/7 days.*"span" is 1/);
+  refused(edited(c=>{Object.assign(c.items[1],{name:'12-trip ticket',rides:10});delete c.items[1].span}),/12-trip ticket.*12 rides.*"rides" is 10/);
+  for(const[name,span]of[['1-week pass',7],['1-month pass',30],['72-hour pass',3],['Monthly pass','month'],['4-ride day pass',1]])assert.deepEqual(edited(c=>{Object.assign(c.items[1],{name,span})}).errors,[],name);
+  assert.deepEqual(edited(c=>{Object.assign(c.items[1],{name:'First class, 2 hours'});delete c.items[1].span}).errors,[],'a ticket the app doesn’t count with');
 });

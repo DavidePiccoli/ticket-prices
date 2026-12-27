@@ -72,54 +72,75 @@ test('the list: every city with its date, the link to edit it, and each price wi
   assert.ok(t.indexOf('## London')<t.indexOf('## Rome')&&t.indexOf('## Rome')<t.indexOf('## San Marino'),t);
   assert.match(t,/\[London\]\(#london\) · \[Rome\]\(#rome\) · \[San Marino\]\(#san-marino\)/,'an index, because on a phone it’s a long page');
   assert.match(t,/## Rome\n\nLast checked: 23 December 2026 · \[edit\]\(https:\/\/github\.com\/who\/prices\/edit\/main\/cities\/rome\.json\)/);
-  assert.match(t,/\| BIT \| €1\.50 \| \[open\]\(https:\/\/www\.atac\.roma\.it\/bit\) \|/);
-  assert.match(t,/\| Contactless card \| about €1\.50 \| \[open\]\(https:\/\/www\.atac\.roma\.it\/tap%281%29\) \|/);
-  assert.match(t,/\| Contactless card, daily cap \| €8\.50 \|/);
+  assert.match(t,/\| \*\*BIT\*\*<br>100 minutes\. \| \[€1\.50\]\(https:\/\/www\.atac\.roma\.it\/bit\) \|/,'the price is the link to its page: on a phone there’s no room for another column');
+  assert.match(t,/\| \*\*Contactless card\*\*<br>Tap\. \| \[about €1\.50\]\(https:\/\/www\.atac\.roma\.it\/tap%281%29\) \|/);
+  assert.match(t,/\| \*\*Contactless card, daily cap\*\* \| \[€8\.50\]\(https:\/\/www\.atac\.roma\.it\/tap%281%29\) \|/);
   assert.match(t,/To verify: It usually changes in March\./);
 });
 test('where public transport is free, the list says so and has the page to check',()=>{
   const free={until:'2027-04-15',note:'Buses are free until 15 April 2027.',url:'https://www.example.com/free(1)'};
   const t=list(published({rome:city('Rome',{free}),milan:city('Milan')}),'who/prices'), [milan,rome]=t.split(/^## /m).slice(1);
-  assert.match(rome,/Last checked: .*\n\nFree: Buses are free until 15 April 2027\. \[open\]\(https:\/\/www\.example\.com\/free%281%29\)\n\n\| Ticket/);
+  assert.match(rome,/Last checked: .*\n\nFree: Buses are free until 15 April 2027\. \[open\]\(https:\/\/www\.example\.com\/free%281%29\)\n\n/);
   assert.doesNotMatch(milan,/Free:/);
 });
 test('the list says which prices the daily check follows, and why it can’t follow the others',()=>{
   const data=published({rome:city('Rome')}), rows=prices=>list(data,'who/prices',{prices,pages:{}});
   const t=rows({'rome/bit':{labels:['BIT €']},'rome/r24':{why:'refused'}});
-  assert.match(t,/\| BIT \|.*\| ✓ \|/);assert.match(t,/\| Roma 24h \|.*\| No: the website turns programs away \|/);assert.match(t,/1 price out of 2/);
+  assert.match(t,/\| \*\*BIT\*\*.*\| ✓ \|/);assert.match(t,/\| \*\*Roma 24h\*\*.*\| No: the website turns programs away \|/);assert.match(t,/1 price out of 2/);
   for(const[why,says]of[['absent',/that amount isn’t on the page/],['about',/approximate/],['forbidden',/asks programs not to read/],['unreachable',/doesn’t open/],['gone',/no longer exists/]])assert.match(rows({'rome/r24':{why}}),says);
-  assert.match(rows({'rome/bit':{labels:[],since:'2027-01-02'}}),/\| BIT \|.*\| To check: missing since 2 January 2027 \|/);
-  assert.match(rows({}),/\| BIT \|.*\| Not yet \|/,'the check hasn’t run yet');
+  assert.match(rows({'rome/bit':{labels:[],since:'2027-01-02'}}),/\| \*\*BIT\*\*.*\| To check: missing since 2 January 2027 \|/);
+  assert.match(rows({}),/\| \*\*BIT\*\*.*\| Not yet \|/,'the check hasn’t run yet');
   assert.match(list(data,'who/prices'),/0 prices out of 2/);
 });
 test('if the check reads another page, the list has that link too',()=>{
   const c=city('Rome');c.items[0].watch='https://www.trenitalia.com/lazio';c.items[1].watch={url:'https://www.trenitalia.com/lazio',text:['8.50']};
   const t=list(published({rome:c}),'who/prices',{prices:{'rome/bit':{labels:['x']},'rome/r24':{why:'absent'}},pages:{}});
-  assert.match(t,/\| BIT \|.*\| ✓ \[here\]\(https:\/\/www\.trenitalia\.com\/lazio\) \|/);
-  assert.match(t,/\| Roma 24h \|.*\| No: the words “8\.50” aren’t on \[this page\]\(https:\/\/www\.trenitalia\.com\/lazio\) \|/);
+  assert.match(t,/\| \*\*BIT\*\*.*\| ✓ \[here\]\(https:\/\/www\.trenitalia\.com\/lazio\) \|/);
+  assert.match(t,/\| \*\*Roma 24h\*\*.*\| No: the words “8\.50” aren’t on \[this page\]\(https:\/\/www\.trenitalia\.com\/lazio\) \|/);
 });
 test('where the check looks for some words instead of the price, the list says which ones',()=>{
   const c=city('Rome');c.items[0].watch={text:['Base rate € 1,21','a|b']};c.items[1].watch={url:'https://www.trenitalia.com/single',text:['Adult €1.50']};
   const rows=c=>list(published({rome:c}),'who/prices',{prices:{'rome/bit':{labels:[]},'rome/r24':{labels:[]}},pages:{}}), t=rows(c);
-  assert.match(t,/\| BIT \|.*\| ✓ the page still says “Base rate € 1,21”, “a\\\|b” \|/);
-  assert.match(t,/\| Roma 24h \|.*\| ✓ \[this page\]\(https:\/\/www\.trenitalia\.com\/single\) still says “Adult €1\.50” \|/);
+  assert.match(t,/\| \*\*BIT\*\*.*\| ✓ the page still says “Base rate € 1,21”, “a\\\|b” \|/);
+  assert.match(t,/\| \*\*Roma 24h\*\*.*\| ✓ \[this page\]\(https:\/\/www\.trenitalia\.com\/single\) still says “Adult €1\.50” \|/);
   assert.match(t,/2 prices out of 2/);
   c.items[0].watch.text=['Adult €4 | Adult €3'];
-  assert.match(rows(c),/\| BIT \|.*\| ✓ the page still says “Adult €4” or “Adult €3” \|/);
+  assert.match(rows(c),/\| \*\*BIT\*\*.*\| ✓ the page still says “Adult €4” or “Adult €3” \|/);
   c.items[0].watch.remind=c.items[1].watch.remind=1;
-  assert.match(rows(c),/\| Roma 24h \|.*\| In part: \[this page\]\(https:\/\/www\.trenitalia\.com\/single\) still says “Adult €1\.50”, but it may be out of date \|/);
+  assert.match(rows(c),/\| \*\*Roma 24h\*\*.*\| In part: \[this page\]\(https:\/\/www\.trenitalia\.com\/single\) still says “Adult €1\.50”, but it may be out of date \|/);
 });
 test('a price watched on a page that may stay old isn’t counted among the sure ones',()=>{
   const c=city('Rome');c.items[0].watch={url:'https://www.trenitalia.com/news',remind:1};c.items[1].watch={remind:1};
   const rows=(a,b)=>list(published({rome:c}),'who/prices',{prices:{'rome/bit':a,'rome/r24':b},pages:{}}), t=rows({labels:['x']},{labels:['x']});
   assert.match(t,/0 prices out of 2/);assert.match(t,/In part.*every three months/);
-  assert.match(t,/\| BIT \|.*\| In part: it’s still on \[this page\]\(https:\/\/www\.trenitalia\.com\/news\), which may be out of date \|/);
-  assert.match(t,/\| Roma 24h \|.*\| In part: it’s still on the page, which may be out of date \|/);
-  assert.match(rows({labels:['x'],since:'2027-01-02'},{why:'absent'}),/\| BIT \|.*\| To check: missing since 2 January 2027 \|\n\| Roma 24h \|.*\| No: that amount isn’t on the page \|/);
+  assert.match(t,/\| \*\*BIT\*\*.*\| In part: it’s still on \[this page\]\(https:\/\/www\.trenitalia\.com\/news\), which may be out of date \|/);
+  assert.match(t,/\| \*\*Roma 24h\*\*.*\| In part: it’s still on the page, which may be out of date \|/);
+  assert.match(rows({labels:['x'],since:'2027-01-02'},{why:'absent'}),/\| \*\*BIT\*\*.*\| To check: missing since 2 January 2027 \|\n\| \*\*Roma 24h\*\*.*\| No: that amount isn’t on the page \|/);
+});
+test('at the top of the list there’s the day of the last automatic check',()=>{
+  const data=published({rome:city('Rome')}), top=state=>list(data,'who/prices',state).split('\n\n').slice(0,2).join('\n');
+  assert.match(top({checked:'2026-12-27',prices:{}}),/^# Prices and rules\n\*\*Last automatic check: 27 December 2026\.\*\*.*\[Check prices\]\(https:\/\/github\.com\/who\/prices\/actions\/workflows\/watch\.yml\)/);
+  assert.match(top(),/The automatic check hasn’t run yet/);
+});
+test('the list has the rules too: everything the app says about a city, next to the page where it can be checked',()=>{
+  const t=list(published({rome:city('Rome',{ride:'One ride: up to 100 minutes, transfers included.',tap:{price:1.5,cap:8.5,note:'Tap every time you change too.',url:'https://a.it/tap'},air:[{name:'Ciampino',price:2.7,note:'Bus 520 | bus 720.',url:'https://a.it/air',go:'Stops'}],
+    more:['Already use Urbi?','https://a.it/urbi(1)','See how'],tip:['Your hotel gives you a free ticket.','https://a.it/tip','Read more']}),milan:city('Milan',{more:['The 48-hour ticket is gone.']})}),'who/prices'), [milan,rome]=t.split(/^## /m).slice(1);
+  assert.match(rome,/\n\nOne ride: up to 100 minutes, transfers included\.\n\nWhere to buy: At ticket machines\.\n\n\| Ticket and rule \| Price \| Checked every day \|\n/);
+  assert.match(rome,/\| \*\*Contactless card\*\*<br>Tap every time you change too\. \| \[€1\.50\]/);assert.match(rome,/\| \*\*Ciampino\*\*<br>Bus 520 \\\| bus 720\. \| \[€2\.70\]/);
+  assert.match(rome,/\n\nAlso in the app: Already use Urbi\? \[See how\]\(https:\/\/a\.it\/urbi%281%29\)\n/);assert.match(rome,/\n\nAlso in the app: Your hotel gives you a free ticket\. \[Read more\]/);
+  assert.match(milan,/\n\nAlso in the app: The 48-hour ticket is gone\.\n/);assert.doesNotMatch(milan,/undefined|One ride/);
+});
+test('the list says which numbers in the rules the daily check follows',()=>{
+  const c=city('Rome');c.items[0].note='100 minutes. On board it costs €3.';
+  const rows=rules=>list(published({rome:c}),'who/prices',{checked:'2027-01-02',prices:{'rome/bit':{labels:[]},'rome/r24':{why:'refused'}},rules,pages:{}}), url='https://a.it';
+  assert.match(rows({'rome/bit/100 minutes':{url,labels:[]},'rome/bit/€3':{url,labels:[]}}),/\| \*\*BIT\*\*.*\| ✓<br>✓ rule: 100 minutes, €3 \|/);
+  assert.match(rows({'rome/r24/24 hours':{url,labels:[]}}),/\| \*\*Roma 24h\*\*.*\| No: the website turns programs away<br>✓ rule: 24 hours \|/);
+  assert.match(rows({'rome/bit/100 minutes':{url,labels:[]},'rome/bit/€3':{url,labels:[],since:'2027-01-02'}}),/\| \*\*BIT\*\*.*\| ✓<br>✓ rule: 100 minutes<br>To check: €3 missing since 2 January 2027 \|/);
+  const t=rows({'rome/bit/100 minutes':{url,labels:[]}});assert.match(t,/1 price out of 2/);assert.match(t,/1 number out of 3/);assert.match(t,/\| \*\*BIT\*\*.*\| ✓<br>✓ rule: 100 minutes \|/);
 });
 test('the memory of the daily check ends up in the published list',t=>{
   const b=base(t);b.write('Price check',{'state.json':{prices:{'rome/bit':{labels:['BIT €']}},pages:{}}});
-  assert.equal(b.publish().status,0);assert.match(b.read('PRICES.md'),/\| BIT \|.*\| ✓ \|/);
+  assert.equal(b.publish().status,0);assert.match(b.read('PRICES.md'),/\| \*\*BIT\*\*.*\| ✓ \|/);
 });
 test('links to a city inside the page work with spaces and accents',()=>{
   assert.deepEqual(['Rome','San Marino','Andorra la Vella','Chișinău','Reykjavík'].map(anchor),['rome','san-marino','andorra-la-vella','chi%C8%99in%C4%83u','reykjav%C3%ADk']);

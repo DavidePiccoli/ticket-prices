@@ -1,0 +1,18 @@
+# Sends a test notice, to see whether GitHub's emails arrive. It never starts by itself.
+name: Send a test email
+on: workflow_dispatch
+permissions:
+  issues: write
+jobs:
+  send:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Open a notice like the real ones and close it
+        run: |
+          notice=$(gh issue create --title 'Test: the emails work' --assignee "$GITHUB_REPOSITORY_OWNER" \
+            --body 'If you’re reading this in an email, the notices about prices and rules will arrive too. There’s nothing to do: this one closes by itself.')
+          gh issue close "$notice"

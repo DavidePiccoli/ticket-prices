@@ -35,11 +35,22 @@ test('it doesn’t take another number for a price',()=>{
   for(const[t,n,cur]of[['11.50 €',1.5],['€1.505',1.5],['1.5.2027',1.5],['valid for 10 days, from line 10',10],['110 €',10],['10.50 €',10],['€10.50',10],['€100',10],['13 750 Ft',3750,'HUF'],['call 44 55 66',44,'SEK'],['144 kr',44,'SEK'],['3 750 Ft',750,'HUF'],['12 500,00 Ft',500,'HUF'],['version 7,0',7,'MDL'],['30 euronics',30],['','1.5']])
     assert.equal(has(t,n,cur),false,`${n} in “${t}”`);
 });
+test('it recognises how long a ticket lasts in the languages of the 52 cities',()=>{
+  for(const[t,n,unit]of[['100 minutes from first validation',100,'minute'],['valido 100 minuti dalla prima timbratura',100,'minute'],['90-Minuten-Karte',90,'minute'],['BIT 100’ € 1,50',100,'minute'],['75 min. € 2,40',75,'minute'],['valabil 120 de minute',120,'minute'],['90 perces jegy',90,'minute'],['διάρκειας 90 λεπτών',90,'minute'],['Билет 30 мин.',30,'minute'],['90 хвилин',90,'minute'],['80 minuuttia',80,'minute'],['90 minūšu biļete',90,'minute'],['75 mínútur',75,'minute'],['60 minučių',60,'minute'],
+    ['valable 1h30',90,'minute'],['1 h 30 min',90,'minute'],['1.5 hours',90,'minute'],['1,5 Stunden',90,'minute'],['1 hour 20 minutes',80,'minute'],['1 Stunde',60,'minute'],['2 hours',120,'minute'],['60 minutos',1,'hour'],['120 Minuten',2,'hour'],
+    ['Roma 24 ore',24,'hour'],['24h',24,'hour'],['24 hours 72 hours 7 days',24,'hour'],['24-Stunden-Karte',24,'hour'],['24 Std.',24,'hour'],['1 uurkaart',1,'hour'],['24-timmarsbiljett',24,'hour'],['24-timersbillett',24,'hour'],['24 órás jegy',24,'hour'],['24ωρο εισιτήριο',24,'hour'],['24 sata',24,'hour'],['72 часа',72,'hour'],['24-godzinny',24,'hour'],['24 val.',24,'hour'],['24 stundu biļete',24,'hour'],['ticket 24 heures',24,'hour'],['48 horas',48,'hour'],['72 hod.',72,'hour'],['24 h',24,'hour'],['1 h 2,40 €',1,'hour'],['90 minut ali 24 ur',24,'hour'],['24 orë',24,'hour'],['24 tundi',24,'hour'],
+    ['7 giorni',7,'day'],['7-Tage-Karte',7,'day'],['30-dniowy',30,'day'],['30 päivää',30,'day'],['30 vrk',30,'day'],['30 de zile',30,'day'],['5ήμερο',5,'day'],['3 dana',3,'day'],['30 дней',30,'day'],['3 суток',3,'day'],['7 dagar',7,'day'],['3 døgn',3,'day'],['30 napos bérlet',30,'day'],['30 dies',30,'day'],['1 día',1,'day'],['30denní',30,'day'],['3 dienų',3,'day'],['1 semaine',7,'day'],['7 dagen',1,'week'],['1 savaitė',1,'week'],['1 mois',1,'month'],['12 mesi',12,'month'],['1 Monat',1,'month']])
+    assert.equal(has(t,n,undefined,unit),true,`${n} ${unit} in “${t}”`);
+});
+test('it doesn’t take another number for how long a ticket lasts',()=>{
+  for(const[t,n,unit]of[['190 minutes',90,'minute'],['costs 90 €',90,'minute'],['1.90 min',90,'minute'],['90 minibuses',90,'minute'],['24 hotels',24,'hour'],['24 horses',24,'hour'],['10 times',10,'hour'],['1h30',1,'hour'],['1 hour 30 minutes',1,'hour'],['30 December',30,'day'],['1 January',1,'day'],['7 diesel buses',7,'day'],['24 hours',1,'day'],['1 day',24,'hour'],['30 days',1,'month'],['1 daughter',1,'day'],['line 100 minimum',100,'minute'],['',90,'minute']])
+    assert.equal(has(t,n,undefined,unit),false,`${n} ${unit} in “${t}”`);
+});
 
 // a tiny database: one city, one page with two prices and one page with a planned increase
 const DATA={cities:[{id:'rome',name:'Rome',checked:'2027-01-01',items:[{id:'bit',name:'BIT',price:1.5,url:'https://a.it/1'},{id:'r24',name:'Roma 24h',price:8.5,url:'https://a.it/1'},{id:'month',name:'Monthly pass',price:[35,'2027-01-10',40],url:'https://a.it/2'},{id:'taxi',name:'Taxi',price:55,about:1,url:'https://a.it/2'}]}]};
 const whole=x=>typeof x==='string'?{text:x,whole:true}:x;
-const NEW={prices:{},pages:{}}, names=l=>l.map(x=>x.name);
+const NEW={prices:{},rules:{},pages:{}}, names=l=>l.map(x=>x.name);
 const on=(data,state,today,pages)=>compare(data,state,new Map(Object.entries(pages).map(([u,x])=>[u,whole(x)])),today);
 const day=(state,today,one,two='Pass 35 €')=>on(DATA,state,today,{'https://a.it/1':one,'https://a.it/2':two});
 const followed=r=>Object.keys(r.state.prices).filter(k=>r.state.prices[k].labels), why=(r,k)=>r.state.prices['rome/'+k]?.why;
@@ -105,7 +116,10 @@ test('if too many prices go missing together the problem is in the check, not in
   const many={cities:[{id:'x',name:'X',checked:'2027-01-01',items:Array.from({length:12},(_,i)=>({id:'t'+i,name:'T'+i,price:i+1.25,url:'https://a.it/1'}))}]}, page=n=>({'https://a.it/1':Array.from({length:n},(_,i)=>`Ticket ${'abcdefghilmn'[i].repeat(4)} €${i+1}.25`).join(' ')});
   const s=on(many,NEW,'2027-01-02',page(12)).state;
   assert.equal(Object.values(on(many,s,'2027-01-03',page(9)).state.prices).filter(x=>x.since).length,3);
-  assert.throws(()=>on(many,s,'2027-01-03',page(4)),/8 prices out of 12/);
+  assert.throws(()=>on(many,s,'2027-01-03',page(4)),/8 out of 12/);
+  const long=structuredClone(many);for(const x of long.cities[0].items)x.note=`${x.price-.25} days.`;
+  const texts=n=>({'https://a.it/1':Array.from({length:12},(_,i)=>`Ticket ${'abcdefghilmn'[i].repeat(4)} €${i+1}.25 ${i<n?`for ${i+1} days`:''}`).join(' ')}), both=on(long,NEW,'2027-01-02',texts(12)).state;
+  assert.equal(Object.keys(both.rules).length,12);assert.throws(()=>on(long,both,'2027-01-03',{'https://a.it/1':'Nothing'}),/24 out of 24/,'the rules count too');
 });
 test('in the weeks around an increase that is already written both the old and the new price are fine',()=>{
   let s=day(NEW,'2026-12-28','BIT €1.50','Pass 35 €').state;
@@ -161,11 +175,61 @@ test('a page that may stay old is watched, but a person is still asked to have a
   assert.deepEqual(on('2027-04-02').byHand,[{id:'rome',city:'Rome',names:['X']}]);
 });
 
+// ---------------------------------------------------------------- the rules: a program can follow the times and the amounts in them
+const APP='https://a.it/app', at=(...texts)=>texts.map(t=>({[APP]:t})), rules=r=>r.rules.map(x=>`${x.name}, ${x.says}, ${x.since}`);
+test('the times and the amounts written in a rule are followed like the prices',()=>{
+  const x={price:1.5,name:'BIT',note:'100 minutes from first validation. On board it costs €3.'};
+  const first=passes(x,at('BIT € 1,50 valido 100 minuti'));
+  assert.deepEqual(Object.keys(first.state.rules),['rome/x/100 minutes'],'€3 isn’t on the page: a person has to look');
+  const r=passes(x,at('BIT € 1,50 valido 100 minuti','BIT € 1,50 valido 75 minuti','BIT € 1,50 valido 75 minuti'));
+  assert.deepEqual(rules(r),['BIT, 100 minutes, 2027-01-02']);assert.deepEqual(r.changed,[],'the price is still there');assert.equal(r.rules[0].url,APP);
+  assert.deepEqual(rules(passes(x,at('BIT € 1,50 valido 100 minuti','BIT € 1,50 valido 75 minuti','BIT € 1,50 valido 100 minuti'))),[],'only for a day');
+  assert.deepEqual(rules(passes(x,at('BIT € 1,50 a bordo € 3','BIT € 1,50 a bordo € 4','BIT € 1,50 a bordo € 4'))),['BIT, €3, 2027-01-02']);
+  assert.deepEqual(rules(passes(x,at('Singolo valido 100 minuti. Notturno 100 minuti','Singolo valido 75 minuti. Notturno 100 minuti','Singolo valido 75 minuti. Notturno 100 minuti'))),['BIT, 100 minutes, 2027-01-02'],'the same number for another ticket doesn’t count');
+});
+test('a rule can be on the page the app opens while the price is on another one',()=>{
+  const x={price:1.5,note:'100 minutes.',watch:'https://b.it/fares'}, day=rule=>({[APP]:`Valid for ${rule} minutes`,'https://b.it/fares':'Single €1.50'});
+  assert.deepEqual(rules(passes(x,[day(100),day(75),day(75)])),['X, 100 minutes, 2027-01-02']);
+  assert.equal(passes(x,[{...day(100),[APP]:'Welcome','https://b.it/fares':'Single €1.50, 100 minutes'}]).state.rules['rome/x/100 minutes'].url,'https://b.it/fares');
+  const link=passes({price:1.5,note:'100 minutes.',watch:{link:'PDF'}},[{[APP+' → PDF']:'€1.50 100 minutes'},{[APP+' → PDF']:'€1.50 75 minutes'},{[APP+' → PDF']:'€1.50 75 minutes'}]);
+  assert.equal(link.rules[0].url,APP,'the notice opens the page with that link');
+});
+test('before saying that a rule is no longer there it opens the page in the browser, as it does for the prices',()=>{
+  const enough=state=>toRead(one({price:1.5,note:'100 minutes.'}),'2027-01-01',state).get(APP).get('');
+  assert.equal(enough(NEW)('X €1.50'),true,'never found so far: no need to open the page twice');
+  const known={...NEW,rules:{'rome/x/100 minutes':{url:APP,labels:[]}}};
+  assert.equal(enough(known)('X €1.50'),false);assert.equal(enough(known)('X €1.50, 100 minutes'),true);
+  const away=toRead(one({price:1.5,note:'100 minutes.',watch:'https://b.it/fares'}),'2027-01-01',known);
+  assert.equal(away.get(APP).get('')('Welcome'),false,'where it was found, even if the price is on another page');assert.equal(away.get('https://b.it/fares').get('')('€1.50'),true);
+});
+test('if a person has looked at a rule since it went missing and has left it, they’re right',()=>{
+  const x={price:1.5,note:'100 minutes.'}, r=passes(x,at('€1.50, 100 minutes','€1.50, 75 minutes','€1.50, 75 minutes'));
+  const after=compare(one(x,{checked:'2027-01-04'}),r.state,new Map([[APP,whole('€1.50, 75 minutes')]]),'2027-01-04');
+  assert.deepEqual(after.rules,[]);assert.deepEqual(after.state.rules,{});
+  const corrected=compare(one({...x,note:'75 minutes.'}),r.state,new Map([[APP,whole('€1.50, 75 minutes')]]),'2027-01-04');
+  assert.deepEqual(corrected.rules,[]);assert.deepEqual(Object.keys(corrected.state.rules),['rome/x/75 minutes']);
+});
+test('a day written in a rule that has passed: the rule has to be written again',()=>{
+  const city={id:'madrid',name:'Madrid',where:'On board until 31 March 2027. The tram is closed until October 2027.',items:[{id:'s',name:'Single',price:2,note:'Until 31 December 2026 it costs €1.50. New since 1 May 2026.',url:APP}]};
+  const past=(today,checked='2026-12-23')=>compare({cities:[{...city,checked}]},NEW,new Map,today).past;
+  assert.deepEqual(past('2026-12-31'),[],'the last day is still good');
+  assert.deepEqual(past('2027-01-01'),[{id:'madrid',city:'Madrid',names:['Single (31 December 2026)']}]);
+  assert.deepEqual(past('2027-01-02','2027-01-01'),[],'somebody has looked at it since');
+  assert.deepEqual(past('2027-04-01','2027-01-01')[0].names,['where to buy (31 March 2027)']);
+  assert.deepEqual(past('2027-10-31','2027-04-01'),[]);assert.deepEqual(past('2027-11-01','2027-04-01')[0].names,['where to buy (October 2027)']);
+});
+test('the memory says which day the check was',()=>{
+  assert.equal(day(NEW,'2027-01-02','BIT €1.50').state.checked,'2027-01-02');
+});
+
 // ---------------------------------------------------------------- the notice
 test('the notice says the city, the ticket, the price in the app and where to look',()=>{
-  const t=notice({changed:[{id:'rome',city:'Rome',name:'BIT',amount:'€1.50',url:'https://a.it/1',since:'2027-01-03'}],gone:[{url:'https://a.it/2',since:'2027-01-02',id:'rome',city:'Rome'}],byHand:[{id:'san-marino',city:'San Marino',names:['Single','Pass']}]},'who/prices');
+  const t=notice({changed:[{id:'rome',city:'Rome',name:'BIT',amount:'€1.50',url:'https://a.it/1',since:'2027-01-03'}],gone:[{url:'https://a.it/2',since:'2027-01-02',id:'rome',city:'Rome'}],byHand:[{id:'san-marino',city:'San Marino',names:['Single','Pass']}],rules:[],past:[]},'who/prices');
   assert.match(t,/Rome.*BIT.*€1\.50.*\[open\]\(https:\/\/a\.it\/1\).*\[edit\]\(https:\/\/github\.com\/who\/prices\/edit\/main\/cities\/rome\.json\)/);
   assert.match(t,/https:\/\/a\.it\/2/);
+  const other=notice({...EMPTY,rules:[{id:'rome',city:'Rome',name:'BIT',says:'100 minutes',url:'https://a.it/1',since:'2027-01-03'}],past:[{id:'madrid',city:'Madrid',names:['Single (31 December 2026)']}]},'who/prices');
+  assert.match(other,/rules.*\n\n- \*\*Rome\*\*, BIT: 100 minutes in the app · \[open\]\(https:\/\/a\.it\/1\) · \[edit\]/);
+  assert.match(other,/passed.*\n\n- \*\*Madrid\*\*, Single \(31 December 2026\) · \[prices\].*#madrid\) · \[edit\]/);assert.doesNotMatch(other,/no longer exist/);
   assert.match(t,/San Marino.*Single, Pass.*\[prices\]\(https:\/\/github\.com\/who\/prices\/blob\/main\/PRICES\.md#san-marino\).*\[edit\]/);
 });
 test('the prices only a person can check come back every three months',()=>{
@@ -251,7 +315,7 @@ test('the real browser also reads the prices a page writes by itself',{skip:abse
 
 // ---------------------------------------------------------------- the notice on GitHub
 const withNotice=(open,r)=>{const done=[];report(r,'who/prices',(...a)=>{done.push(a.join(' '));return a[1]==='list'?JSON.stringify(open):''});return done.slice(1)};
-const LINE={id:'rome',city:'Rome',name:'BIT',amount:'€1.50',url:'https://a.it/1',since:'2027-01-03'}, EMPTY={changed:[],gone:[],byHand:[]}, ONE={...EMPTY,changed:[LINE]}, TWO={...EMPTY,changed:[LINE,{...LINE,name:'Roma 24h'}]};
+const LINE={id:'rome',city:'Rome',name:'BIT',amount:'€1.50',url:'https://a.it/1',since:'2027-01-03'}, EMPTY={changed:[],rules:[],past:[],gone:[],byHand:[]}, ONE={...EMPTY,changed:[LINE]}, TWO={...EMPTY,changed:[LINE,{...LINE,name:'Roma 24h'}]};
 test('it writes only once for each price, and closes the notice when everything is fine',()=>{
   const open=[{number:3,title:'Something else',body:''},{number:7,title:'Prices to check',body:notice(ONE,'who/prices').replaceAll('\n','\r\n')}];
   assert.deepEqual(withNotice([],EMPTY),[]);

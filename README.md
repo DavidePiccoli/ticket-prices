@@ -1,37 +1,48 @@
 # Ticket prices
 
-Public transport prices in 52 European cities. The app reads them from here every time it opens: when you change a price on this page it changes on phones too, without updating the app.
+Public transport prices and ticket rules in 52 European cities. The app reads them from here every time it opens: when you change something on this page it changes on phones too, without updating the app.
 
-## Check or change a price
+## Check or change a price or a rule
 
 You can do it from your phone.
 
-1. Open the [list of prices](PRICES.md) and find the city.
-2. Tap **open** to see the price on its official page.
-3. Tap **edit** next to the city. If the price has changed, correct the number after `"price"`. For decimals use the dot: `1.80`.
-4. Put today's date in `"checked"`, for example `"2027-01-05"`. Do it even if the prices were right: the app shows it at the bottom of the page as the date of the last check.
+1. Open the [list of prices and rules](PRICES.md) and find the city.
+2. Tap a price to open its official page.
+3. Tap **edit** next to the city and correct what has changed:
+   - a price is the number after `"price"`. For decimals use the dot: `1.80`;
+   - a rule is a text. The one after `"note"` belongs to a ticket: how long it lasts, transfers, who can buy it. `"ride"` says what counts as one ride, `"where"` where tickets are sold.
+4. Put today's date in `"checked"`, for example `"2027-01-05"`. Do it even if everything was right: the app shows it at the bottom of the page as the date of the last check.
 5. Tap **Commit changes** and confirm.
 
 **An increase that has already been announced** is written with its date: `"price": [1.50, "2027-07-01", 2]` means 1.50 now and 2 from 1 July 2027. The app changes the price by itself on that day.
 
+**If a ticket is now good for more or fewer rides or days**, correct `"rides"` or `"span"` too: the app works out the cheapest ticket with those two numbers, not with the words.
+
 ## What happens next
 
-A program reads the file. If everything is fine, the price reaches the app within about ten minutes.
+A program reads the file. If everything is fine, the change reaches the app within about ten minutes.
 
-If there's a mistake, GitHub sends you an email. Open it to see what's wrong and on which line. In the meantime the app goes on showing the prices it had before.
+If there's a mistake, GitHub sends you an email. Open it to see what's wrong and on which line. In the meantime the app goes on showing what it had before.
 
 A price that doubles or halves is stopped, because it's usually a typing mistake. If it's right, write the word **confirmed** in the description of the edit.
 
-## The check every morning
+## The daily check
 
-A program looks at the official pages again. In the [list](PRICES.md), ✓ marks the prices it follows. When one of them has been missing from its page for two days, or another amount has taken its place, GitHub sends you an email: **Prices to check**.
+Once a day a program looks at the official pages again. GitHub starts it early in the morning, but it can be some hours late. The [list](PRICES.md) says at the top when it last did it, and marks with ✓ what it follows:
 
-The program never changes a price. You decide:
+- the prices;
+- the numbers written in the rules, like 100 minutes or €3, if they are on the page.
+
+When one of them has been missing from its page for two days, or another number has taken its place, GitHub sends you an email: **Prices to check**. It also writes to you when a day written in a rule has passed, like “Until 31 December 2026”: that rule needs to be written again.
+
+The program never changes anything. You decide:
 
 - if it has changed, correct it as explained above;
 - if it's still right, just put today's date in `"checked"`.
 
-The next morning the line disappears from the notice.
+The next day the line disappears from the notice.
+
+The words of the rules, like transfers, the airport and who can buy a ticket, can only be checked by a person. Read them whenever you open the page of a price.
 
 Some prices only have a page that may be out of date, like a piece of news: in the list they say **In part**. The program looks at them too, but it can't be sure. For these, and for the ones it can't follow at all, the notice reminds you to have a look every three months.
 
@@ -76,9 +87,10 @@ It says that it's a program, it reads the rules each website has written for pro
 |:--|:--|
 | `name`, `country`, `alias` | the city, its country and other names people can search for |
 | `cur` | the currency, if it isn't the euro |
-| `ride`, `where` | what counts as one ride, where tickets are sold |
+| `ride`, `where` | the rules of the city: what counts as one ride, where tickets are sold |
+| `note` | the rule of a ticket: how long it lasts, transfers, who can buy it |
 | `tap` | the contactless card: price of a ride, most you pay in a day (`cap`), in a week (`week`) and in a month (`month`) |
-| `items` | the tickets: `rides` is the number of rides, `span` how long it lasts in days, or `"week"`, `"month"`, `"weekend"` |
+| `items` | the tickets: `rides` is the number of rides, `span` how long it lasts in days, or `"week"`, `"month"`, `"weekend"`. The app uses these two for its calculations |
 | `air` | how to get to the airport |
 | `free` | the city is free, until the day in `until` if there is one |
 | `url` | the official page with that price; with `"unofficial": 1` it isn't an official page, and the app says so |
@@ -92,6 +104,12 @@ A new city also needs its drawing, which is inside the app: it only appears afte
 
 The apps people have already installed look for the prices at this address. If you rename this repository, make it private or change your GitHub username, they won't find them any more and will keep the last ones they downloaded.
 
-## Your email
+## The emails
+
+The notices go to the owner of this repository. If you help with it and want them too, open it on GitHub and choose **Watch**, **Custom**, **Issues**.
+
+They come from `notifications@github.com`, and Gmail often puts them under **Updates**. To see whether they arrive, open [Send a test email](../../actions/workflows/email.yml) and tap **Run workflow**.
+
+## Keep your address private
 
 This page is public, and every edit carries the name of whoever made it. Before you start, on GitHub open **Settings**, then **Emails**, and turn on **Keep my email addresses private**: that way nobody sees your email.
