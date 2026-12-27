@@ -130,13 +130,13 @@ test('the list has the rules too: everything the app says about a city, next to 
   assert.match(rome,/\n\nAlso in the app: Already use Urbi\? \[See how\]\(https:\/\/a\.it\/urbi%281%29\)\n/);assert.match(rome,/\n\nAlso in the app: Your hotel gives you a free ticket\. \[Read more\]/);
   assert.match(milan,/\n\nAlso in the app: The 48-hour ticket is gone\.\n/);assert.doesNotMatch(milan,/undefined|One ride/);
 });
-test('the list says which numbers in the rules the daily check follows',()=>{
-  const c=city('Rome');c.items[0].note='100 minutes. On board it costs €3.';
+test('the list says which parts of the rules the daily check follows',()=>{
+  const c=city('Rome');c.items[0].note='100 minutes, transfers included. On board it costs €3.';
   const rows=rules=>list(published({rome:c}),'who/prices',{checked:'2027-01-02',prices:{'rome/bit':{labels:[]},'rome/r24':{why:'refused'}},rules,pages:{}}), url='https://a.it';
-  assert.match(rows({'rome/bit/100 minutes':{url,labels:[]},'rome/bit/€3':{url,labels:[]}}),/\| \*\*BIT\*\*.*\| ✓<br>✓ rule: 100 minutes, €3 \|/);
+  assert.match(rows({'rome/bit/100 minutes':{url,labels:[]},'rome/bit/€3':{url,labels:[]},'rome/bit/transfers':{url,labels:['x']}}),/\| \*\*BIT\*\*.*\| ✓<br>✓ rule: 100 minutes, €3, transfers \|/);
   assert.match(rows({'rome/r24/24 hours':{url,labels:[]}}),/\| \*\*Roma 24h\*\*.*\| No: the website turns programs away<br>✓ rule: 24 hours \|/);
   assert.match(rows({'rome/bit/100 minutes':{url,labels:[]},'rome/bit/€3':{url,labels:[],since:'2027-01-02'}}),/\| \*\*BIT\*\*.*\| ✓<br>✓ rule: 100 minutes<br>To check: €3 missing since 2 January 2027 \|/);
-  const t=rows({'rome/bit/100 minutes':{url,labels:[]}});assert.match(t,/1 price out of 2/);assert.match(t,/1 number out of 3/);assert.match(t,/\| \*\*BIT\*\*.*\| ✓<br>✓ rule: 100 minutes \|/);
+  const t=rows({'rome/bit/100 minutes':{url,labels:[]}});assert.match(t,/1 price out of 2/);assert.match(t,/1 part out of 4/);assert.match(t,/\| \*\*BIT\*\*.*\| ✓<br>✓ rule: 100 minutes \|/);
 });
 test('the memory of the daily check ends up in the published list',t=>{
   const b=base(t);b.write('Price check',{'state.json':{prices:{'rome/bit':{labels:['BIT €']}},pages:{}}});

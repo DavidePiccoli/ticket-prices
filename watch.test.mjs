@@ -6,7 +6,7 @@ import {createServer} from 'node:http';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {promisify} from 'node:util';
-import {browser,compare,forbidden,has,notice,report,textOf,toRead,visit} from './watch.mjs';
+import {browser,compare,forbidden,has,notice,report,saying,textOf,toRead,visit} from './watch.mjs';
 
 test('robots.txt: it follows the rules written for everybody',()=>{
   const r='User-agent: GPTBot\nDisallow: /\n\nUser-agent: *\nUser-agent: other\nDisallow: /private/ # secret\nDisallow: /*?s=\nDisallow: /*.pdf$\nAllow: /private/fares\nDisallow:\n';
@@ -39,11 +39,11 @@ test('it recognises how long a ticket lasts in the languages of the 52 cities',(
   for(const[t,n,unit]of[['100 minutes from first validation',100,'minute'],['valido 100 minuti dalla prima timbratura',100,'minute'],['90-Minuten-Karte',90,'minute'],['BIT 100’ € 1,50',100,'minute'],['75 min. € 2,40',75,'minute'],['valabil 120 de minute',120,'minute'],['90 perces jegy',90,'minute'],['διάρκειας 90 λεπτών',90,'minute'],['Билет 30 мин.',30,'minute'],['90 хвилин',90,'minute'],['80 minuuttia',80,'minute'],['90 minūšu biļete',90,'minute'],['75 mínútur',75,'minute'],['60 minučių',60,'minute'],
     ['valable 1h30',90,'minute'],['1 h 30 min',90,'minute'],['1.5 hours',90,'minute'],['1,5 Stunden',90,'minute'],['1 hour 20 minutes',80,'minute'],['1 Stunde',60,'minute'],['2 hours',120,'minute'],['60 minutos',1,'hour'],['120 Minuten',2,'hour'],
     ['Roma 24 ore',24,'hour'],['24h',24,'hour'],['24 hours 72 hours 7 days',24,'hour'],['24-Stunden-Karte',24,'hour'],['24 Std.',24,'hour'],['1 uurkaart',1,'hour'],['24-timmarsbiljett',24,'hour'],['24-timersbillett',24,'hour'],['24 órás jegy',24,'hour'],['24ωρο εισιτήριο',24,'hour'],['24 sata',24,'hour'],['72 часа',72,'hour'],['24-godzinny',24,'hour'],['24 val.',24,'hour'],['24 stundu biļete',24,'hour'],['ticket 24 heures',24,'hour'],['48 horas',48,'hour'],['72 hod.',72,'hour'],['24 h',24,'hour'],['1 h 2,40 €',1,'hour'],['90 minut ali 24 ur',24,'hour'],['24 orë',24,'hour'],['24 tundi',24,'hour'],
-    ['7 giorni',7,'day'],['7-Tage-Karte',7,'day'],['30-dniowy',30,'day'],['30 päivää',30,'day'],['30 vrk',30,'day'],['30 de zile',30,'day'],['5ήμερο',5,'day'],['3 dana',3,'day'],['30 дней',30,'day'],['3 суток',3,'day'],['7 dagar',7,'day'],['3 døgn',3,'day'],['30 napos bérlet',30,'day'],['30 dies',30,'day'],['1 día',1,'day'],['30denní',30,'day'],['3 dienų',3,'day'],['1 semaine',7,'day'],['7 dagen',1,'week'],['1 savaitė',1,'week'],['1 mois',1,'month'],['12 mesi',12,'month'],['1 Monat',1,'month']])
+    ['7 giorni',7,'day'],['7-Tage-Karte',7,'day'],['30-dniowy',30,'day'],['30 päivää',30,'day'],['30 vrk',30,'day'],['30 de zile',30,'day'],['5ήμερο',5,'day'],['3 dana',3,'day'],['30 дней',30,'day'],['3 суток',3,'day'],['7 dagar',7,'day'],['3 døgn',3,'day'],['30 napos bérlet',30,'day'],['30 dies',30,'day'],['1 día',1,'day'],['30denní',30,'day'],['30-dňový lístok',30,'day'],['3 dienų',3,'day'],['1 semaine',7,'day'],['7 dagen',1,'week'],['1 savaitė',1,'week'],['1 mois',1,'month'],['12 mesi',12,'month'],['1 Monat',1,'month']])
     assert.equal(has(t,n,undefined,unit),true,`${n} ${unit} in “${t}”`);
 });
 test('it doesn’t take another number for how long a ticket lasts',()=>{
-  for(const[t,n,unit]of[['190 minutes',90,'minute'],['costs 90 €',90,'minute'],['1.90 min',90,'minute'],['90 minibuses',90,'minute'],['24 hotels',24,'hour'],['24 horses',24,'hour'],['10 times',10,'hour'],['1h30',1,'hour'],['1 hour 30 minutes',1,'hour'],['30 December',30,'day'],['1 January',1,'day'],['7 diesel buses',7,'day'],['24 hours',1,'day'],['1 day',24,'hour'],['30 days',1,'month'],['1 daughter',1,'day'],['line 100 minimum',100,'minute'],['',90,'minute']])
+  for(const[t,n,unit]of[['190 minutes',90,'minute'],['costs 90 €',90,'minute'],['1.90 min',90,'minute'],['90 minibuses',90,'minute'],['24 hotels',24,'hour'],['24 horses',24,'hour'],['10 times',10,'hour'],['1h30',1,'hour'],['1 hour 30 minutes',1,'hour'],['30 December',30,'day'],['1 January',1,'day'],['7 diesel buses',7,'day'],['24 hours',1,'day'],['1 day',24,'hour'],['30 days',1,'month'],['1 daughter',1,'day'],['up to 60 minutes before departure',60,'minute'],['at least 2 hours prior',2,'hour'],['line 100 minimum',100,'minute'],['',90,'minute']])
     assert.equal(has(t,n,undefined,unit),false,`${n} ${unit} in “${t}”`);
 });
 
@@ -194,11 +194,36 @@ test('a rule can be on the page the app opens while the price is on another one'
   const link=passes({price:1.5,note:'100 minutes.',watch:{link:'PDF'}},[{[APP+' → PDF']:'€1.50 100 minutes'},{[APP+' → PDF']:'€1.50 75 minutes'},{[APP+' → PDF']:'€1.50 75 minutes'}]);
   assert.equal(link.rules[0].url,APP,'the notice opens the page with that link');
 });
+test('what the page says about transfers next to the ticket is followed too',()=>{
+  const x={price:1.5,name:'BIT',note:'100 minutes, transfers included.'}, page='Fares 2027. BIT € 1,50. Valid 100 minutes on all lines, with free transfers. Roma 24h € 8,50.', key='rome/x/transfers', other=page.replace('with free transfers','no transfers');
+  assert.deepEqual(passes(x,at(page)).state.rules[key],{url:APP,labels:['Valid # minutes on all lines, with free transfers']});
+  assert.deepEqual(rules(passes(x,at(page,...Array(2).fill(page.replace('Fares 2027','News. Fares 2028').replace('8,50','9'))))),[],'the same sentence, on a page that has changed around it');
+  const r=passes(x,at(page,other,other));
+  assert.deepEqual(rules(r),['BIT, transfers, 2027-01-02']);assert.equal(r.rules[0].was,'Valid # minutes on all lines, with free transfers');
+  assert.deepEqual(rules(passes(x,at(page,other,page))),[],'only for a day');
+  const next=(change,extra)=>compare(one({...x,...change},extra),r.state,new Map([[APP,whole(other)]]),'2027-01-04');
+  for(const after of[next({},{checked:'2027-01-04'}),next({note:'100 minutes, no transfers.'})]){assert.deepEqual(after.rules,[]);assert.deepEqual(after.state.rules[key].labels,['Valid # minutes on all lines, no transfers'],'somebody has looked at it: from now on this is the right sentence')}
+});
+test('a sentence about transfers or the airport counts only next to the ticket, by its price or how long it lasts',()=>{
+  const x={price:1.5,note:'Transfers included, airport not included.'}, far=' and more'.repeat(40);
+  const found=text=>Object.keys(passes(x,at(text)).state.rules);
+  assert.deepEqual(found('X €1.50, transfers included. Not valid to the airport.'),['rome/x/transfers','rome/x/airport']);
+  assert.deepEqual(found(`X €1.50${far} transfers and airport`),[]);assert.deepEqual(found('Transfers and airport'),[],'the ticket isn’t there');
+  assert.equal(saying('Airport bus €6. Single €1.50 with transfers! Night bus with transfers','transfers',[24]),'Single €#.# with transfers','the closest one');
+  assert.equal(saying('one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen transfers','transfers',[80]).split(' ')[0],'five','whole words only');
+});
+test('it recognises transfers and the airport in the languages of the 52 cities',()=>{
+  for(const t of['with free transfers','you can change bus as often as you like','mit beliebigem Umsteigen','avec correspondance','un solo cambio','trasbordi inclusi','transbordos incluidos','met overstappen','med omstigning','byten ingår','overgang inkludert','vaihto-oikeus','ümberistumine lubatud','ar pārsēšanos','su persėdimais','z przesiadkami','s přestupy','s prestupmi','átszállás nélkül','s prestopanjem','uz presjedanje','uz presedanje','са преседањем','cu schimbare','с прекачване','со прекачување','me ndërrim','με μετεπιβίβαση','дозволяє пересідати','с пересадками','з перасадкамі','með skiptimiða'])assert.ok(saying('90 '+t,'transfers',[0]),t);
+  for(const t of['not valid to the airport','zum Flughafen','l’aéroport exclu','aeroporto escluso','aeropuerto incluido','naar luchthaven Schiphol','til lufthavnen','till flygplatsen','til flyplassen','lentoasema','lennujaama','uz lidostu','į oro uostą','na lotnisko','na letiště','na letisko','a repülőtérre','na letališče','do aerodroma','do zračne luke','до аеродрома','la aeroport','до летището','në aeroport','στο αεροδρόμιο','до аеропорту','в аэропорт','у аэрапорт','á flugvöllinn'])assert.ok(saying('90 '+t,'airport',[0]),t);
+  for(const[t,topic]of[['prices are subject to change','transfers'],['transferable','transfers'],['exchange rate','transfers'],['airplane','airport']])assert.equal(saying('90 '+t,topic,[0]),undefined,t);
+});
 test('before saying that a rule is no longer there it opens the page in the browser, as it does for the prices',()=>{
   const enough=state=>toRead(one({price:1.5,note:'100 minutes.'}),'2027-01-01',state).get(APP).get('');
   assert.equal(enough(NEW)('X €1.50'),true,'never found so far: no need to open the page twice');
   const known={...NEW,rules:{'rome/x/100 minutes':{url:APP,labels:[]}}};
   assert.equal(enough(known)('X €1.50'),false);assert.equal(enough(known)('X €1.50, 100 minutes'),true);
+  const said=toRead(one({price:1.5,note:'Transfers included.'}),'2027-01-01',{...NEW,rules:{'rome/x/transfers':{url:APP,labels:['with # transfers']}}}).get(APP).get('');
+  assert.equal(said('X €1.50, no transfers'),false);assert.equal(said('X €1.50, with 2 transfers'),true);
   const away=toRead(one({price:1.5,note:'100 minutes.',watch:'https://b.it/fares'}),'2027-01-01',known);
   assert.equal(away.get(APP).get('')('Welcome'),false,'where it was found, even if the price is on another page');assert.equal(away.get('https://b.it/fares').get('')('€1.50'),true);
 });
@@ -229,6 +254,7 @@ test('the notice says the city, the ticket, the price in the app and where to lo
   assert.match(t,/https:\/\/a\.it\/2/);
   const other=notice({...EMPTY,rules:[{id:'rome',city:'Rome',name:'BIT',says:'100 minutes',url:'https://a.it/1',since:'2027-01-03'}],past:[{id:'madrid',city:'Madrid',names:['Single (31 December 2026)']}]},'who/prices');
   assert.match(other,/rules.*\n\n- \*\*Rome\*\*, BIT: 100 minutes in the app · \[open\]\(https:\/\/a\.it\/1\) · \[edit\]/);
+  assert.match(notice({...EMPTY,rules:[{...LINE,says:'transfers',was:'Valid # minutes with *free* transfers, ask @atm or <b>'}]},'who/prices'),/- \*\*Rome\*\*, BIT: the page no longer says “Valid … minutes with …free… transfers, ask …atm or …b…” · \[open\]/,'nothing in the words of a page can call somebody or become a link');
   assert.match(other,/passed.*\n\n- \*\*Madrid\*\*, Single \(31 December 2026\) · \[prices\].*#madrid\) · \[edit\]/);assert.doesNotMatch(other,/no longer exist/);
   assert.match(t,/San Marino.*Single, Pass.*\[prices\]\(https:\/\/github\.com\/who\/prices\/blob\/main\/PRICES\.md#san-marino\).*\[edit\]/);
 });

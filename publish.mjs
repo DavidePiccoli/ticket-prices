@@ -26,8 +26,8 @@ function followed(x,memory){
 }
 export function list({cities},repo,state={}){
   const rows=cities.map(c=>prices(c).map(x=>{
-    const seen=x.numbers.map(n=>({...n,...state.rules?.[`${c.id}/${n.key}`]})).filter(n=>n.labels); // the numbers in its rule that the daily check has found
-    return{x,price:followed(x,state.prices?.[`${c.id}/${x.key}`]),there:seen.filter(n=>!n.since),missing:seen.filter(n=>n.since)};
+    const seen=x.points.map(p=>({...p,...state.rules?.[`${c.id}/${p.key}`]})).filter(p=>p.labels); // the parts of its rule that the daily check has found
+    return{x,price:followed(x,state.prices?.[`${c.id}/${x.key}`]),there:seen.filter(p=>!p.since),missing:seen.filter(p=>p.since)};
   })), all=rows.flat(), total=l=>l.flat().length;
   const count=(n,one,of)=>`${n} ${one}${n===1?'':'s'} out of ${of}`, sentence=([text,url,label])=>text+(url?' '+link(label,url):'');
   return`# Prices and rules
@@ -39,10 +39,10 @@ Tap a price to open its official page. To correct a price or a rule, tap **edit*
 In the last column:
 
 - **✓** means that a program looks at that price every day, and lets you know if it changes: ${count(all.filter(r=>r.price.startsWith('✓')).length,'price',all.length)}.
-- **✓ rule** means that it does the same with a number written in the rule, like 100 minutes or €3: ${count(total(all.map(r=>r.there)),'number',total(all.map(r=>r.x.numbers)))}.
+- **✓ rule** means that it does the same with a part of the rule: how long the ticket lasts, an amount, or what the page says about transfers or the airport. That’s ${count(total(all.map(r=>r.there)),'part',total(all.map(r=>r.x.points)))}.
 - **In part** means that the price is on a page that may be out of date: every three months the program also asks you to have a look.
 
-Only a person can check the rest: the prices without a ✓, and the words of the rules, like transfers, the airport and who can buy a ticket.
+Only a person can check the rest: the prices without a ✓, and the parts of the rules it doesn’t follow, like who can buy a ticket.
 
 ${cities.map(c=>`[${c.name}](#${anchor(c.name)})`).join(' · ')}
 
@@ -52,7 +52,7 @@ ${cities.map((c,i)=>[`## ${c.name}`,
     c.ride,`Where to buy: ${c.where}`,
     ['| Ticket and rule | Price | Checked every day |','|:--|:--|:--|',
       ...rows[i].map(({x,price,there,missing})=>`| **${cell(x.name)}**${x.rule?`<br>${cell(x.rule)}`:''} | ${link(howMuch(x,c.cur),x.url)} | ${[price,
-        ...there.length?[`✓ rule: ${there.map(n=>n.says).join(', ')}`]:[],...missing.map(n=>`To check: ${n.says} missing since ${day(n.since)}`)].join('<br>')} |`)].join('\n'),
+        ...there.length?[`✓ rule: ${there.map(p=>p.says).join(', ')}`]:[],...missing.map(p=>`To check: ${p.says} missing since ${day(p.since)}`)].join('<br>')} |`)].join('\n'),
     ...[c.more,c.tip].filter(Boolean).map(v=>`Also in the app: ${sentence(v)}`),
     c.doubt&&`To verify: ${c.doubt}`].filter(Boolean).join('\n\n')).join('\n\n')}
 `;

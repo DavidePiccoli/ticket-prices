@@ -7,10 +7,10 @@ Tap a price to open its official page. To correct a price or a rule, tap **edit*
 In the last column:
 
 - **✓** means that a program looks at that price every day, and lets you know if it changes: 306 prices out of 344.
-- **✓ rule** means that it does the same with a number written in the rule, like 100 minutes or €3: 191 numbers out of 246.
+- **✓ rule** means that it does the same with a part of the rule: how long the ticket lasts, an amount, or what the page says about transfers or the airport. That’s 190 parts out of 345.
 - **In part** means that the price is on a page that may be out of date: every three months the program also asks you to have a look.
 
-Only a person can check the rest: the prices without a ✓, and the words of the rules, like transfers, the airport and who can buy a ticket.
+Only a person can check the rest: the prices without a ✓, and the parts of the rules it doesn’t follow, like who can buy a ticket.
 
 [Amsterdam](#amsterdam) · [Andorra la Vella](#andorra-la-vella) · [Athens](#athens) · [Barcelona](#barcelona) · [Belgrade](#belgrade) · [Berlin](#berlin) · [Bern](#bern) · [Bratislava](#bratislava) · [Brussels](#brussels) · [Bucharest](#bucharest) · [Budapest](#budapest) · [Chișinău](#chi%C8%99in%C4%83u) · [Copenhagen](#copenhagen) · [Dublin](#dublin) · [Helsinki](#helsinki) · [Kyiv](#kyiv) · [Lisbon](#lisbon) · [Ljubljana](#ljubljana) · [London](#london) · [Luxembourg](#luxembourg) · [Madrid](#madrid) · [Marseille](#marseille) · [Milan](#milan) · [Minsk](#minsk) · [Monaco](#monaco) · [Moscow](#moscow) · [Munich](#munich) · [Nicosia](#nicosia) · [Oslo](#oslo) · [Paris](#paris) · [Podgorica](#podgorica) · [Porto](#porto) · [Prague](#prague) · [Pristina](#pristina) · [Reykjavík](#reykjav%C3%ADk) · [Riga](#riga) · [Rome](#rome) · [Rotterdam](#rotterdam) · [San Marino](#san-marino) · [Sarajevo](#sarajevo) · [Skopje](#skopje) · [Sofia](#sofia) · [Stockholm](#stockholm) · [Tallinn](#tallinn) · [Tirana](#tirana) · [Vaduz](#vaduz) · [Valletta](#valletta) · [Vienna](#vienna) · [Vilnius](#vilnius) · [Warsaw](#warsaw) · [Zagreb](#zagreb) · [Zurich](#zurich)
 
@@ -535,7 +535,7 @@ Where to buy: From the driver, in cash. With a Motion card or credit in the Pame
 | **4-ride day pass**<br>After the fourth, all other rides that day are free. | [€8.70](https://publictransport.com.cy/cms/page/fares-and-cards) | ✓ [here](https://www.publictransport.com.cy/cms/page/cash-tickets) |
 | **7-day pass**<br>With a personal card it costs €33.40. | [€46.80](https://publictransport.com.cy/cms/page/fares-and-cards) | ✓ [here](https://www.publictransport.com.cy/cms/page/cash-tickets)<br>✓ rule: 7 days, €33.40 |
 | **30-day pass**<br>With a personal card it costs €66.90. | [€93.60](https://publictransport.com.cy/cms/page/fares-and-cards) | ✓ [here](https://www.publictransport.com.cy/cms/page/cash-tickets)<br>✓ rule: 30 days, €66.90 |
-| **Larnaca**<br>Direct Kapnos shuttle to Nicosia, in 40-60 minutes. | [€9](https://kapnosairportshuttle.com/) | In part: it’s still on [this page](https://kapnosairportshuttle.com/blog/cyprus-shuttle-airports), which may be out of date<br>✓ rule: 60 minutes |
+| **Larnaca**<br>Direct Kapnos shuttle to Nicosia, in 40-60 minutes. | [€9](https://kapnosairportshuttle.com/) | In part: it’s still on [this page](https://kapnosairportshuttle.com/blog/cyprus-shuttle-airports), which may be out of date |
 
 ## Oslo
 

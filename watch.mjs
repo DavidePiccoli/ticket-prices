@@ -36,13 +36,13 @@ const CURRENCY={EUR:'€|eur(?:[aeo]s?)?',GBP:'£|gbp',SEK:'kr(?:onor)?|sek',NOK
 const TIME={
   minute:"min(?:[uúū]|s?(?!\\p{L}))|mín(?:ú|(?!\\p{L}))|perc|λεπτ|мин|хв|['′’](?!\\p{L})",
   hour:'h(?:rs?)?(?!\\p{L})|hours?(?!\\p{L})|hor[ae]s?(?!\\p{L})|heure|orë|or[aeă](?!\\p{L})|stund|std(?!\\p{L})|uur|uren|timm|timer|tim(?!\\p{L})|tíma|klst|klukku|tun[tdn]|valand|val(?!\\p{L})|godz|hod(?:[ií]|(?!\\p{L}))|ór[aá]|čas|час|ч(?!\\p{L})|годин|гадз|sat(?:[ain]|(?!\\p{L}))|ur(?:[aein]|(?!\\p{L}))|[ώω]ρ',
-  day:'days?(?!\\p{L})|giorn|gg(?!\\p{L})|d[ií]as?(?!\\p{L})|dies(?!\\p{L})|jours?(?!\\p{L})|tage?n?(?!\\p{L})|dag|d[yø]gn|päiv|vrk|vuorok|päev|ööp|dien|parų|paros|dni|dzień|dob|dn[íůy]|den(?!\\p{L})|denn|deň|nap|zi(?:le|(?!\\p{L}))|дн|ден|дан|діб|доб|сут|дз[её]н|dan(?:a|(?!\\p{L}))|dnev|dit[ëeo]|[ηή]?μ[εέ]ρ',
+  day:'days?(?!\\p{L})|giorn|gg(?!\\p{L})|d[ií]as?(?!\\p{L})|dies(?!\\p{L})|jours?(?!\\p{L})|tage?n?(?!\\p{L})|dag|d[yø]gn|päiv|vrk|vuorok|päev|ööp|dien|parų|paros|dni|dzień|dob|dn[íůy]|den(?!\\p{L})|denn|de?ň|nap|zi(?:le|(?!\\p{L}))|дн|ден|дан|діб|доб|сут|дз[её]н|dan(?:a|(?!\\p{L}))|dnev|dit[ëeo]|[ηή]?μ[εέ]ρ',
   week:'week|settiman|seman|setman|semain|woche|veck|uke(?!\\p{L})|uge(?!\\p{L})|viik|nädal|nedēļ|savait|tydz|tygod|týd|týž|hét|heti|săpt|седм|tjed|sedm|teden|недел|jav|εβδομ|тиж|тыд|vik',
   month:'month|mes(?:i|es|e|os)?(?!\\p{L})|mois(?!\\p{L})|monat|maand|månad|måned|kuukau|kuu(?!\\p{L})|mēn|mėn|miesi|měs|mesia|hónap|havi|lun[iă]|месе|mjesec|mesec|muaj|μ[ήη]ν|місяц|месяц|mánu'};
 // Where does it say how long a ticket lasts? 90 minutes can also be 1h30, 60 minutes 1 hour, 7 days a week. But 24 hours are not a day: a day may end at midnight.
 function times(text,n,unit){
-  const start='(?<!\\d[.,:]?|\\p{L})', gap='[\\s\\-–‑(]*(?:de )?', more='(?!\\s?[0-5]\\d\\s?m|(?<=h)[0-5]\\d(?![\\d.,]))'; // 1h30 isn't an hour
-  const of=(n,u)=>`${start}(?<n>${n})${gap}(?:${TIME[u]})${u==='hour'?more:''}`, h=Math.trunc(n/60), rest=n%60;
+  const start='(?<!\\d[.,:]?|\\p{L})', gap='[\\s\\-–‑(]*(?:de )?', more='(?!\\s?[0-5]\\d\\s?m|(?<=h)[0-5]\\d(?![\\d.,]))', limit='(?!\\p{L}* (?:before|prior))'; // 1h30 isn't an hour, and “60 minutes before departure” isn't how long a ticket lasts
+  const of=(n,u)=>`${start}(?<n>${n})${gap}(?:${TIME[u]})${u==='hour'?more:''}${limit}`, h=Math.trunc(n/60), rest=n%60;
   const forms=[of(n,unit),...{
     minute:!h?[]:!rest?[of(h,'hour')]:[`${start}(?<n>${h})\\s?(?:${TIME.hour})\\p{L}*\\.?\\s?(?:\\p{L}{1,3} )?${rest}(?![\\d.,])`,...rest===30?[`${start}(?<n>${h})[.,]5${gap}(?:${TIME.hour})`]:[]],
     hour:[of(n*60,'minute')],day:n%7?[]:[of(n/7,'week')],week:[of(n*7,'day')],month:[]}[unit]];
@@ -58,6 +58,22 @@ function places(text,n,cur='EUR',unit){
   return forms.flatMap(f=>[...text.matchAll(new RegExp(f,'giud'))].map(m=>m.indices.groups.n[0]));
 }
 export const has=(text,...what)=>places(text,...what).length>0;
+
+// How the websites talk about transfers and the airport, each in its own language.
+const VEHICLE='(?:bus|tram|train|metro|line|vehicle|mean|mode|transport)';
+const ABOUT={
+  transfers:`transfer(?:s|red|ring)?(?!\\p{L})|chang(?:e|es|ing)(?= (?:\\p{L}+ ){0,3}${VEHICLE})|(?<=(?:no|with|without) )changes|umst(?:eig|ieg)|umgestieg|correspondance|tran?sbord|cambio?(?!\\p{L})|overst[ae]p|omstig|skifte?(?!\\p{L})|byt(?:a|en?)(?!\\p{L})|bytter?(?!\\p{L})|overgang|vaih(?:to|t|d)|ümberist|pārsē|persė[ds]|przesi[aą]|přest(?:up|oup)|prest[ouúa]p|átszáll|presj[ei]d|presed|преседа|преседн|schimb|corespondenț|прекачв|прекачув|смяна|ndërr|μετεπιβ|пер[ае]с[аеиі][дс]|skipti`,
+  airport:'airport(?!\\p{L})|flughafen|a[ée]rop(?:o|ue)rt|luchthaven|schiphol|lufthavn|flyplass|flygplats|lentoas|lennuja|lidost|oro uost|lotnisk|letišt|letisk|repülőt|rept[eé]r|letališ|aerodrom|zračn\\p{L}* luk|аеродром|а[еэ]р[оа]порт|летищ|αεροδρ|flugv[eö]ll'};
+const flat=text=>text.replace(/\d+/g,'#');
+// The sentence on one of these that is the closest to the ticket, if there's one nearby. near: the places of its price and of the numbers in its rule.
+export function saying(text,topic,near){
+  let at, far=250;
+  for(const m of text.matchAll(new RegExp(`(?<!\\p{L})(?:${ABOUT[topic]})`,'giu')))for(const p of near)if(Math.abs(m.index-p)<far){far=Math.abs(m.index-p);at=m.index}
+  if(at===undefined)return;
+  const from=Math.max(0,at-80), to=at+120, whole=i=>i<=0||i>=text.length||/\s/.test(text[i-1]+text[i]); // is there the edge of a word here?
+  const before=text.slice(from,at).replace(whole(from)?'':/^\S*\s/,''), after=text.slice(at,to).replace(whole(to)?'':/\s\S*$/,'');
+  return flat(before.split(/[.!?•|]\s/).at(-1)+after.split(/[.!?•|](?:\s|$)/)[0]).trim();
+}
 
 // The words before a price, to notice when they are followed by another one: with 1.50 written in two places the number alone wouldn't tell.
 // Every number in them becomes #, so that they stay the same when the prices around change.
@@ -171,7 +187,13 @@ const followable=x=>x.watch||!x.about&&x.price!==0; // an approximate or free on
 const phrase=(text,s)=>{const t=plain(text).replaceAll('"',''), w=plain(s);for(let i=t.indexOf(w);i>=0;i=t.indexOf(w,i+1))if(!/[\p{L}\d-]$/u.test(t.slice(0,i))&&!(/\d$/.test(w)&&/^[.,]?\d/.test(t.slice(i+w.length))))return true;return false};
 const findIn=(text,x,c,today)=>{const words=target(x).text;return words?{there:words.every(w=>w.split(' | ').some(one=>phrase(text,one)))}:(where=>({where,there:where.size>0}))(new Set(valid(x.price,today).flatMap(n=>places(text,n,c.cur))))};
 
-const findNumber=(text,n,c)=>{const where=new Set(places(text,n.n,c.cur,n.unit));return{where,there:where.size>0}};
+// The same for a part of the rule of x: a number, or what the page says about something. known: the sentence it said the last time
+const findPoint=(text,p,x,c,today,known)=>{
+  const at=p=>p.topic?[]:places(text,p.n,c.cur,p.unit);
+  if(!p.topic){const where=new Set(at(p));return{where,there:where.size>0}}
+  const said=known?.[0]??saying(text,p.topic,[...valid(x.price,today).flatMap(n=>places(text,n,c.cur)),...x.points.flatMap(at)]);
+  return{labels:[said],there:!!said&&flat(text).includes(said)};
+};
 
 export function toRead({cities},today,state){
   const pages=new Map, add=(u,w,test)=>{const p=pages.get(u)??pages.set(u,new Map).get(u);if(w||test||!p.size)p.set(w,[...p.get(w)??[],...test?[test]:[]])};
@@ -179,9 +201,9 @@ export function toRead({cities},today,state){
     const t=target(x);
     if(t.url!==x.url||!t.link)add(x.url,''); // the app opens this one: it has to exist
     if(followable(x))add(t.url,t.link,text=>findIn(text,x,c,today).there);
-    for(const n of x.numbers){ // only the ones already found on a page: for the others it isn't worth opening the browser
-      const url=state?.rules?.[`${c.id}/${n.key}`]?.url, test=text=>findNumber(text,n,c).there;
-      if(url===x.url)add(x.url,'',test);else if(url===keyOf(t))add(t.url,t.link,test);
+    for(const p of x.points){ // only the ones already found on a page: for the others it isn't worth opening the browser
+      const known=state?.rules?.[`${c.id}/${p.key}`], test=text=>findPoint(text,p,x,c,today,known.labels).there;
+      if(known?.url===x.url)add(x.url,'',test);else if(known?.url===keyOf(t))add(t.url,t.link,test);
     }
   }
   return new Map([...pages].map(([u,p])=>[u,new Map([...p].map(([w,tests])=>[w,text=>tests.every(f=>f(text))]))]));
@@ -193,7 +215,7 @@ const DATES=new RegExp(`(?:(\\d{1,2}) )?(${MONTHS.join('|')}) (\\d{4})`,'g');
 const dates=text=>[...(text||'').matchAll(DATES)].map(([says,n,m,y])=>({says,day:new Date(Date.UTC(y,MONTHS.indexOf(m)+(n?0:1),n??0)).toJSON().slice(0,10)}));
 
 // In the memory of the check a price it follows has "labels", the words before it on its page. "since" is the day it went missing and "sure" means that it was missing on another day too;
-// "unread" is the day its page stopped opening. A price it can't follow has only "why". The numbers in the rules are remembered in the same way, with the page where they were found.
+// "unread" is the day its page stopped opening. A price it can't follow has only "why". The parts of the rules are remembered in the same way, with the page where they were found; for transfers and the airport the label is the sentence itself.
 export function compare({cities},state,readings,today){
   const next={checked:today,prices:{},rules:{},pages:{}}, changed=[], rules=[], past=[], gone=[], byHand=[], first=[];
   let known=0, lost=0;
@@ -202,13 +224,13 @@ export function compare({cities},state,readings,today){
   function follow(before,was,c,read,find){
     if(before?.since)if(before.was!==was)before={labels:before.labels}; // somebody has corrected it: now the page has to say the new one
       else if(c.checked>before.since)before=undefined; // somebody has looked at it since and left it as it is: they're right
-    const text=read?.text, found=text?find(text):{there:false};
+    const text=read?.text, found=text?find(text,before?.labels):{there:false};
     // the words that came before it are followed by something else
     const followedBy=before?.labels.length&&text&&found.where?labelled(text).followedBy:()=>[], moved=!!before?.labels.some(l=>{const after=followedBy(l);return after.length&&after.every(p=>!found.where.has(p))});
     const there=found.there&&!moved, missing=there?false:moved||read?.whole?true:null;
     if(!there&&!before)return; // never seen on that page: nothing to compare with
     if(before&&!before.since&&missing!==null){known++;if(missing)lost++}
-    const labels=there?found.where?labelsOf(text,found.where):[]:before.labels, unread=missing===null?before.unread??today:undefined;
+    const labels=there?found.labels??(found.where?labelsOf(text,found.where):[]):before.labels, unread=missing===null?before.unread??today:undefined;
     if(unread&&!before.sure&&daysBetween(unread,today)>14)return;
     const{since,sure}=step(before,missing);
     return{labels,...since&&{since,was},...sure&&{sure},...unread&&{unread}};
@@ -227,13 +249,14 @@ export function compare({cities},state,readings,today){
       next.prices[key]=m??{why};
       if(m?.sure)changed.push({...place,name:x.name,amount:howMuch(x,c.cur),url:t.url,since:m.since});
       if(!m||t.remind)alone.push(x.name);
-      for(const n of x.numbers){
-        const key=`${c.id}/${n.key}`, pages=[keyOf(t),x.url], find=text=>findNumber(text,n,c), old=state.rules?.[key], before=pages.includes(old?.url)?old:undefined;
-        const url=before?.url??pages.find(u=>find(readings.get(u)?.text??'').there), text=readings.get(url)?.text, m=url&&follow(before,undefined,c,readings.get(url),find);
+      for(const p of x.points){
+        const key=`${c.id}/${p.key}`, pages=[keyOf(t),x.url], find=(text,known)=>findPoint(text,p,x,c,today,known), old=state.rules?.[key], was=p.topic&&`${x.rule} ${c.ride}`;
+        const corrected=was&&old?.since&&old.was!==was, before=pages.includes(old?.url)&&!corrected?old:undefined; // when somebody writes the rule again, the sentence to follow is the new one
+        const url=before?.url??pages.find(u=>find(readings.get(u)?.text??'').there), text=readings.get(url)?.text, m=url&&follow(before,was,c,readings.get(url),find);
         if(!m)continue;
         next.rules[key]={url,...m};
-        if(!before){const[p]=find(text).where;first.push(`${key}: “${text.slice(Math.max(0,p-60),p+100)}”`)}
-        if(m.sure)rules.push({...place,name:x.name,says:n.says,url:url===x.url?url:t.url,since:m.since});
+        if(!before){const[i]=find(text).where??[];first.push(`${key}: “${was?m.labels[0]:text.slice(Math.max(0,i-60),i+100)}”`)}
+        if(m.sure)rules.push({...place,name:x.name,says:p.says,...was&&{was:m.labels[0]},url:url===x.url?url:t.url,since:m.since});
       }
     }
     if(alone.length&&daysBetween(c.checked,today)>90)byHand.push({...place,names:alone});
@@ -247,10 +270,11 @@ export function compare({cities},state,readings,today){
 
 // ---------------------------------------------------------------- the notice: a single page on GitHub, always up to date. GitHub writes to the owner only when something is added.
 export function notice({changed,rules,past,gone,byHand},repo){
+  const quoted=words=>words.replace(/www\.|[^\p{L}\p{N}\s.,:;()€£$%&'’+–-]/giu,'…'); // the words of a page can't call anybody or become a link
   const line=(x,what,see)=>`- **${x.city}**, ${what} · ${see} · [edit](https://github.com/${repo}/edit/main/cities/${x.id}.json)`, inList=x=>line(x,x.names.join(', '),`[prices](https://github.com/${repo}/blob/main/PRICES.md#${anchor(x.city)})`);
   return[
     changed.length&&`These prices are no longer on their official page. They may have changed.\n\n${changed.map(x=>line(x,`${x.name}: ${x.amount} in the app`,`[open](${x.url})`)).join('\n')}`,
-    rules.length&&`These rules are no longer on their official page. They may have changed.\n\n${rules.map(x=>line(x,`${x.name}: ${x.says} in the app`,`[open](${x.url})`)).join('\n')}`,
+    rules.length&&`These rules are no longer on their official page. They may have changed.\n\n${rules.map(x=>line(x,`${x.name}: ${x.was?`the page no longer says “${quoted(x.was)}”`:`${x.says} in the app`}`,`[open](${x.url})`)).join('\n')}`,
     past.length&&`These rules have a day in them that has passed. They need to be written again.\n\n${past.map(inList).join('\n')}`,
     gone.length&&`These pages no longer exist. If the app has a link to one of them, it leads nowhere.\n\n${gone.map(x=>line(x,x.url,`[open](${x.url})`)).join('\n')}`,
     byHand.length&&`Nobody has checked these cities for three months, and the program can’t be sure of these prices by itself.\n\n${byHand.map(inList).join('\n')}`,
@@ -275,7 +299,7 @@ async function watch({NOW,PAUSE,GITHUB_REPOSITORY}){
   if(closed.length*4>pages.size*3)throw new Error(`only ${count(pages.size-closed.length,'page')} out of ${pages.size} could be read: it must be a fault`);
   const r=compare(data,state,readings,today), all=Object.values(r.state.prices);
   await writeFile('state.json',JSON.stringify(r.state,null,1)+'\n');
-  console.log(`${count(pages.size-closed.length,'page')} out of ${pages.size} read, ${count(all.filter(x=>x.labels).length,'price')} out of ${all.length} followed, ${count(Object.keys(r.state.rules).length,'number')} out of ${data.cities.flatMap(prices).flatMap(x=>x.numbers).length} in the rules.
+  console.log(`${count(pages.size-closed.length,'page')} out of ${pages.size} read, ${count(all.filter(x=>x.labels).length,'price')} out of ${all.length} followed, ${count(Object.keys(r.state.rules).length,'part')} of the rules out of ${data.cities.flatMap(prices).flatMap(x=>x.points).length}.
 No longer there: ${count(r.changed.length,'price')} and ${count(r.rules.length,'rule')}. ${count(r.gone.length,'page')} no longer exist. ${count(r.past.length,'city','cities')} with a day that has passed in the rules.
 Not read, or only in part:\n${closed.map(u=>`${readings.get(u).why??'in part'}  ${u}`).sort().join('\n')}
 Rules found for the first time, with the words around them:\n${r.first.join('\n')}`);
