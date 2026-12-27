@@ -94,7 +94,7 @@
   "athens/h24": {
    "labels": [
     "DAILY TICKET Full price: ",
-    "&bull;#-hour €",
+    "•#-hour €",
     "amounting to "
    ]
   },
@@ -668,7 +668,7 @@
    ]
   },
   "ljubljana/air.Brnik": {
-   "why": "absent"
+   "labels": []
   },
   "london/tap.price": {
    "labels": [
@@ -1456,7 +1456,8 @@
    "labels": [
     "електронски ",
     "#,# сите линии "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "skopje/c": {
    "labels": [
@@ -1466,18 +1467,21 @@
     "сите линии #,# #,# ",
     "еден правец ",
     "деца два правци "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "skopje/g": {
    "labels": [
     "дневен билет сите линии "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "skopje/m": {
    "labels": [
     "#(еден) Месечен билет градски линии ",
     "#(еден) Месечен билет градски линии #.#,# "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "skopje/air.Airport bus": {
    "labels": [
@@ -1654,43 +1658,50 @@
    "labels": [
     "fare of €",
     "(Winter) €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "valletta/c12": {
    "labels": [
     "Travel Cards €",
     "card costs €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "valletta/f4": {
    "labels": [
     "Started From €",
     "Offers €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "valletta/e7": {
    "labels": [
     "and costs €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "valletta/f7": {
    "labels": [
     "Days # days Unlimited Travel – Non-shareable Available through: Sales Offices Ticket Machines Retail Outlets tallinja app Get Started €",
     "Services €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "valletta/air.Bus X4": {
    "labels": [
     "fare of €",
     "(Winter) €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "valletta/air.TD direct routes": {
    "labels": [
     "Routes (N) €",
     "Services (S) €",
     "Routes (TD) €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "vienna/s": {
    "why": "absent"
@@ -1758,7 +1769,8 @@
   "vilnius/air.Vilnius, train": {
    "labels": [
     "Station costs €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "warsaw/m75": {
    "labels": [
