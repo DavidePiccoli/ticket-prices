@@ -3,8 +3,8 @@
   "country": "Portugal",
   "alias": "Lisboa Lisbona",
   "checked": "2026-12-26",
-  "ride": "One ride: up to 60 minutes on the metro and on Carris trams and buses, transfers included.",
-  "where": "Your contactless card is all you need, on the metro and on Carris trams and buses. To pay a little less, load credit onto a navegante card at the metro ticket machines.",
+  "ride": "One ride: a metro trip, or 60 minutes on Carris trams and buses. Metro plus bus counts as two, except with the Carris/Metro ticket.",
+  "where": "Your contactless card is all you need, on the metro and on Carris trams and buses. To pay less, load credit onto a navegante card at the metro ticket machines: it's called zapping.",
   "app": {
     "name": "navegante",
     "ios": 6484591306,
@@ -16,7 +16,7 @@
   "tap": {
     "price": [1.92, "2027-01-01", 1.99],
     "url": "https://www.metrolisboa.pt/en/buy/",
-    "note": "This is the metro price. On Carris trams and buses it may be different."
+    "note": "This is the metro price. On Carris trams and buses you pay every time you get on, and it costs more: on trams, almost double."
   },
   "items": [
     {
@@ -25,7 +25,7 @@
       "name": "Single ride with zapping",
       "price": [1.72, "2027-01-01", 1.79],
       "rides": 1,
-      "note": "Pay-as-you-go credit on a navegante card.",
+      "note": "Pay-as-you-go credit on a navegante card. If you change between metro and tram or bus, you pay again.",
       "url": "https://www.metrolisboa.pt/en/buy/"
     },
     {
@@ -34,7 +34,7 @@
       "name": "Carris/Metro ticket",
       "price": [1.90, "2027-01-01", 2],
       "rides": 1,
-      "note": "A single ticket on a navegante card.",
+      "note": "60 minutes on the metro and on Carris trams and buses, transfers included, but not two metro trips in a row. On a navegante card.",
       "url": "https://www.metrolisboa.pt/en/buy/"
     },
     {

@@ -35,7 +35,7 @@ function whyPrice(x,m,shut,gone){ // gone: the page that no longer exists, if th
   return url===x.url?closed(x,m.why):`The program looks for it on ${where(x,url)}, which ${SHUT[gone?'gone':m.why]}.`;
 }
 const HAND={airport:'The program can’t understand what the page says about the airport.','who can use it':'The program can’t understand this: every website writes it in its own way.'};
-const whyPart=(x,p,m,kept,shut)=>HAND[p.says]??(m?found(x,m,address(m.url),kept.has(m.url),shut):shut?closed(x,shut)
+const whyPart=(x,p,m,kept,shut)=>HAND[p.says]??(!m?NOT_YET:m.url?found(x,m,address(m.url),kept.has(m.url),shut):shut?closed(x,shut)
   :p.n?`The program can’t find “${p.says}” on the ${own(x)}${p.unit?': it may be written in another way':''}.`:`The program can’t find anything about transfers next to the price on the ${own(x)}.`);
 // what to check: “the price”, “that it lasts 24 hours”, “the €3”; for who can use a ticket there's no short way to say it, so it's the rule itself
 const WHAT={transfers:'if transfers are included',airport:'if the airport is included'};
@@ -46,7 +46,7 @@ function rows(c,state={}){
   const all=prices(c), memory=x=>state.prices?.[`${c.id}/${x.key}`], part=p=>state.rules?.[`${c.id}/${p.key}`];
   const kept=new Set(all.filter(x=>memory(x)?.labels&&!target(x).remind).map(x=>keyOf(target(x)))); // the pages that are kept up to date, as far as we know
   const page=u=>state.pages?.[u], open=[...kept].map(address), shut=x=>open.includes(x.url)?undefined:page(x.url)?.why; // where a price is followed the page isn't closed, even if today it didn't open
-  const checks=(x,parts)=>parts.map(p=>[what(p,x),HAND[p.says]||memory(x)?whyPart(x,p,part(p),kept,shut(x)):NOT_YET,part(p)?.since]).filter(([,why])=>why);
+  const checks=(x,parts)=>parts.map(p=>[what(p,x),whyPart(x,p,part(p),kept,shut(x)),part(p)?.since]).filter(([,why])=>why);
   // what counts as one ride has no page of its own. It opens where the program has found all of it, or else the page of the ticket that says the same things; the one of a card comes last, because it often only says how to pay
   const one=ride(c), seen=one.points.map(p=>part(p)?.url), same=x=>x.points.filter(p=>one.points.some(q=>q.says===p.says)).length, card=x=>x.key.startsWith('tap.');
   const about=all.filter(x=>x.ride).sort((a,b)=>same(b)-same(a)||seen.includes(b.url)-seen.includes(a.url)||card(a)-card(b))[0]??all[0], trip={...about,name:'',rule:c.ride,...seen.every(u=>kept.has(u))&&seen.length&&{url:address(seen[0])}};

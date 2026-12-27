@@ -26,7 +26,7 @@
       "name": "GVB 1-hour ticket",
       "price": [3.40, "2027-01-01", 3.70],
       "rides": 1,
-      "note": "GVB trams, buses and metro, transfers included.",
+      "note": "GVB trams, buses and metro, transfers included. Not valid on night buses.",
       "url": "https://www.gvb.nl/en/prices"
     },
     {

@@ -3,7 +3,7 @@
   "country": "Spain",
   "alias": "",
   "checked": "2026-12-26",
-  "ride": "One ride: a metro trip with all its changes, or one bus. Metro plus bus counts as two.",
+  "ride": "One ride: a metro trip with all its changes, or one bus. Metro plus bus counts as two. So do two buses, unless you have the BicibúsEMT ticket.",
   "where": "At the metro ticket machines, on a Tarjeta Multi card that you pay for separately the first time. You can also tap your contactless card at the gate.",
   "app": {
     "name": "Metro de Madrid",
@@ -37,6 +37,14 @@
       "rides": 10,
       "note": "Zone A metro and EMT buses; several people can share it.",
       "url": "https://www.crtm.es/billetes-y-tarifas/buscador/sencillos-y-10-viajes/"
+    },
+    {
+      "id": "bb",
+      "kind": "ticket",
+      "name": "BicibúsEMT, 90 minutes",
+      "price": 1.80,
+      "note": "All the EMT buses and bicimad shared bikes you take in 90 minutes, except the airport express. Only in the EMT Madrid and Madrid Mobility 360 apps.",
+      "url": "https://www.emtmadrid.es/ViajarenBus/Titulosytarifas?lang=es-ES"
     },
     {
       "id": "t1",

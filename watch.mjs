@@ -219,7 +219,7 @@ const DATES=new RegExp(`(?:(\\d{1,2}) )?(${MONTHS.join('|')}) (\\d{4})`,'g');
 const dates=text=>[...(text||'').matchAll(DATES)].map(([says,n,m,y])=>({says,day:new Date(Date.UTC(y,MONTHS.indexOf(m)+(n?0:1),n??0)).toJSON().slice(0,10)}));
 
 // In the memory of the check a price it follows has "labels", the words before it on its page. "since" is the day it went missing and "sure" means that it was missing on another day too;
-// "unread" is the day its page stopped opening. A price it can't follow has only "why". The parts of the rules are remembered in the same way, with the page where they were found; for transfers the label is the sentence itself.
+// "unread" is the day its page stopped opening. A price it can't follow has only "why". The parts of the rules are remembered in the same way, with the page where they were found, so one that isn't there at all has been written since the last check; for transfers the label is the sentence itself.
 // Of the pages it remembers only the ones it couldn't read, with the reason: it's in the list too, for whoever has to check them. For the ones that no longer exist there are "since" and "sure" too.
 const shut=r=>r.gone?'gone':r.why??(r.whole?undefined:'refused');
 export function compare({cities},state,readings,today){
@@ -260,8 +260,8 @@ export function compare({cities},state,readings,today){
       const key=`${c.id}/${p.key}`, find=u=>(text,known)=>findPart(text,p,c,today,known,u), old=state.rules?.[key], was=p.n?undefined:p.rule;
       const corrected=was&&old?.since&&old.was!==was, before=p.pages.has(old?.url)&&!corrected?old:undefined; // when somebody writes the rule again, the sentence to follow is the new one
       const url=before?.url??[...p.pages.keys()].find(u=>find(u)(readings.get(u)?.text??'').there), text=readings.get(url)?.text, m=url&&follow(before,was,c,readings.get(url),find(url));
+      next.rules[key]=m?{url,...m}:{why:'absent'};
       if(!m)continue;
-      next.rules[key]={url,...m};
       if(!before){const[i]=find(url)(text).where??[];first.push(`${key}: “${was?m.labels[0]:text.slice(Math.max(0,i-60),i+100)}”`)}
       if(m.sure)rules.push({...place,name:p.name,says:p.says,...was&&{was:m.labels[0]},url:p.pages.get(url).url,since:m.since});
     }

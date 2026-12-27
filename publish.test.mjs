@@ -5,7 +5,7 @@ import {existsSync,mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {anchor,howMuch,list} from './publish.mjs';
-import {validate} from './validate.mjs';
+import {prices,validate} from './validate.mjs';
 
 const RATES='{"date":"2026-12-23","values":{"GBP":0.8367}}';
 const city=(name,other={})=>({name,country:'Italy',alias:'',checked:'2026-12-23',where:'At ticket machines.',items:[
@@ -81,7 +81,7 @@ test('the list: every city with its date, the link to edit it, and a table with 
     ['**BIT**<br>100 minutes.',`[€1.50](${BIT})`],['**Roma 24h**<br>24 hours.',`[€8.50, from 1 July 2027 €9](${DAY})`]],'the price is the link to its page');
 });
 test('the last column says what a person has to check and why, or that there’s nothing to check',()=>{
-  const t=write(city('Rome'),{prices:{'rome/bit':{labels:['BIT €']},'rome/r24':{why:'refused'}},rules:{'rome/bit/100 minutes':{url:BIT,labels:[]}},pages:{[DAY]:{why:'refused'}}});
+  const t=write(city('Rome'),{prices:{'rome/bit':{labels:['BIT €']},'rome/r24':{why:'refused'}},rules:{'rome/bit/100 minutes':{url:BIT,labels:[]},'rome/r24/24 hours':{why:'absent'}},pages:{[DAY]:{why:'refused'}}});
   assert.deepEqual(rows(t).map(r=>r[2]),[DONE,'**Check the price and that it lasts 24 hours.** The official page doesn’t let programs in.']);
   assert.match(t,/\*\*Prices to check, 1 out of 2:\*\* \[Rome\]\(#rome\) 1\n/);assert.match(t,/\*\*How many things to check in each city:\*\* \[Rome\]\(#rome\) 1\n/);
   const all=write(city('Rome'),{prices:{'rome/bit':{labels:[]},'rome/r24':{labels:[]}},rules:{'rome/bit/100 minutes':{url:BIT,labels:[]},'rome/r24/24 hours':{url:DAY,labels:[]}},pages:{}});
@@ -107,7 +107,7 @@ test('the reason why a person has to check a price',()=>{
 });
 test('the reason why a person has to check a part of a rule',()=>{
   const why=(name,note,rules={},page,watch)=>{const c=city('Rome');Object.assign(c.items[0],{name,note,watch});c.items[1].watch={url:NEWS,remind:1};
-    return checks(write(c,{prices:{'rome/bit':{labels:[]},'rome/r24':{labels:[]}},rules:Object.fromEntries(Object.entries(rules).map(([k,v])=>['rome/bit/'+k,{labels:[],...v}])),pages:page?{[BIT]:{why:page}}:{}}),name)};
+    return checks(write(c,{prices:{'rome/bit':{labels:[]},'rome/r24':{labels:[]}},rules:Object.fromEntries([...prices(c)[0].points.map(p=>['rome/'+p.key,{why:'absent'}]),...Object.entries(rules).map(([k,v])=>['rome/bit/'+k,{labels:[],...v}])]),pages:page?{[BIT]:{why:page}}:{}}),name)};
   assert.deepEqual(why('24-hour pass','From the driver it costs €3.'),['**Check that it lasts 24 hours.** The program can’t find “24 hours” on the official page: it may be written in another way.','**Check the €3.** The program can’t find “€3” on the official page.']);
   assert.deepEqual(why('BIT','75 minutes, transfers included.'),['**Check the 75 minutes.** The program can’t find “75 minutes” on the official page: it may be written in another way.','**Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page.']);
   assert.deepEqual(why('BIT','75 minutes, transfers included.',{},'refused','https://www.trenitalia.com/lazio'),['**Check the 75 minutes and if transfers are included.** The official page doesn’t let programs in.']);
@@ -118,9 +118,14 @@ test('the reason why a person has to check a part of a rule',()=>{
   assert.deepEqual(why('BIT','75 minutes, transfers included.',{'75 minutes':{url:NEWS},transfers:{url:BIT}}),[`**Check the 75 minutes.** The program only finds this on [another page](${NEWS}), which may be out of date.`]);
   assert.deepEqual(why('BIT','75 minutes, transfers included.',{'75 minutes':{url:BIT},transfers:{url:BIT}}),[DONE]);
 });
+test('a rule written since the last check hasn’t been looked for yet, even if the price of its ticket is followed',()=>{
+  const why=rules=>checks(write(city('Rome'),{prices:{'rome/bit':{labels:[]},'rome/r24':{labels:[]}},rules,pages:{}}),'BIT');
+  assert.deepEqual(why({}),['**Check the 100 minutes.** The program hasn’t looked for this yet.']);
+  assert.deepEqual(why({'rome/bit/100 minutes':{why:'absent'}}),['**Check the 100 minutes.** The program can’t find “100 minutes” on the official page: it may be written in another way.']);
+});
 test('what has gone from its page is marked “Check now”, and the top says in which cities',()=>{
   const since='2027-01-02', c=city('Rome');c.items[1].watch={url:NEWS,link:'Price list'};
-  const t=write(c,{prices:{'rome/bit':{labels:[],since},'rome/r24':{labels:[]}},rules:{'rome/r24/24 hours':{url:`${NEWS} → Price list`,labels:[],since}},pages:{}});
+  const t=write(c,{prices:{'rome/bit':{labels:[],since},'rome/r24':{labels:[]}},rules:{'rome/bit/100 minutes':{why:'absent'},'rome/r24/24 hours':{url:`${NEWS} → Price list`,labels:[],since}},pages:{}});
   assert.deepEqual(checks(t,'BIT'),['**Check now: the price.** This was on the official page, but it’s been missing since 2 January 2027. It may have changed.','**Check the 100 minutes.** The program can’t find “100 minutes” on the official page: it may be written in another way.']);
   assert.deepEqual(checks(t,'Roma 24h'),[`**Check now: that it lasts 24 hours.** This was on [another page](${NEWS}), but it’s been missing since 2 January 2027. It may have changed.`]);
   assert.match(t,/\n\*\*To check now:\*\* \[Rome\]\(#rome\) 2\n/);assert.doesNotMatch(write(city('Rome')),/To check now/);
@@ -137,7 +142,7 @@ test('a rule found on a page that may stay old isn’t among the sure ones: the 
   assert.deepEqual(why({why:'about'},DAY)[1],'**Check that it lasts 24 hours.** The official page may be out of date, so the program can’t be sure.','it can be an announcement, which stays as it is for ever');
 });
 test('what counts as one ride is in the table like a ticket, with the page where it can be checked',()=>{
-  const rome=(text,rules,pages={},watch)=>{const c=city('Rome',{ride:text});c.items[0].watch=watch;return write(c,{prices:{'rome/bit':{labels:[]},'rome/r24':{labels:[]}},rules:{'rome/bit/100 minutes':{url:BIT,labels:[]},'rome/r24/24 hours':{url:DAY,labels:[]},...rules},pages})};
+  const rome=(text,rules,pages={},watch)=>{const c=city('Rome',{ride:text});c.items[0].watch=watch;return write(c,{prices:{'rome/bit':{labels:[]},'rome/r24':{labels:[]}},rules:{'rome/bit/100 minutes':{url:BIT,labels:[]},'rome/r24/24 hours':{url:DAY,labels:[]},'rome/one.ride/90 minutes':{why:'absent'},'rome/one.ride/transfers':{why:'absent'},...rules},pages})};
   const text='One ride: up to 90 minutes, transfers included.', row=['**One ride:** up to 90 minutes, transfers included.',`[open the page](${BIT})`], minutes={'rome/one.ride/90 minutes':{url:BIT,labels:[]}};
   assert.deepEqual(rows(rome(text,minutes))[0],[...row,'**Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page.']);
   assert.deepEqual(rows(rome(text,{},{[BIT]:{why:'refused'}},'https://www.trenitalia.com/lazio'))[0],[...row,'**Check the 90 minutes and if transfers are included.** The official page doesn’t let programs in.']);

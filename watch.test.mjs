@@ -53,7 +53,7 @@ const whole=x=>typeof x==='string'?{text:x,whole:true}:x;
 const NEW={prices:{},rules:{},pages:{}}, names=l=>l.map(x=>x.name);
 const on=(data,state,today,pages)=>compare(data,state,new Map(Object.entries(pages).map(([u,x])=>[u,whole(x)])),today);
 const day=(state,today,one,two='Pass 35 €')=>on(DATA,state,today,{'https://a.it/1':one,'https://a.it/2':two});
-const followed=r=>Object.keys(r.state.prices).filter(k=>r.state.prices[k].labels), why=(r,k)=>r.state.prices['rome/'+k]?.why;
+const followed=(r,what='prices')=>Object.keys(r.state[what]).filter(k=>r.state[what][k].labels), why=(r,k)=>r.state.prices['rome/'+k]?.why;
 
 test('a price never found on its page doesn’t set anything off, and it says why it can’t be followed',()=>{
   const r=day(NEW,'2027-01-02','BIT €1.50');
@@ -180,12 +180,17 @@ const APP='https://a.it/app', at=(...texts)=>texts.map(t=>({[APP]:t})), rules=r=
 test('the times and the amounts written in a rule are followed like the prices',()=>{
   const x={price:1.5,name:'BIT',note:'100 minutes from first validation. On board it costs €3.'};
   const first=passes(x,at('BIT € 1,50 valido 100 minuti'));
-  assert.deepEqual(Object.keys(first.state.rules),['rome/x/100 minutes'],'€3 isn’t on the page: a person has to look');
+  assert.deepEqual(followed(first,'rules'),['rome/x/100 minutes'],'€3 isn’t on the page: a person has to look');
   const r=passes(x,at('BIT € 1,50 valido 100 minuti','BIT € 1,50 valido 75 minuti','BIT € 1,50 valido 75 minuti'));
   assert.deepEqual(rules(r),['BIT, 100 minutes, 2027-01-02']);assert.deepEqual(r.changed,[],'the price is still there');assert.equal(r.rules[0].url,APP);
   assert.deepEqual(rules(passes(x,at('BIT € 1,50 valido 100 minuti','BIT € 1,50 valido 75 minuti','BIT € 1,50 valido 100 minuti'))),[],'only for a day');
   assert.deepEqual(rules(passes(x,at('BIT € 1,50 a bordo € 3','BIT € 1,50 a bordo € 4','BIT € 1,50 a bordo € 4'))),['BIT, €3, 2027-01-02']);
   assert.deepEqual(rules(passes(x,at('Singolo valido 100 minuti. Notturno 100 minuti','Singolo valido 75 minuti. Notturno 100 minuti','Singolo valido 75 minuti. Notturno 100 minuti'))),['BIT, 100 minutes, 2027-01-02'],'the same number for another ticket doesn’t count');
+});
+test('it remembers the parts of a rule it has looked for and hasn’t found: the list says so to whoever has to check them',()=>{
+  const x={price:1.5,note:'100 minutes, transfers included.'}, r=passes(x,at('X €1.50','X €1.50 valid 100 minutes','X €1.50 valid 100 minutes'));
+  assert.deepEqual(r.state.rules['rome/x/transfers'],{why:'absent'});assert.deepEqual(r.state.rules['rome/x/100 minutes'].labels,['€#.# valid '],'found the day after');
+  assert.deepEqual(rules(r),[]);assert.deepEqual(passes(x,[{}]).state.rules['rome/x/100 minutes'],{why:'absent'},'not even when the page didn’t open: the list has the reason in the memory of the page');
 });
 test('a rule can be on the page the app opens while the price is on another one',()=>{
   const x={price:1.5,note:'100 minutes.',watch:'https://b.it/fares'}, day=rule=>({[APP]:`Valid for ${rule} minutes`,'https://b.it/fares':'Single €1.50'});
@@ -206,7 +211,7 @@ test('what the page says about transfers next to the ticket is followed too',()=
 });
 test('a sentence about transfers counts only next to the ticket, by its price or how long it lasts',()=>{
   const x={price:1.5,note:'Transfers included, airport not included.'}, far=' and more'.repeat(40);
-  const found=text=>Object.keys(passes(x,at(text)).state.rules);
+  const found=text=>followed(passes(x,at(text)),'rules');
   assert.deepEqual(found('X €1.50, transfers included. Not valid to the airport.'),['rome/x/transfers'],'the airport is for a person');
   assert.deepEqual(found(`X €1.50${far} transfers`),[]);assert.deepEqual(found('Transfers included'),[],'the ticket isn’t there');
   assert.equal(saying('Airport bus €6. Single €1.50 with transfers! Night bus with transfers',[24]),'Single €#.# with transfers','the closest one');
@@ -223,7 +228,7 @@ test('what counts as one ride is looked for on the pages of all the tickets it�
 });
 test('on a page only the prices of its own tickets lead to a sentence about transfers: another price can belong to a ticket the app doesn’t have',()=>{
   const data={cities:[{id:'madrid',name:'Madrid',checked:'2027-01-01',ride:'One ride: a metro trip with all its changes.',items:[{id:'s',name:'Single',rides:1,price:1.5,url:'https://a.it/s'},{id:'ten',name:'10-trip ticket',rides:10,price:7.3,url:'https://a.it/ten'}]}]};
-  const other='The first trip costs €1.50, and when you change bus with the app you pay €0.30 more.', found=ten=>Object.values(on(data,NEW,'2027-01-01',{'https://a.it/s':'Single €1.50','https://a.it/ten':ten}).state.rules).map(r=>r.url);
+  const other='The first trip costs €1.50, and when you change bus with the app you pay €0.30 more.', found=ten=>Object.values(on(data,NEW,'2027-01-01',{'https://a.it/s':'Single €1.50','https://a.it/ten':ten}).state.rules).flatMap(r=>r.url??[]);
   assert.deepEqual(found(`Ten trips €7.30. ${'Where to buy it. '.repeat(20)}${other}`),[]);
   assert.deepEqual(found(`Ten trips €7.30. You can change trains as you like. ${other}`),['https://a.it/ten']);
 });
@@ -253,7 +258,7 @@ test('before saying that a rule is no longer there it opens the page in the brow
 test('if a person has looked at a rule since it went missing and has left it, they’re right',()=>{
   const x={price:1.5,note:'100 minutes.'}, r=passes(x,at('€1.50, 100 minutes','€1.50, 75 minutes','€1.50, 75 minutes'));
   const after=compare(one(x,{checked:'2027-01-04'}),r.state,new Map([[APP,whole('€1.50, 75 minutes')]]),'2027-01-04');
-  assert.deepEqual(after.rules,[]);assert.deepEqual(after.state.rules,{});
+  assert.deepEqual(after.rules,[]);assert.deepEqual(after.state.rules,{'rome/x/100 minutes':{why:'absent'}});
   const corrected=compare(one({...x,note:'75 minutes.'}),r.state,new Map([[APP,whole('€1.50, 75 minutes')]]),'2027-01-04');
   assert.deepEqual(corrected.rules,[]);assert.deepEqual(Object.keys(corrected.state.rules),['rome/x/75 minutes']);
 });

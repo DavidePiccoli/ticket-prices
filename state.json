@@ -1913,6 +1913,12 @@
     "bike) € #,# Order GVB "
    ]
   },
+  "amsterdam/h1/transfers": {
+   "why": "absent"
+  },
+  "amsterdam/g1/24 hours": {
+   "why": "absent"
+  },
   "amsterdam/g2/48 hours": {
    "url": "https://www.gvb.nl/en/prices",
    "labels": [
@@ -2000,6 +2006,15 @@
     "Payments "
    ]
   },
+  "athens/one.ride/transfers": {
+   "why": "absent"
+  },
+  "barcelona/s/transfers": {
+   "why": "absent"
+  },
+  "barcelona/tc/transfers": {
+   "why": "absent"
+  },
   "barcelona/h1/24 hours": {
    "url": "https://www.holabarcelona.com/tickets/hola-bcn-barcelona-travel-card",
    "labels": [
@@ -2031,6 +2046,15 @@
     "or # days (",
     "consecutive days ("
    ]
+  },
+  "barcelona/tu/30 days": {
+   "why": "absent"
+  },
+  "barcelona/one.ride/75 minutes": {
+   "why": "absent"
+  },
+  "barcelona/one.ride/transfers": {
+   "why": "absent"
   },
   "berlin/h24/24 hours": {
    "url": "https://www.vbb.de/tickets/tagestickets/24-stunden-karte/",
@@ -2083,6 +2107,9 @@
    ],
    "unread": "2026-12-27"
   },
+  "bern/one.ride/transfers": {
+   "why": "absent"
+  },
   "bratislava/tap.price/30 minutes": {
    "url": "https://www.idsbk.sk/en/ticket-prices/single-tickets/",
    "labels": [
@@ -2094,6 +2121,9 @@
    "labels": [
     "€ # regio zones or #+# / "
    ]
+  },
+  "bratislava/tap.price/24 hours": {
+   "why": "absent"
   },
   "bratislava/m30/30 minutes": {
    "url": "https://www.idsbk.sk/en/ticket-prices/single-tickets/",
@@ -2139,6 +2169,9 @@
     "ticket - prices from # Jun # Validity (zone/time) Basic Reduced zones # + # / # hours #,# € #,# € zones # + # / # hours "
    ]
   },
+  "bratislava/g7/7 days": {
+   "why": "absent"
+  },
   "bratislava/g7/168 hours": {
    "url": "https://www.idsbk.sk/en/ticket-prices/day-tickets/",
    "labels": [
@@ -2165,6 +2198,9 @@
    "labels": [
     "Reduced # regio zones or #+# / "
    ]
+  },
+  "bratislava/one.ride/transfers": {
+   "why": "absent"
   },
   "brussels/g/1 day": {
    "url": "https://www.stib-mivb.be/transport-rules-and-fares → Download the fares decree",
@@ -2267,6 +2303,9 @@
     "subway / "
    ]
   },
+  "bucharest/one.ride/transfers": {
+   "why": "absent"
+  },
   "budapest/s/700 Ft": {
    "url": "https://bkk.hu/en/tickets-and-passes/prices/",
    "labels": [
@@ -2279,11 +2318,17 @@
     "travelcards "
    ]
   },
+  "budapest/m30/transfers": {
+   "why": "absent"
+  },
   "budapest/m90/90 minutes": {
    "url": "https://bkk.hu/en/tickets-and-passes/prices/",
    "labels": [
     "travelcards #-minute ticket # Ft Read more "
    ]
+  },
+  "budapest/m90/transfers": {
+   "why": "absent"
   },
   "budapest/h24/24 hours": {
    "url": "https://bkk.hu/en/tickets-and-passes/prices/",
@@ -2299,6 +2344,9 @@
     "purchase Budapest Card for # hours -#% Now with a #% discount! # # Ft # # Ft Read more, purchase Budapest Card for ",
     "Budapest Card – "
    ]
+  },
+  "budapest/one.ride/transfers": {
+   "why": "absent"
   },
   "copenhagen/c1/24 hours": {
    "url": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass",
@@ -2344,6 +2392,9 @@
    "labels": [
     "surcharge of "
    ]
+  },
+  "copenhagen/one.ride/transfers": {
+   "why": "absent"
   },
   "dublin/v1/1 day": {
    "url": "https://about.leapcard.ie/leap-visitor-card",
@@ -2451,6 +2502,9 @@
     "Child # to #, "
    ]
   },
+  "helsinki/m/30 days": {
+   "why": "absent"
+  },
   "helsinki/one.ride/80 minutes": {
    "url": "https://helsinkiplanner.com/helsinki-public-transport-guide/",
    "labels": [
@@ -2516,6 +2570,12 @@
     "# zones # zones Payment using credit on the Urbana Card* Single fare including transfers within # minutes #,# #,# #,# EMV contactless card (Visa and Mastercard) Single fare #,# #,# #,#"
    ]
   },
+  "ljubljana/sl1/1 day": {
+   "why": "absent"
+  },
+  "ljubljana/sl7/7 days": {
+   "why": "absent"
+  },
   "ljubljana/air.Brnik/€3": {
    "url": "https://arriva.si/en/timetables/?departure=Brnik%2Fairport+Ljubljana&departure_id=165195&departure=Brnik%2Fairport+Ljubljana&destination=Ljubljana+AP&destination_id=138922",
    "labels": [
@@ -2542,6 +2602,12 @@
     "holidays.\"},\"cost\":\""
    ]
   },
+  "london/bus/£5.55": {
+   "why": "absent"
+  },
+  "london/bus/transfers": {
+   "why": "absent"
+  },
   "luxembourg/p2/2 hours": {
    "url": "https://www.mobiliteit.lu/en/fares-and-practical-information/free-public-transport-and-fares/",
    "labels": [
@@ -2557,6 +2623,9 @@
     "#-day ticket €# Booklet of # ",
     "ticket €# €# "
    ]
+  },
+  "luxembourg/pm/1 month": {
+   "why": "absent"
   },
   "madrid/s/€1.50": {
    "url": "https://www.metromadrid.es/en/viaja-en-metro/titulos-y-tarifas/tarifas",
@@ -2634,6 +2703,12 @@
    ],
    "unread": "2026-12-27"
   },
+  "madrid/one.ride/transfers": {
+   "why": "absent"
+  },
+  "marseille/tap.price/transfers": {
+   "why": "absent"
+  },
   "marseille/h24/24 hours": {
    "url": "https://www.rtm.fr/tarifs/pass-24h",
    "labels": [
@@ -2654,6 +2729,9 @@
     "valable "
    ]
   },
+  "marseille/air.Marseille Provence/€26": {
+   "why": "absent"
+  },
   "marseille/one.ride/59 minutes": {
    "url": "https://www.rtm.fr/tarifs/carte-10-voyages",
    "labels": [
@@ -2672,6 +2750,9 @@
     "ticket Valid for ",
     "valid for "
    ]
+  },
+  "milan/ord/transfers": {
+   "why": "absent"
   },
   "milan/c10/90 minutes": {
    "url": "https://www.atm.it/en/ViaggiaConNoi/Biglietti/Pages/tickets_milan.aspx",
@@ -2700,6 +2781,9 @@
     "monthly: € "
    ]
   },
+  "milan/ann/12 months": {
+   "why": "absent"
+  },
   "milan/ann/€200": {
    "url": "https://www.atm.it/en/ViaggiaConNoi/Abbonamenti/Pages/Tipologie.aspx",
    "labels": [
@@ -2713,6 +2797,12 @@
     "zone within ",
     "within the "
    ]
+  },
+  "milan/one.ride/transfers": {
+   "why": "absent"
+  },
+  "minsk/s/transfers": {
+   "why": "absent"
   },
   "minsk/g1/1 day": {
    "url": "https://minsktrans.by/oplata-proezda/tarify/ → СТОИМОСТЬ проездных документов на городские перевозки",
@@ -2767,6 +2857,9 @@
     "МЦД # ₽ # # ₽ ",
     "Автобус, трамвай # ₽ &mdash; "
    ]
+  },
+  "munich/st/€21": {
+   "why": "absent"
   },
   "munich/one.ride/transfers": {
    "url": "https://www.mvv-muenchen.de/tickets-abos-preise/rund-um-tickets/ticket-und-preisuebersicht/",
@@ -2848,6 +2941,12 @@
     "browser Tickets Single ticket The single ticket is valid for one journey with transfers and is valid for # minutes"
    ]
   },
+  "paris/b/transfers": {
+   "why": "absent"
+  },
+  "paris/one.ride/transfers": {
+   "why": "absent"
+  },
   "podgorica/s/90 minutes": {
    "url": "https://putevi.me/cjenovnik-gradski-prevoz-podgorica/",
    "labels": [
@@ -2885,6 +2984,9 @@
    "labels": [
     "passou menos de "
    ]
+  },
+  "porto/one.ride/transfers": {
+   "why": "absent"
   },
   "prague/m30/30 minutes": {
    "url": "https://pid.cz/en/tickets-and-fare/",
@@ -2951,6 +3053,9 @@
     "hours # CZK # CZK # hours # CZK "
    ]
   },
+  "prague/m/30 days": {
+   "why": "absent"
+  },
   "prague/air.Václav Havel/90 minutes": {
    "url": "https://pid.cz/en/tickets-and-fare/",
    "labels": [
@@ -2967,11 +3072,17 @@
     "ticket # zones # min. # CZK # CZK # CZK # CZK # zones "
    ]
   },
+  "prague/one.ride/transfers": {
+   "why": "absent"
+  },
   "pristina/s/€0.80": {
    "url": "https://trafikurban-pr.com/2022/cmimet/",
    "labels": [
     "Pristina, costs €"
    ]
+  },
+  "pristina/g/1 day": {
+   "why": "absent"
   },
   "pristina/g/€1.20": {
    "url": "https://trafikurban-pr.com/2022/cmimet/",
@@ -2979,11 +3090,17 @@
     "physical day ticket costs €"
    ]
   },
+  "pristina/w/1 week": {
+   "why": "absent"
+  },
   "pristina/w/€6": {
    "url": "https://trafikurban-pr.com/2022/cmimet/",
    "labels": [
     "javore fizike kushton "
    ]
+  },
+  "pristina/m/1 month": {
+   "why": "absent"
   },
   "pristina/m/€18": {
    "url": "https://trafikurban-pr.com/2022/cmimet/",
@@ -3003,6 +3120,12 @@
     "krónur #% "
    ]
   },
+  "reykjavik/one.ride/75 minutes": {
+   "why": "absent"
+  },
+  "reykjavik/one.ride/transfers": {
+   "why": "absent"
+  },
   "riga/s/90 minutes": {
    "url": "https://www.liveriga.com/en/visit/about-riga/getting-around/public-transportation",
    "labels": [
@@ -3016,6 +3139,12 @@
     "stop. a "
    ]
   },
+  "riga/g3/3 days": {
+   "why": "absent"
+  },
+  "riga/g5/5 days": {
+   "why": "absent"
+  },
   "riga/one.ride/90 minutes": {
    "url": "https://www.liveriga.com/en/visit/about-riga/getting-around/public-transportation",
    "labels": [
@@ -3028,6 +3157,9 @@
    "labels": [
     "ticket types: A #-minute ticket – €#.# Valid for # minutes, allowing transfers between any tram, trolleybus, or bus"
    ]
+  },
+  "rome/tap.price/transfers": {
+   "why": "absent"
   },
   "rome/bit/100 minutes": {
    "url": "https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html",
@@ -3063,6 +3195,9 @@
    ],
    "unread": "2026-12-27"
   },
+  "rome/cis/7 days": {
+   "why": "absent"
+  },
   "rome/ann/365 days": {
    "url": "https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html",
    "labels": [
@@ -3076,6 +3211,9 @@
     "#,#): dura "
    ],
    "unread": "2026-12-27"
+  },
+  "rome/one.ride/transfers": {
+   "why": "absent"
   },
   "rotterdam/tap.price/€1.16": {
    "url": "https://www.ret.nl/en/home/travel-products/fares.html",
@@ -3099,11 +3237,23 @@
     "child € #,# Read more RET "
    ]
   },
+  "san-marino/fg/1 day": {
+   "why": "absent"
+  },
+  "sarajevo/g/1 day": {
+   "why": "absent"
+  },
+  "sarajevo/g10/10 days": {
+   "why": "absent"
+  },
   "sarajevo/air.Airport bus/8 KM": {
    "url": "https://www.visitsarajevo.ba/arriving-to-sarajevo/",
    "labels": [
     "KM, and "
    ]
+  },
+  "skopje/g/1 day": {
+   "why": "absent"
   },
   "skopje/m/1,600 den": {
    "url": "https://skopjebus.mk/en/price-list/ → OPEN PRICE LIST",
@@ -3185,6 +3335,9 @@
     "days: SEK # (adult fare); SEK # (discounted fare) "
    ]
   },
+  "stockholm/air.Arlanda/43 kr": {
+   "why": "absent"
+  },
   "stockholm/air.Arlanda/157 kr": {
    "url": "https://sl.se/en/fares-and-tickets/visitor-tickets/travel-to-and-from-arlanda-airport",
    "labels": [
@@ -3239,6 +3392,24 @@
     "purchase a ",
     "Ticket prices "
    ]
+  },
+  "tallinn/one.ride/transfers": {
+   "why": "absent"
+  },
+  "tirana/one.ride/transfers": {
+   "why": "absent"
+  },
+  "vaduz/g/1 day": {
+   "why": "absent"
+  },
+  "vaduz/gt/1 day": {
+   "why": "absent"
+  },
+  "vaduz/m/1 month": {
+   "why": "absent"
+  },
+  "vaduz/mt/1 month": {
+   "why": "absent"
   },
   "valletta/tap.price/€3": {
    "url": "https://www.publictransport.com.mt/fares-and-tickets/",
@@ -3323,6 +3494,9 @@
     "Travel cards "
    ]
   },
+  "vienna/h24/€10.60": {
+   "why": "absent"
+  },
   "vienna/g7/7 days": {
    "url": "https://www.wien.info/en/travel-info/transport/tickets-361360",
    "labels": [
@@ -3330,11 +3504,17 @@
     "or as a "
    ]
   },
+  "vienna/g7/€30": {
+   "why": "absent"
+  },
   "vienna/g31/31 days": {
    "url": "https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027",
    "labels": [
     "Days VIENNA "
    ]
+  },
+  "vienna/g31/€77.60": {
+   "why": "absent"
   },
   "vienna/air.Schwechat, train/€2.30": {
    "url": "https://www.wien.info/en/travel-info/arrival-departure/airport-to-center/express-train-s7-345644",
@@ -3432,6 +3612,9 @@
     "osób do nieograniczonej liczby przejazdów do "
    ]
   },
+  "warsaw/m75/transfers": {
+   "why": "absent"
+  },
   "warsaw/m20/20 minutes": {
    "url": "https://warszawa19115.pl/en/-/bilety-kr%C3%B3tkookresowe-w-komunikacji-miejskiej",
    "labels": [
@@ -3474,6 +3657,9 @@
     "osób do nieograniczonej liczby przejazdów do "
    ]
   },
+  "warsaw/one.ride/transfers": {
+   "why": "absent"
+  },
   "zagreb/m30/30 minutes": {
    "url": "https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses",
    "labels": [
@@ -3511,11 +3697,23 @@
     "cost #,# € ("
    ]
   },
+  "zagreb/g3/3 days": {
+   "why": "absent"
+  },
+  "zagreb/g7/7 days": {
+   "why": "absent"
+  },
+  "zagreb/g30/30 days": {
+   "why": "absent"
+  },
   "zagreb/one.ride/30 minutes": {
    "url": "https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses",
    "labels": [
     "rides up to "
    ]
+  },
+  "zagreb/one.ride/transfers": {
+   "why": "absent"
   },
   "zurich/h24/24 hours": {
    "url": "https://www.zvv.ch/en/travelcards-and-tickets/tickets/24h-tickets.html",
@@ -3533,6 +3731,12 @@
     ". Fares ",
     "Multiple "
    ]
+  },
+  "zurich/one.ride/1 hour": {
+   "why": "absent"
+  },
+  "zurich/one.ride/transfers": {
+   "why": "absent"
   }
  },
  "pages": {
