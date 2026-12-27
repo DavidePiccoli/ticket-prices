@@ -305,7 +305,7 @@ async function watch({NOW,PAUSE,GITHUB_REPOSITORY}){
   if(closed.length*4>pages.size*3)throw new Error(`only ${count(pages.size-closed.length,'page')} out of ${pages.size} could be read: it must be a fault`);
   const r=compare(data,state,readings,today), all=Object.values(r.state.prices);
   await writeFile('state.json',JSON.stringify(r.state,null,1)+'\n');
-  console.log(`${count(pages.size-closed.length,'page')} out of ${pages.size} read, ${count(all.filter(x=>x.labels).length,'price')} out of ${all.length} followed, ${count(Object.keys(r.state.rules).length,'part')} of the rules out of ${data.cities.flatMap(partsOf).length}.
+  console.log(`${count(pages.size-closed.length,'page')} out of ${pages.size} read, ${count(all.filter(x=>x.labels).length,'price')} out of ${all.length} followed, ${count(Object.values(r.state.rules).filter(x=>x.labels).length,'part')} of the rules out of ${data.cities.flatMap(partsOf).length}.
 No longer there: ${count(r.changed.length,'price')} and ${count(r.rules.length,'rule')}. ${count(r.gone.length,'page')} no longer exist. ${count(r.past.length,'city','cities')} with a day that has passed in the rules.
 Not read, or only in part:\n${closed.map(u=>`${readings.get(u).why??'in part'}  ${u}`).sort().join('\n')}
 Rules found for the first time, with the words around them:\n${r.first.join('\n')}`);

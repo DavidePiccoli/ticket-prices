@@ -386,16 +386,16 @@ test('it writes only once for each price, and closes the notice when everything 
 
 // ---------------------------------------------------------------- the whole program, a few days in a row
 test('from the first day to the notice on GitHub',{skip:absent('google-chrome')},async t=>{
-  const pages={'/t/bit':LONG+'BIT €1.50'}, s=await website(t,pages), here=mkdtempSync(join(tmpdir(),'watch-'));t.after(()=>rmSync(here,{recursive:true}));
-  writeFileSync(join(here,'data.json'),JSON.stringify({cities:[{id:'rome',name:'Rome',checked:'2027-01-01',items:[{id:'bit',name:'BIT',price:1.5,url:s.home+'/t/bit'}]}]}));
+  const bit=price=>`${LONG}BIT €${price}, valid 100 minutes`, pages={'/t/bit':bit('1.50')}, s=await website(t,pages), here=mkdtempSync(join(tmpdir(),'watch-'));t.after(()=>rmSync(here,{recursive:true}));
+  writeFileSync(join(here,'data.json'),JSON.stringify({cities:[{id:'rome',name:'Rome',checked:'2027-01-01',items:[{id:'bit',name:'BIT',price:1.5,note:'100 minutes, €3 on board.',url:s.home+'/t/bit'}]}]}));
   writeFileSync(join(here,'gh'),'#!/bin/sh\necho "$@" >> gh.txt\n[ "$2" = list ] && cat open.json\nexit 0\n');chmodSync(join(here,'gh'),0o755);
   const open=l=>writeFileSync(join(here,'open.json'),JSON.stringify(l));open([]);
   const pass=day=>promisify(execFile)(process.execPath,[join(import.meta.dirname,'watch.mjs')],{cwd:here,env:{...process.env,PATH:here+':'+process.env.PATH,NOW:day+'T05:00:00Z',PAUSE:0,GITHUB_REPOSITORY:'who/prices'}});
   const state=()=>JSON.parse(readFileSync(join(here,'state.json'),'utf8')).prices['rome/bit'], gh=()=>readFileSync(join(here,'gh.txt'),'utf8');
-  assert.match((await pass('2027-01-02')).stdout,/1 page out of 1 read, 1 price out of 1 followed/);assert.ok(state().labels);
-  pages['/t/bit']=LONG+'BIT €2.00';await pass('2027-01-03');assert.equal(state().since,'2027-01-03');assert.doesNotMatch(gh(),/create/);
+  assert.match((await pass('2027-01-02')).stdout,/1 page out of 1 read, 1 price out of 1 followed, 1 part of the rules out of 2\./);assert.ok(state().labels);
+  pages['/t/bit']=bit('2.00');await pass('2027-01-03');assert.equal(state().since,'2027-01-03');assert.doesNotMatch(gh(),/create/);
   await pass('2027-01-04');assert.match(gh(),/issue create .*Rome.*BIT.*€1\.50/s);
-  open([{number:7,title:'Prices to check',body:'- x'}]);pages['/t/bit']=LONG+'BIT €1.50';await pass('2027-01-05');assert.equal(state().since,undefined);assert.match(gh(),/issue close 7/);
+  open([{number:7,title:'Prices to check',body:'- x'}]);pages['/t/bit']=bit('1.50');await pass('2027-01-05');assert.equal(state().since,undefined);assert.match(gh(),/issue close 7/);
   // if no page can be read, silence would look like “all fine”
   const before=readFileSync(join(here,'state.json'),'utf8');pages['/t/bit']={status:503};
   await assert.rejects(pass('2027-01-06'),e=>/^::error .*only 0 pages out of 1/m.test(e.stdout));assert.equal(readFileSync(join(here,'state.json'),'utf8'),before);
