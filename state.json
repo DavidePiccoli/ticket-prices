@@ -1410,28 +1410,34 @@
    "labels": []
   },
   "san-marino/s": {
-   "labels": []
+   "labels": [],
+   "unread": "2026-12-27"
   },
   "san-marino/c12": {
-   "labels": []
+   "labels": [],
+   "unread": "2026-12-27"
   },
   "san-marino/f1": {
    "labels": [
     "One-way: € "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "san-marino/f2": {
    "labels": [
     "Round-trip: € "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "san-marino/fg": {
    "labels": [
     "Day pass: €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "san-marino/m": {
-   "labels": []
+   "labels": [],
+   "unread": "2026-12-27"
   },
   "sarajevo/s": {
    "labels": [
@@ -2828,8 +2834,7 @@
    "url": "https://andante.pt/comprar-a/",
    "labels": [
     "passou menos de "
-   ],
-   "unread": "2026-12-27"
+   ]
   },
   "porto/h24/24 hours": {
    "url": "https://www.metrodoporto.pt/pages/287",
