@@ -205,12 +205,21 @@ test('what the page says about transfers next to the ticket is followed too',()=
   for(const after of[next({},{checked:'2027-01-04'}),next({note:'100 minutes, no transfers.'})]){assert.deepEqual(after.rules,[]);assert.deepEqual(after.state.rules[key].labels,['Valid # minutes on all lines, no transfers'],'somebody has looked at it: from now on this is the right sentence')}
 });
 test('a sentence about transfers counts only next to the ticket, by its price or how long it lasts',()=>{
-  const x={price:1.5,note:'Transfers included.'}, far=' and more'.repeat(40);
+  const x={price:1.5,note:'Transfers included, airport not included.'}, far=' and more'.repeat(40);
   const found=text=>Object.keys(passes(x,at(text)).state.rules);
-  assert.deepEqual(found('X €1.50, transfers included.'),['rome/x/transfers']);
+  assert.deepEqual(found('X €1.50, transfers included. Not valid to the airport.'),['rome/x/transfers'],'the airport is for a person');
   assert.deepEqual(found(`X €1.50${far} transfers`),[]);assert.deepEqual(found('Transfers included'),[],'the ticket isn’t there');
   assert.equal(saying('Airport bus €6. Single €1.50 with transfers! Night bus with transfers',[24]),'Single €#.# with transfers','the closest one');
   assert.equal(saying('one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen transfers',[80]).split(' ')[0],'five','whole words only');
+});
+test('what counts as one ride is looked for on the pages of all the tickets it’s about, and followed once',()=>{
+  const city={id:'rome',name:'Rome',checked:'2027-01-01',ride:'One ride: up to 90 minutes, transfers included.',items:[{id:'day',name:'Day pass',price:8,url:'https://a.it/day'},{id:'s',name:'Single',rides:1,price:2,url:'https://a.it/s'},{id:'ten',name:'10-trip ticket',rides:10,price:15,url:'https://a.it/ten'}]}, data={cities:[city]};
+  const page=text=>({'https://a.it/day':'Day pass €8, 90 minutes, no transfers','https://a.it/s':'Single €2','https://a.it/ten':text}), good='Ten trips €15. Each is good for 90 minutes and includes transfers';
+  const first=on(data,NEW,'2027-01-01',page(good));
+  assert.deepEqual(Object.keys(first.state.rules),['rome/one.ride/90 minutes','rome/one.ride/transfers']);assert.equal(first.state.rules['rome/one.ride/90 minutes'].url,'https://a.it/ten','not the page of the day pass: that one isn’t counted in rides');
+  const enough=toRead(data,'2027-01-02',first.state).get('https://a.it/ten').get('');assert.equal(enough(good),true);assert.equal(enough('Ten trips €15'),false);
+  const bad=page('Ten trips €15. Each is good for 60 minutes and includes transfers'), second=on(data,first.state,'2027-01-02',bad), third=on(data,second.state,'2027-01-03',bad);
+  assert.deepEqual(third.rules.map(x=>[x.name,x.says,x.url]),[['one ride','90 minutes','https://a.it/ten']]);
 });
 test('it recognises transfers in the languages of the 52 cities',()=>{
   for(const t of['with free transfers','you can change bus as often as you like','mit beliebigem Umsteigen','avec correspondance','un solo cambio','trasbordi inclusi','transbordos incluidos','met overstappen','med omstigning','byten ingår','overgang inkludert','vaihto-oikeus','ümberistumine lubatud','ar pārsēšanos','su persėdimais','z przesiadkami','s přestupy','s prestupmi','átszállás nélkül','s prestopanjem','uz presjedanje','uz presedanje','са преседањем','cu schimbare','с прекачване','со прекачување','me ndërrim','με μετεπιβίβαση','дозволяє пересідати','с пересадками','з перасадкамі','með skiptimiða'])assert.ok(saying('90 '+t,[0]),t);
@@ -240,6 +249,7 @@ test('a day written in a rule that has passed: the rule has to be written again'
   assert.deepEqual(past('2027-01-01'),[{id:'madrid',city:'Madrid',names:['Single (31 December 2026)']}]);
   assert.deepEqual(past('2027-01-02','2027-01-01'),[],'somebody has looked at it since');
   assert.deepEqual(past('2027-04-01','2027-01-01')[0].names,['where to buy (31 March 2027)']);
+  assert.deepEqual(compare({cities:[{...city,doubt:'The 2027 fares arrive on 17 January 2027.',checked:'2027-01-01'}]},NEW,new Map,'2027-01-18').past[0].names,['worth checking (17 January 2027)'],'the same words as in the app');
   assert.deepEqual(past('2027-10-31','2027-04-01'),[]);assert.deepEqual(past('2027-11-01','2027-04-01')[0].names,['where to buy (October 2027)']);
 });
 test('the memory says which day the check was',()=>{

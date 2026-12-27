@@ -4,7 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {appendFileSync,existsSync,readFileSync,readdirSync,writeFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {isDeepStrictEqual} from 'node:util';
-import {prices,target,validate} from './validate.mjs';
+import {keyOf,prices,ride,target,validate} from './validate.mjs';
 
 // ---------------------------------------------------------------- the list for people: every price and every rule, with the page where they can be checked
 const day=s=>new Date(s).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
@@ -14,47 +14,54 @@ export const howMuch=(x,cur)=>(x.about?'about ':'')+(Array.isArray(x.price)?`${m
 export const anchor=title=>encodeURIComponent(title.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s/g,'-'));
 const cell=s=>s.replaceAll('|','\\|'), link=(text,url)=>`[${text}](${url.replaceAll('(','%28').replaceAll(')','%29')})`;
 
-// what the daily check says about a price, see watch.mjs
+// Who looks after a price, and why: the daily check writes in its memory how it went, see watch.mjs.
 function followed(x,memory){
   const{url,text,remind}=target(x), elsewhere=url!==x.url, page=elsewhere?link('this page',url):'the page', words=text&&`“${cell(text.join('”, “').replaceAll(' | ','” or “'))}”`;
-  if(!memory)return'Not yet';
-  if(memory.since)return`To check: missing since ${day(memory.since)}`;
-  if(memory.labels&&words)return remind?`In part: ${page} still says ${words}, but it may be out of date`:`✓ ${page} still says ${words}`;
-  if(memory.labels)return remind?`In part: it’s still on ${page}, which may be out of date`:'✓'+(elsewhere?' '+link('here',url):'');
-  return'No: '+{absent:words?`the words ${words} aren’t on ${page}`:`that amount isn’t on ${page}`,about:'it’s approximate, or free: there’s no amount to look for',forbidden:`the website asks programs not to read ${page}`,
-    refused:'the website turns programs away',unreachable:`${page} doesn’t open for the program`,gone:`${page} no longer exists`}[memory.why];
+  if(!memory)return[HAND,'the check hasn’t looked for it yet'];
+  if(memory.since)return[MISSING,`missing since ${day(memory.since)}`];
+  if(memory.labels&&words)return remind?[PART,`${page} still says ${words}, but it may be out of date`]:[YES,`${page} still says ${words}`];
+  if(memory.labels)return remind?[PART,`it’s on ${page}, which may be out of date`]:[YES,elsewhere&&link('here',url)];
+  return[HAND,{absent:words?`the words ${words} aren’t on ${page}`:`that amount isn’t on ${page}`,about:'it’s approximate, or free: there’s no amount to look for',forbidden:`the website asks programs not to read ${page}`,
+    refused:'the website turns programs away',unreachable:`${page} doesn’t open for the program`,gone:`${page} no longer exists`}[memory.why]];
 }
+const MISSING='**To check:**', YES='✓', PART='**In part:**', HAND='**By hand:**', DOUBT='**Worth checking:**';
+// one line for each: “✓ price, 48 hours” and “By hand: transfers”
+const lines=things=>[MISSING,YES,PART,HAND].map(who=>[who,things.filter(x=>x.who===who).map(x=>x.what+(x.why?` (${x.why})`:''))]).filter(([,l])=>l.length).map(([who,l])=>`${who} ${l.join(', ')}`);
 export function list({cities},repo,state={}){
-  const rows=cities.map(c=>prices(c).map(x=>{
-    const seen=x.points.map(p=>({...p,...state.rules?.[`${c.id}/${p.key}`]})).filter(p=>p.labels); // the parts of its rule that the daily check has found
-    return{x,price:followed(x,state.prices?.[`${c.id}/${x.key}`]),there:seen.filter(p=>!p.since),missing:seen.filter(p=>p.since)};
-  })), all=rows.flat(), total=l=>l.flat().length;
-  const count=(n,one,of)=>`${n} ${one}${n===1?'':'s'} out of ${of}`, sentence=([text,url,label])=>text+(url?' '+link(label,url):'');
+  const all=cities.map(c=>{
+    const memory=x=>state.prices?.[`${c.id}/${x.key}`], kept=new Set(prices(c).filter(x=>memory(x)?.labels&&!target(x).remind).map(x=>keyOf(target(x)))); // the pages that are kept up to date, as far as we know
+    const part=p=>{const m=state.rules?.[`${c.id}/${p.key}`];return{what:p.says,rule:1,...!m?.labels?{who:HAND}:m.since?{who:MISSING,why:`missing since ${day(m.since)}`}:{who:kept.has(m.url)?YES:PART}}};
+    const one=ride(c).points.map(part), rows=prices(c).map(x=>{const[who,why]=followed(x,memory(x));return{x,things:[{what:'price',who,why},...x.points.map(part)]}});
+    return{c,one,rows,things:[...one,...rows.flatMap(r=>r.things)]};
+  }), things=all.flatMap(r=>r.things), some=(l,who)=>l.filter(x=>x.who===who).length, amounts=things.filter(x=>!x.rule), rules=things.filter(x=>x.rule);
+  const count=(n,one,many=one+'s')=>`${n} ${n===1?one:many}`, sentence=([text,url,label])=>text+(url?' '+link(label,url):'');
   return`# Prices and rules
 
 ${state.checked?`**Last automatic check: ${day(state.checked)}.** There’s one every day, sometimes a few hours late. If this date is more than two days old, it has stopped`:'**The automatic check hasn’t run yet.** To start it'}: open [Check prices](https://github.com/${repo}/actions/workflows/watch.yml) and tap **Run workflow**.
 
-Tap a price to open its official page. To correct a price or a rule, tap **edit** next to the city: the app has it within about ten minutes. This page is written again at every edit.
+**What you need to check.** The first time you look at a city, compare everything it says with the official pages: tap a price to open one. After that, look for these words:
 
-In the last column:
+- ${HAND} a program can’t check it. Usually the official page doesn’t say it clearly, or it’s about the airport or who can use the ticket. That’s ${count(some(things,HAND),'thing')} in ${count(all.filter(r=>some(r.things,HAND)).length,'city','cities')}.
+- ${PART} a program looks at it, but on a page that may be out of date.
+- ${MISSING} it was on the official page and it’s no longer there. It may have changed. You get an email about it.
+- ${DOUBT} something that wasn’t certain when it was written. The app says it too.
 
-- **✓** means that a program looks at that price every day, and lets you know if it changes: ${count(all.filter(r=>r.price.startsWith('✓')).length,'price',all.length)}.
-- **✓ rule** means that it does the same with a part of the rule: how long the ticket lasts, an amount, or what the page says about transfers. That’s ${count(total(all.map(r=>r.there)),'part',total(all.map(r=>r.x.points)))}.
-- **In part** means that the price is on a page that may be out of date: every three months the program also asks you to have a look.
+For the prices that are by hand or in part you get a reminder every three months. For the rest, once a year is enough.
 
-Only a person can check the rest: the prices without a ✓, and the parts of the rules it doesn’t follow, like the airport and who can buy a ticket.
+**✓** means that a program looks at it every day, and lets you know if it changes: ${count(some(amounts,YES),'price')} out of ${amounts.length} and ${count(some(rules,YES),'part of the rules','parts of the rules')} out of ${rules.length}. When a price changes, read the rule of that ticket again too.
+
+To correct something, tap **edit** next to the city: the app has it within about ten minutes. This page is written again at every edit.
 
 ${cities.map(c=>`[${c.name}](#${anchor(c.name)})`).join(' · ')}
 
-${cities.map((c,i)=>[`## ${c.name}`,
+${all.map(({c,one,rows})=>[`## ${c.name}`,
     `Last checked: ${day(c.checked)} · [edit](https://github.com/${repo}/edit/main/cities/${c.id}.json)`,
     c.free&&`Free: ${sentence([c.free.note,c.free.url,'open'])}`,
-    c.ride,`Where to buy: ${c.where}`,
+    c.ride&&[c.ride,...lines(one)].join('<br>'),`Where to buy: ${c.where}`,
     ['| Ticket and rule | Price | Checked every day |','|:--|:--|:--|',
-      ...rows[i].map(({x,price,there,missing})=>`| **${cell(x.name)}**${x.rule?`<br>${cell(x.rule)}`:''} | ${link(howMuch(x,c.cur),x.url)} | ${[price,
-        ...there.length?[`✓ rule: ${there.map(p=>p.says).join(', ')}`]:[],...missing.map(p=>`To check: ${p.says} missing since ${day(p.since)}`)].join('<br>')} |`)].join('\n'),
+      ...rows.map(({x,things})=>`| **${cell(x.name)}**${x.rule?`<br>${cell(x.rule)}`:''} | ${link(howMuch(x,c.cur),x.url)} | ${lines(things).join('<br>')} |`)].join('\n'),
     ...[c.more,c.tip].filter(Boolean).map(v=>`Also in the app: ${sentence(v)}`),
-    c.doubt&&`To verify: ${c.doubt}`].filter(Boolean).join('\n\n')).join('\n\n')}
+    c.doubt&&`${DOUBT} ${c.doubt}`].filter(Boolean).join('\n\n')).join('\n\n')}
 `;
 }
 

@@ -1907,12 +1907,6 @@
     "#,# # days (# hours) € #,# # days (# hours) € #,# # days (# hours) € #,# # days (# hours) € #,# # days ("
    ]
   },
-  "athens/tap.price/90 minutes": {
-   "url": "https://www.oasa.gr/en/tickets/products/contactless-payments-with-bank-cards/",
-   "labels": [
-    "Payments "
-   ]
-  },
   "athens/s/90 minutes": {
    "url": "https://www.oasa.gr/en/tickets/prices-of-products/",
    "labels": [
@@ -1957,6 +1951,12 @@
     "converted to a "
    ]
   },
+  "athens/one.ride/90 minutes": {
+   "url": "https://www.oasa.gr/en/tickets/products/contactless-payments-with-bank-cards/",
+   "labels": [
+    "Payments "
+   ]
+  },
   "barcelona/h1/24 hours": {
    "url": "https://www.holabarcelona.com/tickets/hola-bcn-barcelona-travel-card",
    "labels": [
@@ -1987,30 +1987,6 @@
    "labels": [
     "or # days (",
     "consecutive days ("
-   ]
-  },
-  "berlin/s/2 hours": {
-   "url": "https://www.vbb.de/tickets/einzelfahrausweise/einzelfahrausweis/",
-   "labels": [
-    "Berlin bei "
-   ]
-  },
-  "berlin/s/transfers": {
-   "url": "https://www.vbb.de/tickets/einzelfahrausweise/einzelfahrausweis/",
-   "labels": [
-    "Gültigkeit Gültig für eine Fahrt mit beliebigem Umsteigen in eine Richtung"
-   ]
-  },
-  "berlin/q4/2 hours": {
-   "url": "https://www.vbb.de/tickets/einzelfahrausweise/4-fahrten-karte/",
-   "labels": [
-    "Berlin bei "
-   ]
-  },
-  "berlin/q4/transfers": {
-   "url": "https://www.vbb.de/tickets/einzelfahrausweise/4-fahrten-karte/",
-   "labels": [
-    "Gültigkeit Gültig für eine Fahrt, mit beliebigem Umsteigen in eine Richtung"
    ]
   },
   "berlin/h24/24 hours": {
@@ -2045,7 +2021,19 @@
     "Potsdam AB #,# #,# "
    ]
   },
-  "bern/s/60 minutes": {
+  "berlin/one.ride/2 hours": {
+   "url": "https://www.vbb.de/tickets/einzelfahrausweise/einzelfahrausweis/",
+   "labels": [
+    "Berlin bei "
+   ]
+  },
+  "berlin/one.ride/transfers": {
+   "url": "https://www.vbb.de/tickets/einzelfahrausweise/einzelfahrausweis/",
+   "labels": [
+    "Gültigkeit Gültig für eine Fahrt mit beliebigem Umsteigen in eine Richtung"
+   ]
+  },
+  "bern/one.ride/60 minutes": {
    "url": "https://www.mylibero.ch/de/tickets/einzelbillette",
    "labels": [
     "Min. #.# #.# #.# #.# #-# "
@@ -2128,16 +2116,10 @@
     "€ # regio zones or #+# / "
    ]
   },
-  "brussels/tap.price/60 minutes": {
-   "url": "https://www.stib-mivb.be/buy/your-bank-card-is-your-ticket",
+  "bratislava/one.ride/30 minutes": {
+   "url": "https://www.idsbk.sk/en/ticket-prices/single-tickets/",
    "labels": [
-    "vehicles within "
-   ]
-  },
-  "brussels/tap.price/transfers": {
-   "url": "https://www.stib-mivb.be/buy/your-bank-card-is-your-ticket",
-   "labels": [
-    "If you change vehicles within # minutes of the first validation, you can get on and off for free"
+    "Reduced # regio zones or #+# / "
    ]
   },
   "brussels/g/1 day": {
@@ -2169,6 +2151,18 @@
    "labels": [
     "ticket for €",
     "tickets: € "
+   ]
+  },
+  "brussels/one.ride/60 minutes": {
+   "url": "https://www.stib-mivb.be/buy/your-bank-card-is-your-ticket",
+   "labels": [
+    "vehicles within "
+   ]
+  },
+  "brussels/one.ride/transfers": {
+   "url": "https://www.stib-mivb.be/buy/your-bank-card-is-your-ticket",
+   "labels": [
+    "If you change vehicles within # minutes of the first validation, you can get on and off for free"
    ]
   },
   "bucharest/s/120 minutes": {
@@ -2211,16 +2205,16 @@
     "same type ("
    ]
   },
-  "bucharest/air.Otopeni, train/25 minutes": {
-   "url": "https://www.cfrcalatori.ro/en/bucuresti-nord-railway-station-henri-coanda-airport/",
-   "labels": [
-    "about # – "
-   ]
-  },
   "bucharest/air.Otopeni, train/14 lei": {
    "url": "https://www.cfrcalatori.ro/en/bucuresti-nord-railway-station-henri-coanda-airport/",
    "labels": [
     "lei The price of a ticket is "
+   ]
+  },
+  "bucharest/one.ride/120 minutes": {
+   "url": "https://tpbi.ro/en/tickets-and-integrated-subscriptions/",
+   "labels": [
+    "subway / "
    ]
   },
   "budapest/s/700 Ft": {
@@ -2301,29 +2295,6 @@
     "surcharge of "
    ]
   },
-  "dublin/tap.price/90 minutes": {
-   "url": "https://about.leapcard.ie/tfi-90-minute-fare",
-   "labels": [
-    "app TFI ",
-    "Form TFI ",
-    "Dublin! Enjoy ",
-    "The TFI ",
-    "the TFI ",
-    "start your ",
-    "card within ",
-    "for a TFI ",
-    "journeys within ",
-    "Cork TFI ",
-    "your TFI ",
-    "Dublin TFI "
-   ]
-  },
-  "dublin/tap.price/transfers": {
-   "url": "https://about.leapcard.ie/tfi-90-minute-fare",
-   "labels": [
-    "to most journeys in the Dublin area, whether you’re making a single journey or transferring between services"
-   ]
-  },
   "dublin/v1/1 day": {
    "url": "https://about.leapcard.ie/leap-visitor-card",
    "labels": [
@@ -2381,27 +2352,30 @@
     "Dublin TFI "
    ]
   },
-  "helsinki/tap.price/80 minutes": {
-   "url": "https://helsinkiplanner.com/helsinki-public-transport-guide/",
+  "dublin/one.ride/90 minutes": {
+   "url": "https://about.leapcard.ie/tfi-90-minute-fare",
    "labels": [
-    "is valid for ",
-    "for up to "
+    "app TFI ",
+    "Form TFI ",
+    "Dublin! Enjoy ",
+    "The TFI ",
+    "the TFI ",
+    "start your ",
+    "card within ",
+    "for a TFI ",
+    "journeys within ",
+    "Cork TFI ",
+    "your TFI ",
+    "Dublin TFI "
+   ]
+  },
+  "dublin/one.ride/transfers": {
+   "url": "https://about.leapcard.ie/tfi-90-minute-fare",
+   "labels": [
+    "to most journeys in the Dublin area, whether you’re making a single journey or transferring between services"
    ]
   },
   "helsinki/tap.price/transfers": {
-   "url": "https://helsinkiplanner.com/helsinki-public-transport-guide/",
-   "labels": [
-    "A single is valid for # minutes in AB and # minutes in ABC , with transfers between modes of transport"
-   ]
-  },
-  "helsinki/s/80 minutes": {
-   "url": "https://helsinkiplanner.com/helsinki-public-transport-guide/",
-   "labels": [
-    "is valid for ",
-    "for up to "
-   ]
-  },
-  "helsinki/s/transfers": {
    "url": "https://helsinkiplanner.com/helsinki-public-transport-guide/",
    "labels": [
     "A single is valid for # minutes in AB and # minutes in ABC , with transfers between modes of transport"
@@ -2427,6 +2401,19 @@
     "Child # to #, "
    ]
   },
+  "helsinki/one.ride/80 minutes": {
+   "url": "https://helsinkiplanner.com/helsinki-public-transport-guide/",
+   "labels": [
+    "is valid for ",
+    "for up to "
+   ]
+  },
+  "helsinki/one.ride/transfers": {
+   "url": "https://helsinkiplanner.com/helsinki-public-transport-guide/",
+   "labels": [
+    "A single is valid for # minutes in AB and # minutes in ABC , with transfers between modes of transport"
+   ]
+  },
   "kyiv/q90/90 minutes": {
    "url": "https://dikt.kyivcity.gov.ua/news/platit-odyn-raz-podorozhuite-mistom-15-hodyny-u-zastosunku-kyiv-tsyfrovyi-zapustyly-peresadkovyi-qr-kvytok",
    "labels": [
@@ -2440,30 +2427,6 @@
     "Він коштує # грн і після першої валідації дозволяє # хвилин пересідати між метро, автобусами, тролейбусами, трамваями та фунікулером"
    ]
   },
-  "lisbon/tap.price/60 minutes": {
-   "url": "https://www.metrolisboa.pt/en/buy/",
-   "labels": [
-    "networks, during "
-   ]
-  },
-  "lisbon/z/60 minutes": {
-   "url": "https://www.metrolisboa.pt/en/buy/",
-   "labels": [
-    "networks, during "
-   ]
-  },
-  "lisbon/z/transfers": {
-   "url": "https://www.metrolisboa.pt/en/buy/",
-   "labels": [
-    "Every time you change transport operators, an additional fare is deducted from your card, according to the conditions of the operator"
-   ]
-  },
-  "lisbon/s/60 minutes": {
-   "url": "https://www.metrolisboa.pt/en/buy/",
-   "labels": [
-    "networks, during "
-   ]
-  },
   "lisbon/h24/24 hours": {
    "url": "https://www.metrolisboa.pt/en/buy/",
    "labels": [
@@ -2473,10 +2436,16 @@
     "lines), during "
    ]
   },
-  "ljubljana/tap.price/90 minutes": {
-   "url": "https://www.lpp.si/en/public-transport/price-list/ → PRICE LIST OF TICKETS",
+  "lisbon/one.ride/60 minutes": {
+   "url": "https://www.metrolisboa.pt/en/buy/",
    "labels": [
-    "transfers within "
+    "networks, during "
+   ]
+  },
+  "lisbon/one.ride/transfers": {
+   "url": "https://www.metrolisboa.pt/en/buy/",
+   "labels": [
+    "Every time you change transport operators, an additional fare is deducted from your card, according to the conditions of the operator"
    ]
   },
   "ljubljana/tap.price/transfers": {
@@ -2503,6 +2472,18 @@
     "full route ",
     "Cena #:# #:# #:# # km ",
     "EUR #:# #:# #:# # km "
+   ]
+  },
+  "ljubljana/one.ride/90 minutes": {
+   "url": "https://www.lpp.si/en/public-transport/price-list/ → PRICE LIST OF TICKETS",
+   "labels": [
+    "transfers within "
+   ]
+  },
+  "ljubljana/one.ride/transfers": {
+   "url": "https://www.lpp.si/en/public-transport/price-list/ → PRICE LIST OF TICKETS",
+   "labels": [
+    "# zones # zones Payment using credit on the Urbana Card* Single fare including transfers within # minutes #,# #,# #,# EMV contactless card (Visa and Mastercard) Single fare #,# #,# #,#"
    ]
   },
   "london/tap.price/£3": {
@@ -2600,18 +2581,6 @@
     "and # ) €#,# + €"
    ]
   },
-  "marseille/c10/59 minutes": {
-   "url": "https://www.rtm.fr/tarifs/carte-10-voyages",
-   "labels": [
-    "bénéficier de "
-   ]
-  },
-  "marseille/c10/transfers": {
-   "url": "https://www.rtm.fr/tarifs/carte-10-voyages",
-   "labels": [
-    "Cette carte multi-usagers vous permet de bénéficier de # minutes de correspondance pour vos déplacements dans la zone BLEUE (hors transports maritimes et TER intra-muros)"
-   ]
-  },
   "marseille/h24/24 hours": {
    "url": "https://www.rtm.fr/tarifs/pass-24h",
    "labels": [
@@ -2632,11 +2601,16 @@
     "valable "
    ]
   },
-  "milan/tap.price/90 minutes": {
-   "url": "https://www.atm.it/en/ViaggiaConNoi/pagamenti_servizi_digitali/Pages/contactless_cards_metro.aspx",
+  "marseille/one.ride/59 minutes": {
+   "url": "https://www.rtm.fr/tarifs/carte-10-voyages",
    "labels": [
-    "zone within ",
-    "within the "
+    "bénéficier de "
+   ]
+  },
+  "marseille/one.ride/transfers": {
+   "url": "https://www.rtm.fr/tarifs/carte-10-voyages",
+   "labels": [
+    "Cette carte multi-usagers vous permet de bénéficier de # minutes de correspondance pour vos déplacements dans la zone BLEUE (hors transports maritimes et TER intra-muros)"
    ]
   },
   "milan/ord/90 minutes": {
@@ -2680,10 +2654,11 @@
     "annual: € "
    ]
   },
-  "milan/air.Linate/12 minutes": {
-   "url": "https://www.atm.it/en/ViaggiaConNoi/InfoTraffico/Pages/M4passengerserviceinformation2.aspx",
+  "milan/one.ride/90 minutes": {
+   "url": "https://www.atm.it/en/ViaggiaConNoi/pagamenti_servizi_digitali/Pages/contactless_cards_metro.aspx",
    "labels": [
-    "airport in "
+    "zone within ",
+    "within the "
    ]
   },
   "minsk/g1/1 day": {
@@ -2738,13 +2713,7 @@
     "Автобус, трамвай # ₽ &mdash; "
    ]
   },
-  "munich/s/transfers": {
-   "url": "https://www.mvv-muenchen.de/tickets-abos-preise/rund-um-tickets/ticket-und-preisuebersicht/",
-   "labels": [
-    "Eine Mehrfahrtenkarte mit Streifen zum Stempeln – Rückfahrten ausgeschlossen, Umsteigen erlaubt, U#-Version verfügbar"
-   ]
-  },
-  "munich/st/transfers": {
+  "munich/one.ride/transfers": {
    "url": "https://www.mvv-muenchen.de/tickets-abos-preise/rund-um-tickets/ticket-und-preisuebersicht/",
    "labels": [
     "Eine Mehrfahrtenkarte mit Streifen zum Stempeln – Rückfahrten ausgeschlossen, Umsteigen erlaubt, U#-Version verfügbar"
@@ -2791,18 +2760,6 @@
     "- €#.# €#.# €#.# # Days - €#.# €"
    ]
   },
-  "oslo/s/60 minutes": {
-   "url": "https://ruter.no/en/about-our-tickets/single-ticket",
-   "labels": [
-    "valid for "
-   ]
-  },
-  "oslo/s/transfers": {
-   "url": "https://ruter.no/en/about-our-tickets/single-ticket",
-   "labels": [
-    "browser Tickets Single ticket The single ticket is valid for one journey with transfers and is valid for # minutes"
-   ]
-  },
   "oslo/h24/24 hours": {
    "url": "https://ruter.no/en/about-our-tickets/single-ticket",
    "labels": [
@@ -2824,16 +2781,28 @@
     "tilskuddet til "
    ]
   },
+  "oslo/one.ride/60 minutes": {
+   "url": "https://ruter.no/en/about-our-tickets/single-ticket",
+   "labels": [
+    "valid for "
+   ]
+  },
+  "oslo/one.ride/transfers": {
+   "url": "https://ruter.no/en/about-our-tickets/single-ticket",
+   "labels": [
+    "browser Tickets Single ticket The single ticket is valid for one journey with transfers and is valid for # minutes"
+   ]
+  },
   "podgorica/s/90 minutes": {
    "url": "https://putevi.me/cjenovnik-gradski-prevoz-podgorica/",
    "labels": [
     "eura i važi "
    ]
   },
-  "porto/tap.price/1 hour": {
-   "url": "https://andante.pt/comprar-a/",
+  "podgorica/one.ride/90 minutes": {
+   "url": "https://putevi.me/cjenovnik-gradski-prevoz-podgorica/",
    "labels": [
-    "passou menos de "
+    "eura i važi "
    ]
   },
   "porto/h24/24 hours": {
@@ -2854,6 +2823,12 @@
    "url": "https://www.metrodoporto.pt/pages/287",
    "labels": [
     "valida&ccedil;&atilde;o Andante Tour #............#,# euros V&aacute;lido durante "
+   ]
+  },
+  "porto/one.ride/1 hour": {
+   "url": "https://andante.pt/comprar-a/",
+   "labels": [
+    "passou menos de "
    ]
   },
   "prague/m30/30 minutes": {
@@ -2929,6 +2904,14 @@
     "ticket # zones # min. # CZK # CZK # CZK # CZK # zones # min. # CZK # CZK # CZK # CZK # zones # min. # CZK # CZK # CZK # CZK # zones "
    ]
   },
+  "prague/one.ride/30 minutes": {
+   "url": "https://pid.cz/en/tickets-and-fare/",
+   "labels": [
+    "tickets PID Litacka app Paper ticket ",
+    "entitlement . *",
+    "ticket # zones # min. # CZK # CZK # CZK # CZK # zones "
+   ]
+  },
   "pristina/s/€0.80": {
    "url": "https://trafikurban-pr.com/2022/cmimet/",
    "labels": [
@@ -2972,22 +2955,23 @@
     "Valid for "
    ]
   },
-  "riga/s/transfers": {
-   "url": "https://www.liveriga.com/en/visit/about-riga/getting-around/public-transportation",
-   "labels": [
-    "ticket types: A #-minute ticket – €#.# Valid for # minutes, allowing transfers between any tram, trolleybus, or bus"
-   ]
-  },
   "riga/h24/24 hours": {
    "url": "https://www.liveriga.com/en/visit/about-riga/getting-around/public-transportation",
    "labels": [
     "stop. a "
    ]
   },
-  "rome/tap.price/100 minutes": {
-   "url": "https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html",
+  "riga/one.ride/90 minutes": {
+   "url": "https://www.liveriga.com/en/visit/about-riga/getting-around/public-transportation",
    "labels": [
-    "#,#): dura "
+    "types: A ",
+    "Valid for "
+   ]
+  },
+  "riga/one.ride/transfers": {
+   "url": "https://www.liveriga.com/en/visit/about-riga/getting-around/public-transportation",
+   "labels": [
+    "ticket types: A #-minute ticket – €#.# Valid for # minutes, allowing transfers between any tram, trolleybus, or bus"
    ]
   },
   "rome/bit/100 minutes": {
@@ -3026,10 +3010,10 @@
     "validità di "
    ]
   },
-  "rome/air.Fiumicino/32 minutes": {
-   "url": "https://www.trenitalia.com/en/connections/leonardo-express.html",
+  "rome/one.ride/100 minutes": {
+   "url": "https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html",
    "labels": [
-    "in just "
+    "#,#): dura "
    ]
   },
   "rotterdam/tap.price/€1.16": {
@@ -3068,19 +3052,6 @@
     "Колективни #(еден) Месечен билет сите линии "
    ]
   },
-  "sofia/tap.price/30 minutes": {
-   "url": "https://www.sofiatraffic.bg/en/info-center/bilet",
-   "labels": [
-    "transfer within ",
-    "before the "
-   ]
-  },
-  "sofia/tap.price/transfers": {
-   "url": "https://www.sofiatraffic.bg/en/info-center/bilet",
-   "labels": [
-    "pages / # plus Ticket # plus Ticket Ticket # plus # plus ticket allows transfer within # minutes after the first validation"
-   ]
-  },
   "sofia/s60/60 minutes": {
    "url": "https://www.metropolitan.bg/en/information-for-citizens/trip-cards-sofia-metro",
    "labels": [
@@ -3111,25 +3082,17 @@
     "purchase. The "
    ]
   },
-  "stockholm/tap.price/75 minutes": {
-   "url": "https://sl.se/en/fares-and-tickets/contactless-pay-as-you-go/how-to-pay-as-you-go",
+  "sofia/one.ride/30 minutes": {
+   "url": "https://www.sofiatraffic.bg/en/info-center/bilet",
    "labels": [
-    "valid for ",
-    "period of "
+    "transfer within ",
+    "before the "
    ]
   },
-  "stockholm/tap.price/transfers": {
-   "url": "https://sl.se/en/fares-and-tickets/contactless-pay-as-you-go/how-to-pay-as-you-go",
+  "sofia/one.ride/transfers": {
+   "url": "https://www.sofiatraffic.bg/en/info-center/bilet",
    "labels": [
-    "transferring within the validity period of # minutes, it will be counted as a transfer during the validity of the ticket, i.e"
-   ]
-  },
-  "stockholm/s/75 minutes": {
-   "url": "https://sl.se/en/fares-and-tickets/visitor-tickets/single-journey-tickets",
-   "labels": [
-    "services for ",
-    "expires after ",
-    "tickets for "
+    "pages / # plus Ticket # plus Ticket Ticket # plus # plus ticket allows transfer within # minutes after the first validation"
    ]
   },
   "stockholm/h24/24 hours": {
@@ -3166,11 +3129,17 @@
     "sort): SEK "
    ]
   },
-  "tallinn/tap.price/1 hour": {
-   "url": "https://www.visittallinn.ee/eng/visitor/plan/transport/public-transport",
+  "stockholm/one.ride/75 minutes": {
+   "url": "https://sl.se/en/fares-and-tickets/contactless-pay-as-you-go/how-to-pay-as-you-go",
    "labels": [
-    "purchase a ",
-    "Ticket prices "
+    "valid for ",
+    "period of "
+   ]
+  },
+  "stockholm/one.ride/transfers": {
+   "url": "https://sl.se/en/fares-and-tickets/contactless-pay-as-you-go/how-to-pay-as-you-go",
+   "labels": [
+    "transferring within the validity period of # minutes, it will be counted as a transfer during the validity of the ticket, i.e"
    ]
   },
   "tallinn/g1/1 day": {
@@ -3202,11 +3171,11 @@
     "€# #-day ticket – €# "
    ]
   },
-  "valletta/tap.price/2 hours": {
-   "url": "https://www.publictransport.com.mt/fares-and-tickets/",
+  "tallinn/one.ride/1 hour": {
+   "url": "https://www.visittallinn.ee/eng/visitor/plan/transport/public-transport",
    "labels": [
-    "Services is valid for ",
-    "within a "
+    "purchase a ",
+    "Ticket prices "
    ]
   },
   "valletta/tap.price/€3": {
@@ -3215,25 +3184,6 @@
     "Routes (N) €",
     "Services (S) €",
     "Routes (TD) €"
-   ]
-  },
-  "valletta/tap.price/transfers": {
-   "url": "https://www.publictransport.com.mt/fares-and-tickets/",
-   "labels": [
-    "s The # Single Day Journeys card costs €# and offers # journeys with free transfers within a #-hour period on all Day Routes making it perfect for multiple short trips in a day"
-   ]
-  },
-  "valletta/c12/2 hours": {
-   "url": "https://www.publictransport.com.mt/fares-and-tickets/",
-   "labels": [
-    "Services is valid for ",
-    "within a "
-   ]
-  },
-  "valletta/c12/transfers": {
-   "url": "https://www.publictransport.com.mt/fares-and-tickets/",
-   "labels": [
-    "s The # Single Day Journeys card costs €# and offers # journeys with free transfers within a #-hour period on all Day Routes making it perfect for multiple short trips in a day"
    ]
   },
   "valletta/f4/4 days": {
@@ -3280,22 +3230,23 @@
     "#-Days Offer "
    ]
   },
-  "vienna/s/80 minutes": {
-   "url": "https://www.wien.info/en/travel-info/transport/tickets-361360",
+  "valletta/one.ride/2 hours": {
+   "url": "https://www.publictransport.com.mt/fares-and-tickets/",
    "labels": [
-    "valid for "
+    "Services is valid for ",
+    "within a "
+   ]
+  },
+  "valletta/one.ride/transfers": {
+   "url": "https://www.publictransport.com.mt/fares-and-tickets/",
+   "labels": [
+    "s The # Single Day Journeys card costs €# and offers # journeys with free transfers within a #-hour period on all Day Routes making it perfect for multiple short trips in a day"
    ]
   },
   "vienna/s/€3.30": {
    "url": "https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027",
    "labels": [
     "digitally and €"
-   ]
-  },
-  "vienna/s/transfers": {
-   "url": "https://www.wien.info/en/travel-info/transport/tickets-361360",
-   "labels": [
-    "You can change bus or trains as often as you like, but the journey must be completed without any breaks"
    ]
   },
   "vienna/h24/24 hours": {
@@ -3330,6 +3281,18 @@
     "return ticket costs €"
    ]
   },
+  "vienna/one.ride/80 minutes": {
+   "url": "https://www.wien.info/en/travel-info/transport/tickets-361360",
+   "labels": [
+    "valid for "
+   ]
+  },
+  "vienna/one.ride/transfers": {
+   "url": "https://www.wien.info/en/travel-info/transport/tickets-361360",
+   "labels": [
+    "You can change bus or trains as often as you like, but the journey must be completed without any breaks"
+   ]
+  },
   "vilnius/tap.price/60 minutes": {
    "url": "https://judu.lt/bilieto-isigijimas-banko-kortele/",
    "labels": [
@@ -3344,12 +3307,6 @@
     "ticket. Standard price ",
     "min #,# € #% discount ",
     "ticket #+# "
-   ]
-  },
-  "vilnius/m30/transfers": {
-   "url": "https://judu.lt/en/for-public-transport-passengers/ticket-types-and-prices/",
-   "labels": [
-    "The ticket allows you to transfer from one vehicle to another without activating a new ticket"
    ]
   },
   "vilnius/m60/60 minutes": {
@@ -3380,6 +3337,20 @@
    "labels": [
     "day. Standard price ",
     "only #,# € #% discount "
+   ]
+  },
+  "vilnius/one.ride/30 minutes": {
+   "url": "https://judu.lt/en/for-public-transport-passengers/ticket-types-and-prices/",
+   "labels": [
+    "ticket. Standard price ",
+    "min #,# € #% discount ",
+    "ticket #+# "
+   ]
+  },
+  "vilnius/one.ride/transfers": {
+   "url": "https://judu.lt/en/for-public-transport-passengers/ticket-types-and-prices/",
+   "labels": [
+    "The ticket allows you to transfer from one vehicle to another without activating a new ticket"
    ]
   },
   "warsaw/m75/75 minutes": {
@@ -3424,6 +3395,17 @@
     "ZTM-KM-WKD . Bilety #-dniowe Ukryj Bilety #-dniowe Pokaż Bilety "
    ]
   },
+  "warsaw/one.ride/75 minutes": {
+   "url": "https://warszawa19115.pl/en/-/bilety-kr%C3%B3tkookresowe-w-komunikacji-miejskiej",
+   "labels": [
+    "#+# bilet normalny #,# zł bilet ulgowy #,# zł. Bilet jednorazowy ",
+    "#+# bilet normalny #,# zł bilet ulgowy #,# zł. Bilet jednorazowy #-minutowy Ukryj Bilet jednorazowy ",
+    "#+# bilet normalny #,# zł bilet ulgowy #,# zł. Bilet jednorazowy #-minutowy Ukryj Bilet jednorazowy #-minutowy Pokaż Bilet jednorazowy ",
+    "#+# bilet normalny #,# zł bilet ulgowy #,# zł. Bilet jednorazowy #-minutowy Ukryj Bilet jednorazowy #-minutowy Pokaż Bilet jednorazowy #-minutowy uprawnia do nieograniczonej liczby przejazdów do ",
+    "grupowy ",
+    "osób do nieograniczonej liczby przejazdów do "
+   ]
+  },
   "zagreb/m30/30 minutes": {
    "url": "https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses",
    "labels": [
@@ -3459,6 +3441,12 @@
    "url": "https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses",
    "labels": [
     "cost #,# € ("
+   ]
+  },
+  "zagreb/one.ride/30 minutes": {
+   "url": "https://www.inyourpocket.com/croatia/zagreb/venues/trams-buses",
+   "labels": [
+    "rides up to "
    ]
   },
   "zurich/h24/24 hours": {

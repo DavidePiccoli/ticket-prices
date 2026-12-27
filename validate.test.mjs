@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {numbersIn,prices,validate} from './validate.mjs';
+import {numbersIn,prices,ride,validate} from './validate.mjs';
 
 const ROME={name:'Rome',country:'Italy',alias:'Roma',checked:'2026-12-23',where:'At ticket machines.',items:[
   {id:'bit',kind:'ticket',name:'BIT',price:1.5,rides:1,note:'100 minutes.',url:'https://www.atac.roma.it/bit'},
@@ -141,18 +141,24 @@ test('in a rule, a program can recognise how long a ticket lasts and the amounts
   assert.deepEqual(says('24-hour pass. Unlimited travel for 24 hours.'),['24 hours'],'once is enough');
   assert.deepEqual(says('It costs from €1.50 to €2, depending on the stations. From the driver: £5.55, 700 Ft, 39 Kč, 14 lei, 20 kr, 8 KM.'),['€1.50','€2','£5.55','700 Ft','39 Kč','14 lei','20 kr','8 KM']);
   assert.deepEqual(says('Zones 1-4, line 10, 10 trips, under 27, 5 km, 1 November 2026, until 6 am, €0.178 per kilometre, “30+”.'),[]);
+  assert.deepEqual(says('To the centre in 12 minutes, or in 7-8 minutes. It’s a 10-minute walk. One calendar month, not 30 days.'),[],'how long a trip takes isn’t the rule of a ticket');
   assert.deepEqual(numbersIn('With all routes it costs 1,600 den.'),[{says:'1,600 den',n:1600}]);
   assert.deepEqual(numbersIn('90-minute ticket'),[{says:'90 minutes',n:90,unit:'minute'}]);
 });
-test('every price has its rule with it, and for a ride what counts as one ride is a rule too',()=>{
+test('every price has its rule with it, and what counts as one ride is a rule by itself',()=>{
   const{data}=edited(c=>{c.ride='One ride: up to 100 minutes, transfers included.';c.tap={price:1.5,cap:8.5,note:'Every time you change too.',url:'https://a.it/tap'};c.air=[{name:'Ciampino',price:1.5,note:'From the driver it costs €2.',url:'https://a.it/air',go:'Stops'}]});
   const all=prices(data.cities[0]).map(x=>[x.key,x.rule,x.points.map(p=>p.key)]);
-  assert.deepEqual(all,[['tap.price','Every time you change too.',['tap.price/100 minutes','tap.price/transfers']],['tap.cap',undefined,[]],['bit','100 minutes.',['bit/100 minutes','bit/transfers']],['r24','24 hours.',['r24/24 hours']],['air.Ciampino','From the driver it costs €2.',['air.Ciampino/€2']]]);
+  assert.deepEqual(all,[['tap.price','Every time you change too.',['tap.price/transfers']],['tap.cap',undefined,[]],['bit','100 minutes.',['bit/100 minutes']],['r24','24 hours.',['r24/24 hours']],['air.Ciampino','From the driver it costs €2.',['air.Ciampino/€2']]]);
+  assert.deepEqual(ride(data.cities[0]).points.map(p=>p.key),['one.ride/100 minutes','one.ride/transfers']);assert.deepEqual(prices(data.cities[0]).filter(x=>x.ride).map(x=>x.key),['tap.price','bit'],'the tickets it’s about');
+  assert.deepEqual(ride({}).points,[]);
 });
-test('it also knows when a rule is about transfers',()=>{
-  const points=(note,where='items')=>prices({name:'Rome',items:[],[where]:[{id:'x',name:'X',price:1,note,url:'https://a.it/x'}]})[0].points.map(p=>p.says);
+test('it also knows when a rule is about transfers, the airport or who can use the ticket',()=>{
+  const all=(note,where='items')=>prices({name:'Rome',items:[],[where]:[{id:'x',name:'X',price:1,note,url:'https://a.it/x'}]})[0].points, points=(...a)=>all(...a).map(p=>p.says);
   assert.deepEqual(points('Transfers included, 90 minutes.'),['90 minutes','transfers']);assert.deepEqual(points('Straight from the centre, no changes.'),['transfers']);assert.deepEqual(points('One vehicle, no transfers.'),['transfers']);
-  assert.deepEqual(points('One month from any day you like, transferable.'),[],'lending a ticket isn’t a transfer');
+  assert.deepEqual(points('One month from any day you like, transferable.'),['who can use it'],'lending a ticket isn’t a transfer');
+  assert.deepEqual(all('24 hours, transfers included, airport not included. One card per person.').map(p=>[p.says,!!p.hand]),[['24 hours',false],['transfers',false],['airport',true],['who can use it',true]],'only a person can check the last two');
+  for(const t of['Several people can share it.','Up to 5 adults together.','You need the personal photo card.','You need the transport card.','Issued in your name.','In the app you need to register.','You need an ID document.','Under 27s pay less.'])assert.deepEqual(points(t),['who can use it'],t);
+  assert.deepEqual(points('Only in the app. With a contactless card it kicks in by itself.'),[]);
   assert.deepEqual(points('To the airport, change at St. Marx.','air'),[],'how to get to the airport isn’t the rule of a ticket');
 });
 test('the app counts with "rides" and "span": they have to say the same as the name of the ticket',()=>{

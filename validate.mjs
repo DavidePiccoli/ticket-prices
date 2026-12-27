@@ -70,24 +70,29 @@ function read(text,say){
 // ---------------------------------------------------------------- the check
 const amounts=p=>Array.isArray(p)?[p[0],p[2]]:[p];
 // The numbers in a rule: how long a ticket lasts and the amounts, like “90 minutes” or “€1.80”. They are what a program can look for by itself.
+// “In 12 minutes” and “a 10-minute walk” aren't rules of a ticket, and “not 30 days” is what it doesn't last.
 export const numbersIn=text=>[...new Map([
-  ...[...text.matchAll(/(?<![\d.,])(\d+)(?:[ -](minute|hour|day|week|month)s?|h)(?!\p{L})/gu)].map(([,n,unit='hour'])=>({says:`${n} ${unit}${n==='1'?'':'s'}`,n:+n,unit})),
+  ...[...text.matchAll(/(?<![\d.,]|\b(?:in|not) (?:\d+-)?)(\d+)(?:[ -](minute|hour|day|week|month)s?|h)(?!\p{L}| walk)/gu)].map(([,n,unit='hour'])=>({says:`${n} ${unit}${n==='1'?'':'s'}`,n:+n,unit})),
   ...[...text.matchAll(/(?<![\d.,])(?:[€£](\d+(?:,\d{3})*(?:\.\d\d?)?)(?!\.?\d)|(\d+(?:,\d{3})*(?:\.\d\d?)?) (?:kr|Ft|Kč|lei|den|KM)(?!\p{L}))/gu)].map(([says,a,b])=>({says,n:+(a??b).replaceAll(',','')}))].map(x=>[x.says,x])).values()];
-// The other part of a rule that a program can follow: what the official page says about transfers, next to the ticket.
-const TRANSFERS=/\btransfers?\b|\bchang(?:e|es|ing)\b/i;
+// What else a rule can be about. A program can only look for transfers; the others are for a person ("hand").
+const TOPICS={transfers:/\btransfers?\b|\bchang(?:e|es|ing)\b/i,airport:/\bairports?\b/i,
+  'who can use it':/\b(?:person|people|personal|adults|transferable|register|your name|ID|you need the \w+ card|under \d+s)\b/i};
+// the parts of a rule that somebody has to check, one by one
+const pointsOf=(key,text,topics=TOPICS)=>[...numbersIn(text),...Object.keys(topics).filter(t=>topics[t].test(text)).map(t=>({says:t,...t!=='transfers'&&{hand:1}}))].map(p=>({key:`${key}/${p.says}`,...p}));
 const HOURS={hour:1,day:24,week:168,month:720};
 // every price of a city, with its rule, a name for the messages and a key that stays the same from one version to the next
 export const prices=c=>[
   ...CARD.filter(k=>c.tap?.[k]!==undefined).map(k=>({key:'tap.'+k,name:(c.tap.name||'Contactless card')+{price:'',cap:', daily cap',week:', weekly cap',month:', monthly cap'}[k],price:c.tap[k],rule:k==='price'?c.tap.note:undefined,url:c.tap.url,about:k==='price'&&c.tap.about,watch:perPrice(c.tap.watch)?c.tap.watch[k]:c.tap.watch})),
   ...(c.items||[]).map(x=>({...x,key:x.id,rule:x.note})),
-  ...(c.air||[]).map(x=>({...x,key:'air.'+x.name,rule:x.note}))].map(({key,name,price,rule,rides,url,about,watch})=>{
-    const text=[name,rule,(rides||key==='tap.price')&&c.ride].filter(Boolean).join('\n'), transfers=TRANSFERS.test(text)&&!key.startsWith('air.');
-    // points: the parts of its rule that the daily check looks for
-    return{key,name,price,rule,url,about,watch,points:[...numbersIn(text),...transfers?[{says:'transfers'}]:[]].map(p=>({key:`${key}/${p.says}`,...p}))};
-  });
+  ...(c.air||[]).map(x=>({...x,key:'air.'+x.name,rule:x.note}))].map(({key,name,price,rule,rides,url,about,watch})=>
+    ({key,name,price,rule,url,about,watch,ride:!!rides||key==='tap.price',points:pointsOf(key,`${name}\n${rule??''}`,key.startsWith('air.')?{}:TOPICS)}));
+// What counts as one ride is a rule by itself: it's about the card and all the tickets counted in rides.
+export const ride=c=>({key:'one.ride',name:'one ride',rule:c.ride,points:pointsOf('one.ride',c.ride??'')});
 
 // where the daily check reads a price, and what it looks for there: its amount, or some words. "remind": that page may stay old, so a person has to look too
 export const target=x=>typeof x.watch==='object'?{url:x.url,link:'',...x.watch}:{url:x.watch??x.url,link:''};
+// the name of a page in the memory of the daily check: its address, or the link that leads to it
+export const keyOf=t=>t.link?`${t.url} → ${t.link}`:t.url;
 
 // cities and rates: the texts of the files. previous: what is published now. confirmed(file): has somebody confirmed the big price changes in this file?
 export function validate({cities,rates,updated,previous=null,confirmed=()=>false}){

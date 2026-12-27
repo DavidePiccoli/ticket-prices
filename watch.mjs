@@ -8,7 +8,7 @@ import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {promisify} from 'node:util';
 import {anchor,howMuch} from './publish.mjs';
-import {prices,target} from './validate.mjs';
+import {keyOf,prices,ride,target} from './validate.mjs';
 
 // ---------------------------------------------------------------- reading a page
 // robots.txt, where a website says what programs may not visit: the longest rule that fits wins
@@ -180,28 +180,34 @@ export async function visit(pages,{chrome=browser,pause=2000,day=0}={}){
 const daysBetween=(a,b)=>(Date.parse(b)-Date.parse(a))/864e5;
 // for a month before and after a planned increase both prices are fine: pages are updated earlier or later
 const valid=(p,today)=>{if(!Array.isArray(p))return[p];const days=daysBetween(p[1],today);return days<-30?[p[0]]:days>30?[p[2]]:[p[0],p[2]]};
-const keyOf=t=>t.link?`${t.url} → ${t.link}`:t.url;
 const followable=x=>x.watch||!x.about&&x.price!==0; // an approximate or free one only if somebody has said what to look for
 const phrase=(text,s)=>{const t=plain(text).replaceAll('"',''), w=plain(s);for(let i=t.indexOf(w);i>=0;i=t.indexOf(w,i+1))if(!/[\p{L}\d-]$/u.test(t.slice(0,i))&&!(/\d$/.test(w)&&/^[.,]?\d/.test(t.slice(i+w.length))))return true;return false};
 const findIn=(text,x,c,today)=>{const words=target(x).text;return words?{there:words.every(w=>w.split(' | ').some(one=>phrase(text,one)))}:(where=>({where,there:where.size>0}))(new Set(valid(x.price,today).flatMap(n=>places(text,n,c.cur))))};
 
-// The same for a part of the rule of x: a number, or what the page says about transfers. known: the sentence it said the last time
-const findPoint=(text,p,x,c,today,known)=>{
+// The parts of the rules of a city that a program can look for, each with the tickets it's about and the pages where it may be written: first the ones with their prices.
+const partsOf=c=>{
+  const all=prices(c), pages=l=>new Map(l.flatMap(x=>[[keyOf(target(x)),target(x)],[x.url,{url:x.url,link:''}]])), rides=all.filter(x=>x.ride);
+  return[...all.map(x=>[x,[x]]),[ride(c),rides]].flatMap(([{name,rule,points},about])=>points.filter(p=>!p.hand).map(p=>({...p,name,rule,points,about,pages:pages(about)})));
+};
+// Is it there? For a number like a price; for transfers there's a sentence about them. known: the sentence it was the last time
+const findPart=(text,p,c,today,known)=>{
   const at=p=>p.n?places(text,p.n,c.cur,p.unit):[];
   if(p.n){const where=new Set(at(p));return{where,there:where.size>0}}
-  const said=known?.[0]??saying(text,[...valid(x.price,today).flatMap(n=>places(text,n,c.cur)),...x.points.flatMap(at)]);
+  const said=known?.[0]??saying(text,[...p.about.flatMap(x=>valid(x.price,today)).flatMap(n=>places(text,n,c.cur)),...p.points.flatMap(at)]);
   return{labels:[said],there:!!said&&flat(text).includes(said)};
 };
 
 export function toRead({cities},today,state){
   const pages=new Map, add=(u,w,test)=>{const p=pages.get(u)??pages.set(u,new Map).get(u);if(w||test||!p.size)p.set(w,[...p.get(w)??[],...test?[test]:[]])};
-  for(const c of cities)for(const x of prices(c)){
-    const t=target(x);
-    if(t.url!==x.url||!t.link)add(x.url,''); // the app opens this one: it has to exist
-    if(followable(x))add(t.url,t.link,text=>findIn(text,x,c,today).there);
-    for(const p of x.points){ // only the ones already found on a page: for the others it isn't worth opening the browser
-      const known=state?.rules?.[`${c.id}/${p.key}`], test=text=>findPoint(text,p,x,c,today,known.labels).there;
-      if(known?.url===x.url)add(x.url,'',test);else if(known?.url===keyOf(t))add(t.url,t.link,test);
+  for(const c of cities){
+    for(const x of prices(c)){
+      const t=target(x);
+      if(t.url!==x.url||!t.link)add(x.url,''); // the app opens this one: it has to exist
+      if(followable(x))add(t.url,t.link,text=>findIn(text,x,c,today).there);
+    }
+    for(const p of partsOf(c)){ // only the ones already found on a page: for the others it isn't worth opening the browser
+      const known=state?.rules?.[`${c.id}/${p.key}`], page=p.pages.get(known?.url);
+      if(page)add(page.url,page.link,text=>findPart(text,p,c,today,known.labels).there);
     }
   }
   return new Map([...pages].map(([u,p])=>[u,new Map([...p].map(([w,tests])=>[w,text=>tests.every(f=>f(text))]))]));
@@ -247,18 +253,18 @@ export function compare({cities},state,readings,today){
       next.prices[key]=m??{why};
       if(m?.sure)changed.push({...place,name:x.name,amount:howMuch(x,c.cur),url:t.url,since:m.since});
       if(!m||t.remind)alone.push(x.name);
-      for(const p of x.points){
-        const key=`${c.id}/${p.key}`, pages=[keyOf(t),x.url], find=(text,known)=>findPoint(text,p,x,c,today,known), old=state.rules?.[key], was=p.n?undefined:`${x.rule} ${c.ride}`;
-        const corrected=was&&old?.since&&old.was!==was, before=pages.includes(old?.url)&&!corrected?old:undefined; // when somebody writes the rule again, the sentence to follow is the new one
-        const url=before?.url??pages.find(u=>find(readings.get(u)?.text??'').there), text=readings.get(url)?.text, m=url&&follow(before,was,c,readings.get(url),find);
-        if(!m)continue;
-        next.rules[key]={url,...m};
-        if(!before){const[i]=find(text).where??[];first.push(`${key}: “${was?m.labels[0]:text.slice(Math.max(0,i-60),i+100)}”`)}
-        if(m.sure)rules.push({...place,name:x.name,says:p.says,...was&&{was:m.labels[0]},url:url===x.url?url:t.url,since:m.since});
-      }
+    }
+    for(const p of partsOf(c)){
+      const key=`${c.id}/${p.key}`, find=(text,known)=>findPart(text,p,c,today,known), old=state.rules?.[key], was=p.n?undefined:p.rule;
+      const corrected=was&&old?.since&&old.was!==was, before=p.pages.has(old?.url)&&!corrected?old:undefined; // when somebody writes the rule again, the sentence to follow is the new one
+      const url=before?.url??[...p.pages.keys()].find(u=>find(readings.get(u)?.text??'').there), text=readings.get(url)?.text, m=url&&follow(before,was,c,readings.get(url),find);
+      if(!m)continue;
+      next.rules[key]={url,...m};
+      if(!before){const[i]=find(text).where??[];first.push(`${key}: “${was?m.labels[0]:text.slice(Math.max(0,i-60),i+100)}”`)}
+      if(m.sure)rules.push({...place,name:p.name,says:p.says,...was&&{was:m.labels[0]},url:p.pages.get(url).url,since:m.since});
     }
     if(alone.length&&daysBetween(c.checked,today)>90)byHand.push({...place,names:alone});
-    const texts=[['what counts as one ride',c.ride],['where to buy',c.where],['free transport',c.free?.note],['to verify',c.doubt],['other tickets',c.more?.[0]],['tip',c.tip?.[0]],...prices(c).map(x=>[x.name,x.rule])];
+    const texts=[['what counts as one ride',c.ride],['where to buy',c.where],['free transport',c.free?.note],['worth checking',c.doubt],['other tickets',c.more?.[0]],['tip',c.tip?.[0]],...prices(c).map(x=>[x.name,x.rule])];
     const names=[...new Set(texts.flatMap(([name,text])=>dates(text).filter(d=>d.day>c.checked&&d.day<today).map(d=>`${name} (${d.says})`)))];
     if(names.length)past.push({...place,names});
   }
@@ -297,7 +303,7 @@ async function watch({NOW,PAUSE,GITHUB_REPOSITORY}){
   if(closed.length*4>pages.size*3)throw new Error(`only ${count(pages.size-closed.length,'page')} out of ${pages.size} could be read: it must be a fault`);
   const r=compare(data,state,readings,today), all=Object.values(r.state.prices);
   await writeFile('state.json',JSON.stringify(r.state,null,1)+'\n');
-  console.log(`${count(pages.size-closed.length,'page')} out of ${pages.size} read, ${count(all.filter(x=>x.labels).length,'price')} out of ${all.length} followed, ${count(Object.keys(r.state.rules).length,'part')} of the rules out of ${data.cities.flatMap(prices).flatMap(x=>x.points).length}.
+  console.log(`${count(pages.size-closed.length,'page')} out of ${pages.size} read, ${count(all.filter(x=>x.labels).length,'price')} out of ${all.length} followed, ${count(Object.keys(r.state.rules).length,'part')} of the rules out of ${data.cities.flatMap(partsOf).length}.
 No longer there: ${count(r.changed.length,'price')} and ${count(r.rules.length,'rule')}. ${count(r.gone.length,'page')} no longer exist. ${count(r.past.length,'city','cities')} with a day that has passed in the rules.
 Not read, or only in part:\n${closed.map(u=>`${readings.get(u).why??'in part'}  ${u}`).sort().join('\n')}
 Rules found for the first time, with the words around them:\n${r.first.join('\n')}`);

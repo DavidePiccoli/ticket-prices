@@ -7,7 +7,7 @@ Public transport prices and ticket rules in 52 European cities. The app reads th
 You can do it from your phone.
 
 1. Open the [list of prices and rules](PRICES.md) and find the city.
-2. Tap a price to open its official page.
+2. Tap a price to open its official page. The first time compare everything; after that, only what the list marks **By hand**, **To check** or **In part**.
 3. Tap **edit** next to the city and correct what has changed:
    - a price is the number after `"price"`. For decimals use the dot: `1.80`;
    - a rule is a text. The one after `"note"` belongs to a ticket: how long it lasts, transfers, who can buy it. `"ride"` says what counts as one ride, `"where"` where tickets are sold.
@@ -28,7 +28,7 @@ A price that doubles or halves is stopped, because it's usually a typing mistake
 
 ## The daily check
 
-Once a day a program looks at the official pages again. GitHub starts it early in the morning, but it can be some hours late. The [list](PRICES.md) says at the top when it last did it, and marks with ✓ what it follows:
+Once a day a program looks at the official pages again. GitHub starts it early in the morning, but it can be some hours late. The [list](PRICES.md) says at the top when it last did it, and next to each ticket has a ✓ with what the program follows:
 
 - the prices;
 - how long a ticket lasts and the amounts written in its rule, like 100 minutes or €3;
@@ -43,15 +43,15 @@ The program never changes anything. You decide:
 
 The next day the line disappears from the notice.
 
-The other parts of the rules, like the airport and who can buy a ticket, can only be checked by a person. Read them whenever you open the page of a price.
+What it can't follow has **By hand** next to it: a few prices, and the parts of the rules that the official page doesn't say clearly, or that are about the airport or who can use the ticket. Once a year is enough for them. When a price changes, read the rule of that ticket again too: the two often change together.
 
-Some prices only have a page that may be out of date, like a piece of news: in the list they say **In part**. The program looks at them too, but it can't be sure. For these, and for the ones it can't follow at all, the notice reminds you to have a look every three months.
+Some prices and rules are only on a page that may be out of date, like a piece of news: in the list they say **In part**. The program looks at them too, but it can't be sure. Every three months the notice reminds you to have a look at the prices that are in part or by hand.
 
 The program updates the exchange rates by itself.
 
 ## Prices without a ✓
 
-The list says why next to each one. This is what you can do:
+The list says why next to each one, after **By hand** or **In part**. This is what you can do:
 
 | Why | What to do |
 |:--|:--|
@@ -97,7 +97,7 @@ It says that it's a program, it reads the rules each website has written for pro
 | `url` | the official page with that price; with `"unofficial": 1` it isn't an official page, and the app says so |
 | `watch` | where the daily check looks for the price, if not on that page |
 | `"about": 1` | the price is approximate |
-| `doubt` | something to verify, which the app shows to its readers |
+| `doubt` | something that isn't certain: the app shows it to its readers as **Worth checking** |
 
 A new city also needs its drawing, which is inside the app: it only appears after an update of the app.
 
