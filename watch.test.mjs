@@ -221,6 +221,15 @@ test('what counts as one ride is looked for on the pages of all the tickets it�
   const bad=page('Ten trips €15. Each is good for 60 minutes and includes transfers'), second=on(data,first.state,'2027-01-02',bad), third=on(data,second.state,'2027-01-03',bad);
   assert.deepEqual(third.rules.map(x=>[x.name,x.says,x.url]),[['one ride','90 minutes','https://a.it/ten']]);
 });
+test('it remembers which pages it couldn’t read, and why: the list says so to whoever has to check them',()=>{
+  const x={price:1.5,note:'100 minutes.',watch:'https://b.it/fares'}, day=(state,today,app)=>compare(one(x),state,new Map([[APP,app],['https://b.it/fares',whole('Single €1.50')]]),today).state;
+  for(const why of['refused','forbidden','unreachable'])assert.deepEqual(day(NEW,'2027-01-01',{why}).pages,{[APP]:{why}});
+  assert.deepEqual(day(NEW,'2027-01-01',{text:'Wait'}).pages,{[APP]:{why:'refused'}},'only a part of it');assert.deepEqual(day(NEW,'2027-01-01',whole('Hello')).pages,{});
+  const gone=day(NEW,'2027-01-01',{gone:true});assert.deepEqual(gone.pages,{[APP]:{since:'2027-01-01',why:'gone'}});
+  assert.deepEqual(day(gone,'2027-01-02',{gone:true}).pages,{[APP]:{since:'2027-01-01',sure:1,why:'gone'}});
+  assert.deepEqual(day(gone,'2027-01-02',{why:'unreachable'}).pages,{[APP]:{since:'2027-01-01',why:'unreachable'}},'it may still be gone');
+  assert.deepEqual(day(day(NEW,'2027-01-01',{why:'refused'}),'2027-01-02',whole('Hello')).pages,{},'it opens again');
+});
 test('it recognises transfers in the languages of the 52 cities',()=>{
   for(const t of['with free transfers','you can change bus as often as you like','mit beliebigem Umsteigen','avec correspondance','un solo cambio','trasbordi inclusi','transbordos incluidos','met overstappen','med omstigning','byten ingår','overgang inkludert','vaihto-oikeus','ümberistumine lubatud','ar pārsēšanos','su persėdimais','z przesiadkami','s přestupy','s prestupmi','átszállás nélkül','s prestopanjem','uz presjedanje','uz presedanje','са преседањем','cu schimbare','с прекачване','со прекачување','me ndërrim','με μετεπιβίβαση','дозволяє пересідати','с пересадками','з перасадкамі','með skiptimiða'])assert.ok(saying('90 '+t,[0]),t);
   for(const t of['prices are subject to change','transferable','exchange rate'])assert.equal(saying('90 '+t,[0]),undefined,t);

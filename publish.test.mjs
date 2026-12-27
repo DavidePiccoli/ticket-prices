@@ -66,102 +66,119 @@ test('amounts are written the English way, with their currency and planned incre
   for(const[x,cur,want]of all)assert.equal(howMuch(x,cur),want);
 });
 const published=(cities,other)=>validate({cities:Object.fromEntries(Object.entries(cities).map(([f,c])=>[f+'.json',JSON.stringify(c)])),rates:RATES,updated:'2026-12-25T22:30:00.000Z',...other}).data;
-test('the list: every city with its date, the link to edit it, and each price with its page',()=>{
-  const data=published({rome:city('Rome',{tap:{price:1.5,about:1,cap:8.5,note:'Tap.',url:'https://www.atac.roma.it/tap(1)'}}),london:city('London',{cur:'GBP',doubt:'It usually changes in March.'}),'san-marino':city('San Marino')});
+// The list. "lists" cuts a city into the lists it's made of, "ticket" finds what's written about one ticket.
+const BIT='https://www.atac.roma.it/bit', DAY='https://www.atac.roma.it/24', NEWS='https://www.trenitalia.com/news';
+const write=(c,state)=>list(published({rome:c}),'who/prices',state), lists=t=>Object.fromEntries(t.split('\n## ')[1].split('\n\n**').slice(1).map(p=>{const i=p.indexOf(':**');return[p.slice(0,i),p.slice(i+3).trim()]}));
+const ticket=(t,name)=>t.split('\n- ').find(x=>x.startsWith(`**${name}**`))?.split('\n\n')[0].trim();
+test('the list: every city with its date, the link to edit it, and each ticket with its rule, its price and its page',()=>{
+  const data=published({rome:city('Rome',{tap:{price:1.5,about:1,cap:8.5,note:'Tap.',url:'https://www.atac.roma.it/tap(1)'}}),london:city('London',{cur:'GBP'}),'san-marino':city('San Marino')});
   const t=list(data,'who/prices');
   assert.ok(t.indexOf('## London')<t.indexOf('## Rome')&&t.indexOf('## Rome')<t.indexOf('## San Marino'),t);
-  assert.match(t,/\[London\]\(#london\) · \[Rome\]\(#rome\) · \[San Marino\]\(#san-marino\)/,'an index, because on a phone it’s a long page');
+  assert.match(t,/\[London\]\(#london\) \d+ · \[Rome\]\(#rome\) \d+ · \[San Marino\]\(#san-marino\) \d+\n/,'an index, because on a phone it’s a long page');
   assert.match(t,/## Rome\n\nLast checked: 23 December 2026 · \[edit\]\(https:\/\/github\.com\/who\/prices\/edit\/main\/cities\/rome\.json\)/);
-  assert.match(t,/\| \*\*BIT\*\*<br>100 minutes\. \| \[€1\.50\]\(https:\/\/www\.atac\.roma\.it\/bit\) \|/,'the price is the link to its page: on a phone there’s no room for another column');
-  assert.match(t,/\| \*\*Contactless card\*\*<br>Tap\. \| \[about €1\.50\]\(https:\/\/www\.atac\.roma\.it\/tap%281%29\) \|/);
-  assert.match(t,/\| \*\*Contactless card, daily cap\*\* \| \[€8\.50\]\(https:\/\/www\.atac\.roma\.it\/tap%281%29\) \|/);
-  assert.match(t,/\n\n\*\*Worth checking:\*\* It usually changes in March\.\n/,'the same words as in the app');
+  const rome=t.split('\n## ').find(x=>x.startsWith('Rome'));
+  assert.match(rome,/\n- \*\*BIT\*\*, \[€1\.50\]\(https:\/\/www\.atac\.roma\.it\/bit\)<br>100 minutes\.\n/,'the price is the link to its page');
+  assert.match(rome,/\n- \*\*Contactless card\*\*, \[about €1\.50\]\(https:\/\/www\.atac\.roma\.it\/tap%281%29\)<br>Tap\.\n/);
+  assert.match(rome,/\n- \*\*Contactless card, daily cap\*\*, \[€8\.50\]\(https:\/\/www\.atac\.roma\.it\/tap%281%29\)\n/);
 });
-test('where public transport is free, the list says so and has the page to check',()=>{
+test('in every city there’s first what a person has to check, with the reason, then what the program checks by itself',()=>{
+  const t=write(city('Rome'),{prices:{'rome/bit':{labels:['BIT €']},'rome/r24':{why:'refused'}},rules:{'rome/bit/100 minutes':{url:BIT,labels:[]}},pages:{[DAY]:{why:'refused'}}});
+  assert.deepEqual(lists(t),{'You need to check':`- **Roma 24h**, [€8.50, from 1 July 2027 €9](${DAY})<br>24 hours.\n  - **Check the price and that it lasts 24 hours.** The official page doesn’t let programs in.`,
+    'The program checks every day':`- **BIT**, [€1.50](${BIT})<br>100 minutes.`});
+  assert.match(t,/\*\*Prices to check, 1 out of 2:\*\* \[Rome\]\(#rome\) 1\n/);assert.match(t,/\*\*How many things to check in each city:\*\* \[Rome\]\(#rome\) 1\n/);
+  const all=write(city('Rome'),{prices:{'rome/bit':{labels:[]},'rome/r24':{labels:[]}},rules:{'rome/bit/100 minutes':{url:BIT,labels:[]},'rome/r24/24 hours':{url:DAY,labels:[]}},pages:{}});
+  assert.deepEqual(Object.keys(lists(all)),['The program checks every day']);assert.match(all,/\*\*Prices to check, 0 out of 2\*\*/);assert.match(all,/\[Rome\]\(#rome\) 0\n/);
+});
+test('the reason why a person has to check a price',()=>{
+  const why=(memory,watch,page)=>{const c=city('Rome');c.items[0].watch=watch;return ticket(write(c,{prices:{'rome/bit':memory,'rome/r24':{labels:[]}},rules:{'rome/bit/100 minutes':{url:DAY,labels:[]}},pages:page?{[BIT]:{why:page}}:{}}),'BIT').split('\n  - ').slice(1).join()};
+  const other=`[another page](${NEWS})`;
+  for(const[want,...x]of[
+    ['The official page doesn’t let programs in.',{why:'refused'}],['The official page asks programs not to read it.',{why:'forbidden'}],['The official page doesn’t open for the program.',{why:'unreachable'}],['The official page no longer exists.',{why:'gone'}],
+    ['The program can’t find this price on the official page.',{why:'absent'}],['It’s approximate, so there’s no exact price to look for.',{why:'about'}],
+    ['The program looks for “Single 1,50” on the official page and can’t find it.',{why:'absent'},{text:['Single 1,50']}],[`The program can’t find this price on ${other}.`,{why:'absent'},NEWS],
+    [`The program looks for it on ${other}, which doesn’t let programs in.`,{why:'refused'},NEWS],[`The program looks for “Adult €4” or “Adult €3”, “per km” on ${other} and can’t find it.`,{why:'absent'},{url:NEWS,text:['Adult €4 | Adult €3','per km']}],
+    ['The official page may be out of date, so the program can’t be sure.',{labels:[]},{remind:1}],[`The program only finds this on ${other}, which may be out of date.`,{labels:[]},{url:NEWS,remind:1}],
+    [`The official page doesn’t open for the program. The program only finds this on ${other}, which may be out of date.`,{labels:[]},{url:NEWS,remind:1},'unreachable'],
+    [`The program only checks that ${other} still says “Single 1,50”, and that page may be out of date.`,{labels:[]},{url:NEWS,remind:1,text:['Single 1,50']}],
+    ['The program only checks that the official page still says “Single 1,50”, and that page may be out of date.',{labels:[]},{remind:1,text:['Single 1,50']}],
+  ])assert.equal(why(...x),`**Check the price.** ${want}`);
+  assert.equal(ticket(write(city('Rome')),'BIT').split('\n  - ')[1],'**Check the price and the 100 minutes.** The program hasn’t looked for this yet.');
+  const free=city('Rome');free.items[0].price=0;assert.match(write(free,{prices:{'rome/bit':{why:'about'}}}),/\*\*Check the price\.\*\* It’s free, so there’s no exact price to look for\./);
+  const news=city('Rome');Object.assign(news.items[0],{unofficial:1,url:NEWS});assert.match(write(news,{prices:{'rome/bit':{why:'refused'}}}),/\*\*Check the price\.\*\* The page doesn’t let programs in\./,'the operator has nothing to do with this page');
+  assert.equal(why({labels:[]},NEWS),'','followed on another page that is kept up to date: nothing to do');assert.equal(why({labels:[]},{text:['Single 1,50']}),'');
+});
+test('the reason why a person has to check a part of a rule',()=>{
+  const why=(name,note,rules={},page)=>{const c=city('Rome');Object.assign(c.items[0],{name,note});c.items[1].watch={url:NEWS,remind:1};
+    return ticket(write(c,{prices:{'rome/bit':{labels:[]},'rome/r24':{labels:[]}},rules:Object.fromEntries(Object.entries(rules).map(([k,v])=>['rome/bit/'+k,{labels:[],...v}])),pages:page?{[BIT]:{why:page}}:{}}),name).split('\n  - ').slice(1)};
+  assert.deepEqual(why('24-hour pass','From the driver it costs €3.'),['**Check that it lasts 24 hours.** The program can’t find “24 hours” on the official page: it may be written in another way.','**Check the €3.** The program can’t find “€3” on the official page.']);
+  assert.deepEqual(why('BIT','75 minutes, transfers included.'),['**Check the 75 minutes.** The program can’t find “75 minutes” on the official page: it may be written in another way.','**Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page.']);
+  assert.deepEqual(why('BIT','75 minutes, transfers included.',{},'refused'),['**Check the 75 minutes and if transfers are included.** The official page doesn’t let programs in.']);
+  assert.deepEqual(why('BIT','Airport not included. For one person only.'),['**Check if the airport is included.** The program can’t understand what the page says about the airport.','**Check “For one person only”.** The program can’t understand this: every website writes it in its own way.']);
+  assert.equal(why('BIT','First to last day of the month. You need the transport card. Under 27s: €22.',{'€22':{url:BIT}})[0],'**Check “You need the transport card. Under 27s: €22”.** The program can’t understand this: every website writes it in its own way.','only the sentences about it');
+  assert.deepEqual(why('BIT','75 minutes, transfers included.',{'75 minutes':{url:NEWS},transfers:{url:BIT}}),[`**Check the 75 minutes.** The program only finds this on [another page](${NEWS}), which may be out of date.`]);
+  assert.deepEqual(why('BIT','75 minutes, transfers included.',{'75 minutes':{url:BIT},transfers:{url:BIT}}),[]);
+});
+test('what has gone from its page comes before everything else',()=>{
+  const since='2027-01-02', c=city('Rome');c.items[1].watch={url:NEWS,link:'Price list'};
+  const t=lists(write(c,{prices:{'rome/bit':{labels:[],since},'rome/r24':{labels:[]}},rules:{'rome/r24/24 hours':{url:`${NEWS} → Price list`,labels:[],since}},pages:{}}));
+  assert.deepEqual(Object.keys(t),['Check now']);
+  assert.match(t['Check now'],/\*\*Check the price\.\*\* This was on the official page, but it’s been missing since 2 January 2027\. It may have changed\.\n  - \*\*Check the 100 minutes\.\*\* /);
+  assert.match(t['Check now'],/\*\*Check that it lasts 24 hours\.\*\* This was on \[another page\]\(https:\/\/www\.trenitalia\.com\/news\), but it’s been missing since 2 January 2027\./);
+});
+test('a page that no longer exists is something to check now, even if its price was followed until yesterday',()=>{
+  const now=(watch,page)=>{const c=city('Rome');c.items[0].watch=watch;return lists(write(c,{prices:{'rome/bit':{labels:[],unread:'2027-01-02'},'rome/r24':{labels:[]}},rules:{'rome/bit/100 minutes':{url:BIT,labels:[]},'rome/r24/24 hours':{url:DAY,labels:[]}},pages:{[page]:{since:'2027-01-02',why:'gone'}}}))['Check now']};
+  assert.equal(now(undefined,BIT),`- **BIT**, [€1.50](${BIT})<br>100 minutes.\n  - **Check the price.** The official page no longer exists.`);
+  assert.match(now(NEWS,NEWS),/\*\*Check the price\.\*\* The program looks for it on \[another page\]\(https:\/\/www\.trenitalia\.com\/news\), which no longer exists\.$/m);
+  assert.match(now(NEWS,BIT),/The official page no longer exists\.$/m,'the price is somewhere else, but the app opens this one');
+});
+test('a rule found on a page that may stay old isn’t among the sure ones: the sure pages are the ones where a price is followed',()=>{
+  const why=(r24,url,watch)=>{const c=city('Rome');c.items[1].watch=watch;return ticket(write(c,{prices:{'rome/bit':{labels:[]},'rome/r24':r24},rules:{'rome/r24/24 hours':{url,labels:[]}},pages:{}}),'Roma 24h').split('\n  - ').slice(1)};
+  assert.deepEqual(why({labels:[]},DAY),[]);assert.deepEqual(why({labels:[]},`${DAY} → Price list`,{link:'Price list'}),[]);assert.deepEqual(why({labels:[]},BIT),[],'the page of another price of the same city');
+  assert.deepEqual(why({why:'about'},DAY)[1],'**Check that it lasts 24 hours.** The official page may be out of date, so the program can’t be sure.','it can be an announcement, which stays as it is for ever');
+});
+test('what counts as one ride is in the lists like a ticket, with the page where it can be checked',()=>{
+  const rome=(text,rules,pages={})=>write(city('Rome',{ride:text}),{prices:{'rome/bit':{labels:[]},'rome/r24':{labels:[]}},rules:{'rome/bit/100 minutes':{url:BIT,labels:[]},'rome/r24/24 hours':{url:DAY,labels:[]},...rules},pages});
+  const text='One ride: up to 90 minutes, transfers included.', item=`- **One ride:** up to 90 minutes, transfers included. [open the page](${BIT})`, minutes={'rome/one.ride/90 minutes':{url:BIT,labels:[]}};
+  assert.equal(lists(rome(text,minutes))['You need to check'],`${item}\n  - **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page.`);
+  assert.equal(lists(rome(text,{},{[BIT]:{why:'refused'}}))['You need to check'],`${item}\n  - **Check the 90 minutes and if transfers are included.** The official page doesn’t let programs in.`);
+  assert.ok(lists(rome(text,{...minutes,'rome/one.ride/transfers':{url:BIT,labels:['x']}}))['The program checks every day'].startsWith(item));
+  assert.match(rome('One ride: a bus trip.'),/\n\nOne ride: a bus trip\.\n\nWhere to buy: /,'nothing in it to check');
+});
+test('tickets with the same rule and the same things to check are a single point of the list',()=>{
+  const x=(id,name,price,note='Airport metro included.')=>({id,kind:'ticket',name,price,rides:1,note,url:'https://a.it/'+id}), c=city('Rome');c.items=[x('a','Pass A',12),x('b','Pass B',18),x('c','Pass C',20,'Buses only.'),x('d','Pass D',25)];
+  const t=lists(write(c,{prices:Object.fromEntries(['a','b','c'].map(k=>['rome/'+k,{labels:[]}]).concat([['rome/d',{why:'about'}]])),rules:{},pages:{}}));
+  const airport='**Check if the airport is included.** The program can’t understand what the page says about the airport.';
+  assert.equal(t['You need to check'],`- **Pass A**, [€12](https://a.it/a)<br>**Pass B**, [€18](https://a.it/b)<br>Airport metro included.\n  - ${airport}\n- **Pass D**, [€25](https://a.it/d)<br>Airport metro included.\n  - **Check the price.** It’s approximate, so there’s no exact price to look for.\n  - ${airport}`);
+  assert.equal(t['The program checks every day'],'- **Pass C**, [€20](https://a.it/c)<br>Buses only.');
+  c.items=[x('a','Pass A',12,'Buses only.'),x('b','Pass B',18,'Buses only.')];const each=lists(write(c,{prices:{'rome/a':{why:'absent'},'rome/b':{why:'absent'}},pages:{}}))['You need to check'];
+  assert.equal(each,['- **Pass A**, [€12](https://a.it/a)','- **Pass B**, [€18](https://a.it/b)'].map(l=>`${l}<br>Buses only.\n  - **Check the price.** The program can’t find this price on the official page.`).join('\n'),'every price is checked on its own');
+});
+test('a rule that starts from the ticket above it names that ticket: in the list it may be somewhere else',()=>{
+  const c=city('Rome');c.items[1].note='As above, plus trains.';assert.match(write(c),/\*\*Roma 24h\*\*.*<br>As “BIT”, plus trains\.\n/);
+});
+test('where public transport is free there’s no price to follow: a person has to check that it still is',()=>{
   const free={until:'2027-04-15',note:'Buses are free until 15 April 2027.',url:'https://www.example.com/free(1)'};
   const t=list(published({rome:city('Rome',{free}),milan:city('Milan')}),'who/prices'), [milan,rome]=t.split(/^## /m).slice(1);
-  assert.match(rome,/Last checked: .*\n\nFree: Buses are free until 15 April 2027\. \[open\]\(https:\/\/www\.example\.com\/free%281%29\)\n\n/);
+  assert.match(rome,/\n- \*\*Free:\*\* Buses are free until 15 April 2027\. \[open the page\]\(https:\/\/www\.example\.com\/free%281%29\)\n  - \*\*Check if it’s still free\.\*\* There’s no price here for the program to look for\.\n/);
   assert.doesNotMatch(milan,/Free:/);
 });
-test('the list says which prices the daily check follows, and why it can’t follow the others',()=>{
-  const data=published({rome:city('Rome')}), rows=prices=>list(data,'who/prices',{prices,pages:{}});
-  const t=rows({'rome/bit':{labels:['BIT €']},'rome/r24':{why:'refused'}});
-  assert.match(t,/\| \*\*BIT\*\*.*\| ✓ price<br>\*\*By hand:\*\* 100 minutes \|/);assert.match(t,/\| \*\*Roma 24h\*\*.*\| \*\*By hand:\*\* price \(the website turns programs away\), 24 hours \|/);assert.match(t,/1 price out of 2/);
-  for(const[why,says]of[['absent',/that amount isn’t on the page/],['about',/approximate/],['forbidden',/asks programs not to read/],['unreachable',/doesn’t open/],['gone',/no longer exists/]])assert.match(rows({'rome/r24':{why}}),says);
-  assert.match(rows({'rome/bit':{labels:[],since:'2027-01-02'}}),/\| \*\*BIT\*\*.*\| \*\*To check:\*\* price \(missing since 2 January 2027\)<br>\*\*By hand:\*\* 100 minutes \|/);
-  assert.match(rows({}),/\| \*\*BIT\*\*.*\| \*\*By hand:\*\* price \(the check hasn’t looked for it yet\), 100 minutes \|/);
-  assert.match(list(data,'who/prices'),/0 prices out of 2/);
-});
-test('if the check reads another page, the list has that link too',()=>{
-  const c=city('Rome');c.items[0].watch='https://www.trenitalia.com/lazio';c.items[1].watch={url:'https://www.trenitalia.com/lazio',text:['8.50']};
-  const t=list(published({rome:c}),'who/prices',{prices:{'rome/bit':{labels:['x']},'rome/r24':{why:'absent'}},pages:{}});
-  assert.match(t,/\| \*\*BIT\*\*.*\| ✓ price \(\[here\]\(https:\/\/www\.trenitalia\.com\/lazio\)\)<br>/);
-  assert.match(t,/\| \*\*Roma 24h\*\*.*\| \*\*By hand:\*\* price \(the words “8\.50” aren’t on \[this page\]\(https:\/\/www\.trenitalia\.com\/lazio\)\), 24 hours \|/);
-});
-test('where the check looks for some words instead of the price, the list says which ones',()=>{
-  const c=city('Rome');c.items[0].watch={text:['Base rate € 1,21','a|b']};c.items[1].watch={url:'https://www.trenitalia.com/single',text:['Adult €1.50']};
-  const rows=c=>list(published({rome:c}),'who/prices',{prices:{'rome/bit':{labels:[]},'rome/r24':{labels:[]}},pages:{}}), t=rows(c);
-  assert.match(t,/\| \*\*BIT\*\*.*\| ✓ price \(the page still says “Base rate € 1,21”, “a\\\|b”\)<br>/);
-  assert.match(t,/\| \*\*Roma 24h\*\*.*\| ✓ price \(\[this page\]\(https:\/\/www\.trenitalia\.com\/single\) still says “Adult €1\.50”\)<br>/);
-  assert.match(t,/2 prices out of 2/);
-  c.items[0].watch.text=['Adult €4 | Adult €3'];
-  assert.match(rows(c),/\| \*\*BIT\*\*.*\| ✓ price \(the page still says “Adult €4” or “Adult €3”\)<br>/);
-  c.items[0].watch.remind=c.items[1].watch.remind=1;
-  assert.match(rows(c),/\| \*\*Roma 24h\*\*.*\| \*\*In part:\*\* price \(\[this page\]\(https:\/\/www\.trenitalia\.com\/single\) still says “Adult €1\.50”, but it may be out of date\)<br>/);
-});
-test('a price watched on a page that may stay old isn’t counted among the sure ones',()=>{
-  const c=city('Rome');c.items[0].watch={url:'https://www.trenitalia.com/news',remind:1};c.items[1].watch={remind:1};
-  const rows=(a,b)=>list(published({rome:c}),'who/prices',{prices:{'rome/bit':a,'rome/r24':b},pages:{}}), t=rows({labels:['x']},{labels:['x']});
-  assert.match(t,/0 prices out of 2/);assert.match(t,/in part you get a reminder every three months/);
-  assert.match(t,/\| \*\*BIT\*\*.*\| \*\*In part:\*\* price \(it’s on \[this page\]\(https:\/\/www\.trenitalia\.com\/news\), which may be out of date\)<br>/);
-  assert.match(t,/\| \*\*Roma 24h\*\*.*\| \*\*In part:\*\* price \(it’s on the page, which may be out of date\)<br>/);
-  assert.match(rows({labels:['x'],since:'2027-01-02'},{why:'absent'}),/\| \*\*BIT\*\*.*\| \*\*To check:\*\* price \(missing since 2 January 2027\).*\|\n\| \*\*Roma 24h\*\*.*\| \*\*By hand:\*\* price \(that amount isn’t on the page\), 24 hours \|/);
-});
-test('the list says at the top what a person has to check, and explains every word it uses next to the tickets',()=>{
-  const top=list(published({rome:city('Rome')}),'who/prices').split('\n## ')[0];
-  assert.match(top,/The first time.*compare everything/);assert.match(top,/By hand:.*4 things in 1 city/);assert.match(top,/once a year/);
-  for(const word of['By hand:','In part:','To check:','Worth checking:'])assert.match(top,new RegExp(`\n- \\*\\*${word}\\*\\* `),word);
-});
-test('at the top of the list there’s the day of the last automatic check',()=>{
-  const data=published({rome:city('Rome')}), top=state=>list(data,'who/prices',state).split('\n\n').slice(0,2).join('\n');
-  assert.match(top({checked:'2026-12-27',prices:{}}),/^# Prices and rules\n\*\*Last automatic check: 27 December 2026\.\*\*.*\[Check prices\]\(https:\/\/github\.com\/who\/prices\/actions\/workflows\/watch\.yml\)/);
-  assert.match(top(),/The automatic check hasn’t run yet/);
-});
-test('the list has the rules too: everything the app says about a city, next to the page where it can be checked',()=>{
-  const t=list(published({rome:city('Rome',{ride:'One ride: up to 100 minutes, transfers included.',tap:{price:1.5,cap:8.5,note:'Tap every time you change too.',url:'https://a.it/tap'},air:[{name:'Ciampino',price:2.7,note:'Bus 520 | bus 720.',url:'https://a.it/air',go:'Stops'}],
+test('the rest of what the app says about a city is in the list too',()=>{
+  const t=list(published({rome:city('Rome',{doubt:'It usually changes in March.',air:[{name:'Ciampino',price:2.7,note:'Bus 520 | bus 720.',url:'https://a.it/air',go:'Stops'}],
     more:['Already use Urbi?','https://a.it/urbi(1)','See how'],tip:['Your hotel gives you a free ticket.','https://a.it/tip','Read more']}),milan:city('Milan',{more:['The 48-hour ticket is gone.']})}),'who/prices'), [milan,rome]=t.split(/^## /m).slice(1);
-  assert.match(rome,/\n\nOne ride: up to 100 minutes, transfers included\.<br>\*\*By hand:\*\* 100 minutes, transfers\n\nWhere to buy: At ticket machines\.\n\n\| Ticket and rule \| Price \| Checked every day \|\n/);
-  assert.match(rome,/\| \*\*Contactless card\*\*<br>Tap every time you change too\. \| \[€1\.50\]/);assert.match(rome,/\| \*\*Ciampino\*\*<br>Bus 520 \\\| bus 720\. \| \[€2\.70\]/);
+  assert.match(rome,/\n\nWhere to buy: At ticket machines\.\n\n/);assert.match(rome,/\n- \*\*Airport: Ciampino\*\*, \[€2\.70\]\(https:\/\/a\.it\/air\)<br>Bus 520 \| bus 720\.\n/);
+  assert.match(rome,/\n- \*\*Worth checking:\*\* It usually changes in March\.\n/,'the same words as in the app, among the things for a person');
   assert.match(rome,/\n\nAlso in the app: Already use Urbi\? \[See how\]\(https:\/\/a\.it\/urbi%281%29\)\n/);assert.match(rome,/\n\nAlso in the app: Your hotel gives you a free ticket\. \[Read more\]/);
-  assert.match(milan,/\n\nAlso in the app: The 48-hour ticket is gone\.\n/);assert.doesNotMatch(milan,/undefined|One ride/);
+  assert.match(milan,/\n\nAlso in the app: The 48-hour ticket is gone\.\n/);assert.doesNotMatch(t,/undefined|null|NaN/);
 });
-test('the list says which parts of the rules the daily check follows, and which are left to a person',()=>{
-  const c=city('Rome');c.items[0].note='100 minutes, transfers included. On board it costs €3.';
-  const rows=rules=>list(published({rome:c}),'who/prices',{checked:'2027-01-02',prices:{'rome/bit':{labels:[]},'rome/r24':{why:'refused'}},rules,pages:{}}), url=c.items[0].url;
-  assert.match(rows({'rome/bit/100 minutes':{url,labels:[]},'rome/bit/€3':{url,labels:[]},'rome/bit/transfers':{url,labels:['x']}}),/\| \*\*BIT\*\*.*\| ✓ price, 100 minutes, €3, transfers \|/);
-  assert.match(rows({'rome/r24/24 hours':{url,labels:[]}}),/\| \*\*Roma 24h\*\*.*\| ✓ 24 hours<br>\*\*By hand:\*\* price \(the website turns programs away\) \|/);
-  assert.match(rows({'rome/bit/100 minutes':{url,labels:[]},'rome/bit/€3':{url,labels:[],since:'2027-01-02'}}),/\| \*\*BIT\*\*.*\| \*\*To check:\*\* €3 \(missing since 2 January 2027\)<br>✓ price, 100 minutes<br>\*\*By hand:\*\* transfers \|/);
-  const t=rows({'rome/bit/100 minutes':{url,labels:[]}});assert.match(t,/1 price out of 2/);assert.match(t,/1 part of the rules out of 4/);assert.match(t,/4 things in 1 city/,'€3, transfers, the price of Roma 24h and its 24 hours');
-  c.items[0].note='Airport not included. For one person only.';assert.match(rows({}),/\| \*\*BIT\*\*.*\| ✓ price<br>\*\*By hand:\*\* airport, who can use it \|/);
-});
-test('what counts as one ride has its own line, with who checks it',()=>{
-  const rome=(text,rules)=>list(published({rome:city('Rome',{ride:text})}),'who/prices',{prices:{'rome/bit':{labels:[]}},rules,pages:{}}).split('## Rome')[1];
-  assert.match(rome('One ride: up to 100 minutes, transfers included.',{'rome/one.ride/100 minutes':{url:'https://www.atac.roma.it/bit',labels:[]}}),/\n\nOne ride: up to 100 minutes, transfers included\.<br>✓ 100 minutes<br>\*\*By hand:\*\* transfers\n\n/);
-  assert.match(rome('One ride: a bus trip.'),/\n\nOne ride: a bus trip\.\n\n/,'nothing in it to look for');
-});
-test('a rule found on a page that may stay old is followed only in part: the sure pages are the ones where a price is followed',()=>{
-  const c=city('Rome',{ride:'One ride: up to 100 minutes.'}), found=url=>({url,labels:[]}), news='https://www.trenitalia.com/news';
-  const rows=(r24,rules)=>list(published({rome:c}),'who/prices',{prices:{'rome/bit':{labels:['x']},'rome/r24':r24},rules,pages:{}});
-  c.items[0].watch={link:'Price list'};c.items[1].watch={url:news,remind:1};
-  const t=rows({labels:['x']},{'rome/bit/100 minutes':found('https://www.atac.roma.it/bit → Price list'),'rome/one.ride/100 minutes':found(news),'rome/r24/24 hours':found(news)});
-  assert.match(t,/\| \*\*BIT\*\*.*\| ✓ price, 100 minutes \|/);
-  assert.match(t,/\| \*\*Roma 24h\*\*.*\| \*\*In part:\*\* price \(it’s on \[this page\]\(https:\/\/www\.trenitalia\.com\/news\), which may be out of date\), 24 hours \|/);
-  assert.match(t,/\n\nOne ride: up to 100 minutes\.<br>\*\*In part:\*\* 100 minutes\n\n/);assert.match(t,/1 part of the rules out of 3/);
-  assert.match(rows({why:'refused'},{'rome/r24/24 hours':found(c.items[1].url)}),/\| \*\*Roma 24h\*\*.*\| \*\*In part:\*\* 24 hours<br>\*\*By hand:\*\* price \(the website turns programs away\) \|/,'it can be an announcement, which stays as it is for ever');
+test('at the top the list says when the last automatic check was, what the two lists of a city are, how to check and how often',()=>{
+  const data=published({rome:city('Rome')}), top=state=>list(data,'who/prices',state).split('\n## ')[0];
+  assert.match(top({checked:'2026-12-27',prices:{}}),/^# Prices and rules\n\n\*\*Last automatic check: 27 December 2026\.\*\*.*\[Check prices\]\(https:\/\/github\.com\/who\/prices\/actions\/workflows\/watch\.yml\)/);
+  assert.match(top(),/The automatic check hasn’t run yet/);
+  for(const words of[/\n- \*\*You need to check:\*\* /,/\n- \*\*The program checks every day:\*\* /,/\n- \*\*Check now:\*\* /,/\n1\. Tap the price/,/\n4\. .*`"checked"`/,/every three months/,/once a year/])assert.match(top(),words);
 });
 test('the memory of the daily check ends up in the published list',t=>{
   const b=base(t);b.write('Price check',{'state.json':{prices:{'rome/bit':{labels:['BIT €']}},pages:{}}});
-  assert.equal(b.publish().status,0);assert.match(b.read('PRICES.md'),/\| \*\*BIT\*\*.*\| ✓ price<br>/);
+  assert.equal(b.publish().status,0);assert.match(b.read('PRICES.md'),/\n- \*\*BIT\*\*.*\n  - \*\*Check the 100 minutes\.\*\* .*\n/,'its price is followed, its duration isn’t');
 });
 test('links to a city inside the page work with spaces and accents',()=>{
   assert.deepEqual(['Rome','San Marino','Andorra la Vella','Chișinău','Reykjavík'].map(anchor),['rome','san-marino','andorra-la-vella','chi%C8%99in%C4%83u','reykjav%C3%ADk']);

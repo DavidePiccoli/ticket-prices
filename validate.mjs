@@ -77,6 +77,8 @@ export const numbersIn=text=>[...new Map([
 // What else a rule can be about. A program can only look for transfers; the others are for a person ("hand").
 const TOPICS={transfers:/\btransfers?\b|\bchang(?:e|es|ing)\b/i,airport:/\bairports?\b/i,
   'who can use it':/\b(?:person|people|personal|adults|transferable|register|your name|ID|you need the \w+ card|under \d+s)\b/i};
+// the sentences of a rule about one of these topics
+export const sentences=(text,topic)=>(text??'').split(/(?<=[.;!?]) /).filter(s=>TOPICS[topic].test(s)).join(' ').replace(/[.;]$/,'');
 // the parts of a rule that somebody has to check, one by one
 const pointsOf=(key,text,topics=TOPICS)=>[...numbersIn(text),...Object.keys(topics).filter(t=>topics[t].test(text)).map(t=>({says:t,...t!=='transfers'&&{hand:1}}))].map(p=>({key:`${key}/${p.says}`,...p}));
 const HOURS={hour:1,day:24,week:168,month:720};
@@ -84,8 +86,8 @@ const HOURS={hour:1,day:24,week:168,month:720};
 export const prices=c=>[
   ...CARD.filter(k=>c.tap?.[k]!==undefined).map(k=>({key:'tap.'+k,name:(c.tap.name||'Contactless card')+{price:'',cap:', daily cap',week:', weekly cap',month:', monthly cap'}[k],price:c.tap[k],rule:k==='price'?c.tap.note:undefined,url:c.tap.url,about:k==='price'&&c.tap.about,watch:perPrice(c.tap.watch)?c.tap.watch[k]:c.tap.watch})),
   ...(c.items||[]).map(x=>({...x,key:x.id,rule:x.note})),
-  ...(c.air||[]).map(x=>({...x,key:'air.'+x.name,rule:x.note}))].map(({key,name,price,rule,rides,url,about,watch})=>
-    ({key,name,price,rule,url,about,watch,ride:!!rides||key==='tap.price',points:pointsOf(key,`${name}\n${rule??''}`,key.startsWith('air.')?{}:TOPICS)}));
+  ...(c.air||[]).map(x=>({...x,key:'air.'+x.name,rule:x.note}))].map(({key,name,price,rule,rides,url,unofficial,about,watch})=>
+    ({key,name,price,rule,url,unofficial,about,watch,ride:!!rides||key==='tap.price',points:pointsOf(key,`${name}\n${rule??''}`,key.startsWith('air.')?{}:TOPICS)}));
 // What counts as one ride is a rule by itself: it's about the card and all the tickets counted in rides.
 export const ride=c=>({key:'one.ride',name:'one ride',rule:c.ride,points:pointsOf('one.ride',c.ride??'')});
 

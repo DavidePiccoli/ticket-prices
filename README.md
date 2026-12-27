@@ -7,7 +7,7 @@ Public transport prices and ticket rules in 52 European cities. The app reads th
 You can do it from your phone.
 
 1. Open the [list of prices and rules](PRICES.md) and find the city.
-2. Tap a price to open its official page. The first time compare everything; after that, only what the list marks **By hand**, **To check** or **In part**.
+2. Go through what's under **You need to check**: for each ticket it says what to check, and why the program can't do it. Tap the price to open its page. The first time compare the rest of the city too.
 3. Tap **edit** next to the city and correct what has changed:
    - a price is the number after `"price"`. For decimals use the dot: `1.80`;
    - a rule is a text. The one after `"note"` belongs to a ticket: how long it lasts, transfers, who can buy it. `"ride"` says what counts as one ride, `"where"` where tickets are sold.
@@ -28,13 +28,13 @@ A price that doubles or halves is stopped, because it's usually a typing mistake
 
 ## The daily check
 
-Once a day a program looks at the official pages again. GitHub starts it early in the morning, but it can be some hours late. The [list](PRICES.md) says at the top when it last did it, and next to each ticket has a ✓ with what the program follows:
+Once a day a program looks at the official pages again. GitHub starts it early in the morning, but it can be some hours late. The [list](PRICES.md) says at the top when it last did it. The program looks for:
 
 - the prices;
 - how long a ticket lasts and the amounts written in its rule, like 100 minutes or €3;
 - what the page says about transfers, if it says it next to the ticket.
 
-When one of them has been missing from its page for two days, or something else has taken its place, GitHub sends you an email: **Prices to check**. It also writes to you when a day written in a rule has passed, like “Until 31 December 2026”: that rule needs to be written again.
+When one of them has been missing from its page for two days, or something else has taken its place, GitHub sends you an email: **Prices to check**. In the list you find it under **Check now**. GitHub also writes to you when a day written in a rule has passed, like “Until 31 December 2026”: that rule needs to be written again.
 
 The program never changes anything. You decide:
 
@@ -43,24 +43,28 @@ The program never changes anything. You decide:
 
 The next day the line disappears from the notice.
 
-What it can't follow has **By hand** next to it: a few prices, and the parts of the rules that the official page doesn't say clearly, or that are about the airport or who can use the ticket. Once a year is enough for them. When a price changes, read the rule of that ticket again too: the two often change together.
+What the program can't check is in the list under **You need to check**, each thing with its reason:
 
-Some prices and rules are only on a page that may be out of date, like a piece of news: in the list they say **In part**. The program looks at them too, but it can't be sure. Every three months the notice reminds you to have a look at the prices that are in part or by hand.
+- a few prices. Every three months the notice reminds you of them;
+- how long some tickets last, some amounts and some transfers, because the official page is closed to programs or doesn't say it clearly. Once a year is enough;
+- everything about the airport and who can use a ticket, because every website writes it in its own way. Once a year is enough.
+
+When a price changes, read the rule of that ticket again too: the two often change together.
 
 The program updates the exchange rates by itself.
 
-## Prices without a ✓
+## When the program can't check a price
 
-The list says why next to each one, after **By hand** or **In part**. This is what you can do:
+You can leave it as it is and check it yourself, or help the program find it:
 
-| Why | What to do |
+| What the list says | What you can do |
 |:--|:--|
-| it's on a page that may be out of date | look for a page the company keeps up to date, and put its address in `watch` |
-| that amount, or those words, aren't on the page | look for another official page that has the price, and put its address in `watch` |
-| it's approximate, or free | put in `watch` some words of the page that will change when the price does |
-| the website turns programs away, or asks them not to read the page | look for another official page: the airport, the tourist office and the railway company often have the same prices. Or ask the transport company for permission |
-| the page doesn't open | wait a few days; if it goes on, look for another page |
-| the page no longer exists | find the new one and correct `url` |
+| The official page doesn't let programs in, or asks programs not to read it | look for another official page, and put its address in `watch`: the airport, the tourist office and the railway company often have the same prices. Or ask the transport company for permission |
+| The official page doesn't open for the program | wait a few days; if it goes on, look for another page |
+| The official page no longer exists | find the new one and correct `url` |
+| The program can't find this price on the official page | look for another official page that has it, and put its address in `watch` |
+| It may be out of date | look for a page the company keeps up to date, and put its address in `watch` |
+| It's approximate, so there's no exact price to look for | put in `watch` some words of the page that will change when the price does |
 
 `watch` tells the program where to look, when it isn't enough to look for the price on the page the app opens:
 

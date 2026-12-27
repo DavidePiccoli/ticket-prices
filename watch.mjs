@@ -220,6 +220,8 @@ const dates=text=>[...(text||'').matchAll(DATES)].map(([says,n,m,y])=>({says,day
 
 // In the memory of the check a price it follows has "labels", the words before it on its page. "since" is the day it went missing and "sure" means that it was missing on another day too;
 // "unread" is the day its page stopped opening. A price it can't follow has only "why". The parts of the rules are remembered in the same way, with the page where they were found; for transfers the label is the sentence itself.
+// Of the pages it remembers only the ones it couldn't read, with the reason: it's in the list too, for whoever has to check them. For the ones that no longer exist there are "since" and "sure" too.
+const shut=r=>r.gone?'gone':r.why??(r.whole?undefined:'refused');
 export function compare({cities},state,readings,today){
   const next={checked:today,prices:{},rules:{},pages:{}}, changed=[], rules=[], past=[], gone=[], byHand=[], first=[];
   let known=0, lost=0;
@@ -244,11 +246,11 @@ export function compare({cities},state,readings,today){
     for(const x of prices(c)){
       const t=target(x), read=readings.get(keyOf(t)), key=`${c.id}/${x.key}`;
       for(const u of new Set([x.url,t.url]))if(!next.pages[u]){
-        const r=readings.get(u), p=step(state.pages[u],!r||r.why?null:!!r.gone);
-        if(p?.since)next.pages[u]=p;
-        if(p?.sure)gone.push({url:u,since:p.since,...place});
+        const r=readings.get(u), why=r&&shut(r), {since,sure}=step(state.pages[u],!r||r.why?null:!!r.gone)??{};
+        if(since||why)next.pages[u]={...since&&{since},...sure&&{sure},...why&&{why}};
+        if(sure)gone.push({url:u,since,...place});
       }
-      const why=!followable(x)?'about':read?.gone?'gone':read?.why??(!read?'unreachable':read.whole?'absent':'refused');
+      const why=!followable(x)?'about':!read?'unreachable':shut(read)??'absent';
       const before=state.prices[key], m=followable(x)?follow(before?.labels&&before,JSON.stringify(x.price),c,read,text=>findIn(text,x,c,today)):undefined;
       next.prices[key]=m??{why};
       if(m?.sure)changed.push({...place,name:x.name,amount:howMuch(x,c.cur),url:t.url,since:m.since});
