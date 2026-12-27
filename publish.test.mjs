@@ -125,10 +125,18 @@ test('a rule written since the last check hasn’t been looked for yet, even if 
 });
 test('what has gone from its page is marked “Check now”, and the top says in which cities',()=>{
   const since='2027-01-02', c=city('Rome');c.items[1].watch={url:NEWS,link:'Price list'};
-  const t=write(c,{prices:{'rome/bit':{labels:[],since},'rome/r24':{labels:[]}},rules:{'rome/bit/100 minutes':{why:'absent'},'rome/r24/24 hours':{url:`${NEWS} → Price list`,labels:[],since}},pages:{}});
+  const t=write(c,{prices:{'rome/bit':{labels:[],since,was:'1.5'},'rome/r24':{labels:[]}},rules:{'rome/bit/100 minutes':{why:'absent'},'rome/r24/24 hours':{url:`${NEWS} → Price list`,labels:[],since}},pages:{}});
   assert.deepEqual(checks(t,'BIT'),['**Check now: the price.** This was on the official page, but it’s been missing since 2 January 2027. It may have changed.','**Check the 100 minutes.** The program can’t find “100 minutes” on the official page: it may be written in another way.']);
   assert.deepEqual(checks(t,'Roma 24h'),[`**Check now: that it lasts 24 hours.** This was on [another page](${NEWS}), but it’s been missing since 2 January 2027. It may have changed.`]);
   assert.match(t,/\n\*\*To check now:\*\* \[Rome\]\(#rome\) 2\n/);assert.doesNotMatch(write(city('Rome')),/To check now/);
+});
+test('a price with a new one to accept or reject says which one, and once it has been decided the list knows straight away',()=>{
+  const missing={labels:['BIT €'],since:'2027-01-02',was:'1.5',now:1.6}, price=(m,rejected,change)=>{const c=city('Rome');Object.assign(c.items[0],change);return checks(write(c,{prices:{'rome/bit':m,'rome/r24':{labels:[]}},rules:{'rome/bit/100 minutes':{url:BIT,labels:[]}},pages:{},rejected}),'BIT')[0]};
+  assert.equal(price({...missing,sure:1}),'**Check now: the price.** On the official page it’s been €1.60 since 2 January 2027. Reply to the email to accept it or reject it.');
+  assert.equal(price(missing),'**Check now: the price.** On the official page it’s been €1.60 since 2 January 2027. If it’s still like that at the next check, you’ll get an email.');
+  assert.match(price({...missing,sure:1},undefined,{watch:NEWS}),/\*\* On \[another page\]\(.*\) it’s been €1\.60 since/);
+  assert.equal(price({...missing,sure:1},undefined,{price:1.6}),DONE,'accepted, or corrected by hand');
+  for(const no of[price({...missing,sure:1},{'rome/bit':'2027-01-03'}),price({...missing,sure:1,since:'2026-12-20'})])assert.equal(no,'**Check the price.** The program can’t find this price on the official page.','rejected, or checked by somebody since');
 });
 test('a page that no longer exists is something to check now, even if its price was followed until yesterday',()=>{
   const now=(watch,page)=>{const c=city('Rome');c.items[0].watch=watch;return checks(write(c,{prices:{'rome/bit':{labels:[],unread:'2027-01-02'},'rome/r24':{labels:[]}},rules:{'rome/bit/100 minutes':{url:BIT,labels:[]},'rome/r24/24 hours':{url:DAY,labels:[]}},pages:{[page]:{since:'2027-01-02',why:'gone'}}}),'BIT')[0]};
@@ -180,6 +188,10 @@ test('at the top the list says when the last automatic check was, how to read th
 test('the memory of the daily check ends up in the published list',t=>{
   const b=base(t);b.write('Price check',{'state.json':{prices:{'rome/bit':{labels:['BIT €']}},pages:{}}});
   assert.equal(b.publish().status,0);assert.match(b.read('PRICES.md'),/\n\| \*\*BIT\*\*.* \| \*\*Check the 100 minutes\.\*\* .* \|\n/,'its price is followed, its duration isn’t');
+});
+test('a rejected price ends up in the published list too',t=>{
+  const b=base(t);b.write('Reply',{'state.json':{prices:{'rome/bit':{labels:['BIT €'],since:'2027-01-02',was:'1.5',sure:1,now:1.6}},pages:{}},'rejected.json':{'rome/bit':'2027-01-03'}});
+  assert.equal(b.publish().status,0);assert.match(b.read('PRICES.md'),/\n\| \*\*BIT\*\*.* \| \*\*Check the price\.\*\* The program can’t find this price on the official page\./);
 });
 test('links to a city inside the page work with spaces and accents',()=>{
   assert.deepEqual(['Rome','San Marino','Andorra la Vella','Chișinău','Reykjavík'].map(anchor),['rome','san-marino','andorra-la-vella','chi%C8%99in%C4%83u','reykjav%C3%ADk']);

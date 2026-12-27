@@ -1,0 +1,33 @@
+# When somebody replies to the email with the new prices, or writes the same words under that notice on GitHub: does what they say and puts the accepted prices online.
+name: Accept or reject prices
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: write # writes the prices in cities/
+  issues: write # answers, and closes the notice
+  actions: write # starts "Publish prices"
+jobs:
+  answer:
+    # only for the owner of the repository and the people they have invited
+    if: github.event.issue.user.login == 'github-actions[bot]' && contains(github.event.issue.title, 'yes or no?') && contains(fromJSON('["OWNER", "COLLABORATOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Test the programs
+        run: node --test --test-reporter=dot ask.test.mjs answer.test.mjs
+      - name: Do what the reply says
+        run: node answer.mjs
+      - name: Say so if it went wrong
+        if: failure()
+        env:
+          NOTICE: ${{ github.event.issue.number }}
+        run: gh issue comment "$NOTICE" --body "Something went wrong. [Here is what happened]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID). Please reply again."

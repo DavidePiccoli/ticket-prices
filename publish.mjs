@@ -4,7 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {appendFileSync,existsSync,readFileSync,readdirSync,writeFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {isDeepStrictEqual} from 'node:util';
-import {keyOf,numbersIn,prices,ride,sentences,target,validate} from './validate.mjs';
+import {keyOf,numbersIn,priceMemory,prices,ride,sentences,target,validate} from './validate.mjs';
 
 // ---------------------------------------------------------------- the list for people: in every city a table with the tickets, their prices and what somebody has to check, and why
 const day=s=>new Date(s).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
@@ -12,7 +12,8 @@ const money=(n,cur='EUR')=>n?n.toLocaleString('en-GB',{style:'currency',currency
 export const howMuch=(x,cur)=>(x.about?'about ':'')+(Array.isArray(x.price)?`${money(x.price[0],cur)}, from ${day(x.price[1])} ${money(x.price[2],cur)}`:money(x.price,cur));
 // the address GitHub gives to a title inside a page
 export const anchor=title=>encodeURIComponent(title.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s/g,'-'));
-const cell=s=>s.replaceAll('|','\\|'), link=(text,url)=>`[${text}](${url.replaceAll('(','%28').replaceAll(')','%29')})`, and=l=>[l.slice(0,-1).join(', '),l.at(-1)].filter(Boolean).join(' and ');
+export const link=(text,url)=>`[${text}](${url.replaceAll('(','%28').replaceAll(')','%29')})`;
+const cell=s=>s.replaceAll('|','\\|'), and=l=>[l.slice(0,-1).join(', '),l.at(-1)].filter(Boolean).join(' and ');
 
 // Why somebody has to check something, in whole sentences. The daily check writes in its memory how it went, see watch.mjs: if it follows something on a page that's kept up to date, there's no reason.
 const NOT_YET='The program hasn’t looked for this yet.', SHUT={refused:'doesn’t let programs in',forbidden:'asks programs not to read it',unreachable:'doesn’t open for the program',gone:'no longer exists'};
@@ -20,6 +21,7 @@ const own=x=>x.unofficial?'page':'official page', where=(x,url)=>url===x.url?`th
 const address=key=>key.split(' → ')[0]; // of a page in the memory of the check, without the link that has to be followed there
 function found(x,m,url,sure,shut,words){ // m: what the check remembers of it. shut: why it can't read the page of the ticket
   const page=where(x,url), elsewhere=url!==x.url;
+  if(m.now)return`On ${page} it’s been ${m.now} since ${day(m.since)}. ${m.sure?'Reply to the email to accept it or reject it.':'If it’s still like that at the next check, you’ll get an email.'}`;
   if(m.since)return`This was on ${page}, but it’s been missing since ${day(m.since)}. It may have changed.`;
   if(sure)return'';
   return(elsewhere&&shut?closed(x,shut)+' ':'')+(words?`The program only checks that ${page} still says ${words}, and that page may be out of date.`
@@ -43,7 +45,9 @@ const what=(p,x)=>WHAT[p.says]??(p.hand?`“${sentences(x.rule,p.says)||x.name}�
 
 // The rows of the table of a city: name and rule, price with its page, what somebody has to check: [what, why, whether it has gone from its page].
 function rows(c,state={}){
-  const all=prices(c), memory=x=>state.prices?.[`${c.id}/${x.key}`], part=p=>state.rules?.[`${c.id}/${p.key}`];
+  const all=prices(c), part=p=>state.rules?.[`${c.id}/${p.key}`];
+  // a price that somebody has corrected or rejected since the last check is already up to date here
+  const memory=x=>{const m=priceMemory(state,c,x);return m?.now?{...m,now:howMuch({...x,price:m.now},c.cur)}:m??(state.prices?.[`${c.id}/${x.key}`]&&{why:'absent'})};
   const kept=new Set(all.filter(x=>memory(x)?.labels&&!target(x).remind).map(x=>keyOf(target(x)))); // the pages that are kept up to date, as far as we know
   const page=u=>state.pages?.[u], open=[...kept].map(address), shut=x=>open.includes(x.url)?undefined:page(x.url)?.why; // where a price is followed the page isn't closed, even if today it didn't open
   const checks=(x,parts)=>parts.map(p=>[what(p,x),whyPart(x,p,part(p),kept,shut(x)),part(p)?.since]).filter(([,why])=>why);
@@ -74,7 +78,7 @@ ${state.checked?`**Last automatic check: ${day(state.checked)}.** There’s one 
 Every day a program opens the official pages and looks for what the app says: the prices, how long the tickets last, the transfers. It can’t check everything, so the last column of each table says what’s left for you:
 
 - **Check…** is something to compare with the official page. The sentence after it says why the program can’t do it.
-- **✓ Nothing to check** means that the program looks at it every day. If something is no longer on its page, you get an email.
+- **✓ Nothing to check** means that the program looks at it every day. If something changes you get an email, with the new price to accept or reject.
 - **Check now** means that something is no longer on its page, so it may have changed. You only see this when it happens.
 
 How to check a ticket:
@@ -102,6 +106,7 @@ ${all.map(({c,l})=>[`## ${c.name}`,
 }
 
 // ---------------------------------------------------------------- publishing
+export const mistakes=errors=>errors.map(({file,line,text})=>`- **${file}**${line?`, line ${line}`:''}: ${text} · ${link('edit',`https://github.com/${process.env.GITHUB_REPOSITORY}/edit/main/${file}`)}`).join('\n');
 function publish({NOW,GITHUB_REPOSITORY,GITHUB_STEP_SUMMARY}){
   const read=f=>readFileSync(f,'utf8'), summary=t=>GITHUB_STEP_SUMMARY&&appendFileSync(GITHUB_STEP_SUMMARY,t+'\n');
   const git=(...a)=>execFileSync('git',a,{encoding:'utf8'}).trim();
@@ -111,12 +116,13 @@ function publish({NOW,GITHUB_REPOSITORY,GITHUB_STEP_SUMMARY}){
   const{errors,data}=validate({cities,rates:read('rates.json'),updated:NOW||new Date().toISOString(),previous,confirmed});
   if(errors.length){
     for(const{file,line,text}of errors)console.log(`::error file=${file}${line?',line='+line:''}::${text.replaceAll('%','%25')}`);
-    summary(`## The prices have not been published\n\n${errors.map(({file,line,text})=>`- **${file}**${line?`, line ${line}`:''}: ${text}`).join('\n')}\n\nThe app goes on showing the prices it had before. Correct the file and save it again.`);
+    summary(`## The prices have not been published\n\n${mistakes(errors)}\n\nThe app goes on showing the prices it had before. Correct the file and save it again.`);
     return 1;
   }
   if(previous&&isDeepStrictEqual({...data,updated:''},{...previous,updated:''}))data.updated=previous.updated; // nothing new: phones have nothing to download
   writeFileSync('data.json',JSON.stringify(data)+'\n');
-  writeFileSync('PRICES.md',list(data,GITHUB_REPOSITORY,existsSync('state.json')?JSON.parse(read('state.json')):undefined));
+  const memory=f=>existsSync(f)?JSON.parse(read(f)):{};
+  writeFileSync('PRICES.md',list(data,GITHUB_REPOSITORY,{...memory('state.json'),rejected:memory('rejected.json')}));
   const count=(n,one,many)=>`${n} ${n===1?one:many}`, done=`${count(data.cities.length,'city','cities')} and ${count(data.cities.flatMap(prices).length,'price','prices')}`;
   console.log(done);summary(`## Prices published\n\n${done}. People who open the app see them within about ten minutes.`);
   return 0;

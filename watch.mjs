@@ -8,7 +8,7 @@ import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {promisify} from 'node:util';
 import {anchor,howMuch} from './publish.mjs';
-import {keyOf,prices,ride,target} from './validate.mjs';
+import {keyOf,priceMemory,prices,recall,ride,target} from './validate.mjs';
 
 // ---------------------------------------------------------------- reading a page
 // robots.txt, where a website says what programs may not visit: the longest rule that fits wins
@@ -94,6 +94,14 @@ function labelsOf(text,where){
     if(found.size===12)break;
   }
   return[...found];
+}
+
+// The new price, if the words that came before the old one are now followed by another amount. It has to be the same after all of them, less than double and more than half: anything else is probably something else.
+const AMOUNT=[/^\d{1,3}(?:[\s.,'’]\d{3}(?!\d))+(?:[.,]\d\d?(?!\d))?/,/^\d+(?:[.,]\d\d?(?!\d))?/], value=s=>{const[,whole,cents=0]=s.match(/^(.*?)(?:[.,](\d\d?))?$/);return+`${whole.replace(/\D/g,'')}.${cents}`};
+function newPrice(text,labels,old,cur){
+  const at=i=>AMOUNT.flatMap(a=>text.slice(i,i+24).match(a)??[]).map(value).find(n=>old.some(o=>n>o/2&&n<o*2)&&places(text.slice(Math.max(0,i-12),i+36),n,cur).includes(Math.min(i,12)));
+  const all=new Set(labels.flatMap(labelled(text).followedBy).map(at));
+  return all.size===1?[...all][0]:undefined;
 }
 
 // ---------------------------------------------------------------- visiting the pages
@@ -227,9 +235,7 @@ export function compare({cities},state,readings,today){
   let known=0, lost=0;
   const step=(before,missing)=>missing===null?before:!missing?{}:!before?.since?{since:today}:before.since<today?{...before,sure:1}:before;
   // what to remember today of something looked for on a page; nothing if it has never been there
-  function follow(before,was,c,read,find){
-    if(before?.since)if(before.was!==was)before={labels:before.labels}; // somebody has corrected it: now the page has to say the new one
-      else if(c.checked>before.since)before=undefined; // somebody has looked at it since and left it as it is: they're right
+  function follow(before,was,read,find){
     const text=read?.text, found=text?find(text,before?.labels):{there:false};
     // the words that came before it are followed by something else
     const followedBy=before?.labels.length&&text&&found.where?labelled(text).followedBy:()=>[], moved=!!before?.labels.some(l=>{const after=followedBy(l);return after.length&&after.every(p=>!found.where.has(p))});
@@ -251,15 +257,16 @@ export function compare({cities},state,readings,today){
         if(sure)gone.push({url:u,since,...place});
       }
       const why=!followable(x)?'about':!read?'unreachable':shut(read)??'absent';
-      const before=state.prices[key], m=followable(x)?follow(before?.labels&&before,JSON.stringify(x.price),c,read,text=>findIn(text,x,c,today)):undefined;
-      next.prices[key]=m??{why};
-      if(m?.sure)changed.push({...place,name:x.name,amount:howMuch(x,c.cur),url:t.url,since:m.since});
+      const before=priceMemory(state,c,x), m=followable(x)?follow(before?.labels&&before,JSON.stringify(x.price),read,text=>findIn(text,x,c,today)):undefined;
+      const now=m?.since&&((m.unread?undefined:newPrice(read.text,m.labels,valid(x.price,today),c.cur))??before.now);
+      next.prices[key]=m?{...m,...now&&{now}}:{why};
+      if(m?.sure)changed.push({...place,name:x.name,amount:howMuch(x,c.cur),url:t.url,since:m.since,now});
       if(!m||t.remind)alone.push(x.name);
     }
     for(const p of partsOf(c)){
-      const key=`${c.id}/${p.key}`, find=u=>(text,known)=>findPart(text,p,c,today,known,u), old=state.rules?.[key], was=p.n?undefined:p.rule;
-      const corrected=was&&old?.since&&old.was!==was, before=p.pages.has(old?.url)&&!corrected?old:undefined; // when somebody writes the rule again, the sentence to follow is the new one
-      const url=before?.url??[...p.pages.keys()].find(u=>find(u)(readings.get(u)?.text??'').there), text=readings.get(url)?.text, m=url&&follow(before,was,c,readings.get(url),find(url));
+      const key=`${c.id}/${p.key}`, find=u=>(text,known)=>findPart(text,p,c,today,known,u), was=p.n?undefined:p.rule, old=recall(state.rules?.[key],was,c.checked);
+      const before=p.pages.has(old?.url)?old:undefined; // when somebody writes the rule again, the sentence to follow is the new one
+      const url=before?.url??[...p.pages.keys()].find(u=>find(u)(readings.get(u)?.text??'').there), text=readings.get(url)?.text, m=url&&follow(before,was,readings.get(url),find(url));
       next.rules[key]=m?{url,...m}:{why:'absent'};
       if(!m)continue;
       if(!before){const[i]=find(url)(text).where??[];first.push(`${key}: “${was?m.labels[0]:text.slice(Math.max(0,i-60),i+100)}”`)}
@@ -276,10 +283,11 @@ export function compare({cities},state,readings,today){
 
 // ---------------------------------------------------------------- the notice: a single page on GitHub, always up to date. GitHub writes to the owner only when something is added.
 export function notice({changed,rules,past,gone,byHand},repo){
+  const unread=changed.filter(x=>!x.now); // the ones with a new price are in another notice, see ask.mjs
   const quoted=words=>words.replace(/www\.|[^\p{L}\p{N}\s.,:;()€£$%&'’+–-]/giu,'…'); // the words of a page can't call anybody or become a link
   const line=(x,what,see)=>`- **${x.city}**, ${what} · ${see} · [edit](https://github.com/${repo}/edit/main/cities/${x.id}.json)`, inList=x=>line(x,x.names.join(', '),`[prices](https://github.com/${repo}/blob/main/PRICES.md#${anchor(x.city)})`);
   return[
-    changed.length&&`These prices are no longer on their official page. They may have changed.\n\n${changed.map(x=>line(x,`${x.name}: ${x.amount} in the app`,`[open](${x.url})`)).join('\n')}`,
+    unread.length&&`These prices are no longer on their official page, and the program can’t read the new ones.\n\n${unread.map(x=>line(x,`${x.name}: ${x.amount} in the app`,`[open](${x.url})`)).join('\n')}`,
     rules.length&&`These rules are no longer on their official page. They may have changed.\n\n${rules.map(x=>line(x,`${x.name}: ${x.was?`the page no longer says “${quoted(x.was)}”`:`${x.says} in the app`}`,`[open](${x.url})`)).join('\n')}`,
     past.length&&`These rules have a day in them that has passed. They need to be written again.\n\n${past.map(inList).join('\n')}`,
     gone.length&&`These pages no longer exist. If the app has a link to one of them, it leads nowhere.\n\n${gone.map(x=>line(x,x.url,`[open](${x.url})`)).join('\n')}`,
@@ -299,14 +307,14 @@ export function report(found,repo,gh=(...a)=>execFileSync('gh',a,{encoding:'utf8
 
 const count=(n,one,many=one+'s')=>`${n} ${n===1?one:many}`;
 async function watch({NOW,PAUSE,GITHUB_REPOSITORY}){
-  const read=async f=>JSON.parse(await readFile(f,'utf8')), today=(NOW||new Date().toISOString()).slice(0,10);
-  const data=await read('data.json'), state=existsSync('state.json')?await read('state.json'):{prices:{},rules:{},pages:{}}, pages=toRead(data,today,state);
+  const read=async(f,none)=>none&&!existsSync(f)?none:JSON.parse(await readFile(f,'utf8')), today=(NOW||new Date().toISOString()).slice(0,10);
+  const data=await read('data.json'), state={...await read('state.json',{prices:{},rules:{},pages:{}}),rejected:await read('rejected.json',{})}, pages=toRead(data,today,state);
   const readings=await visit(pages,{pause:+(PAUSE??2000),day:Date.parse(today)/864e5}), closed=[...pages.keys()].filter(u=>{const r=readings.get(u);return!r.gone&&!r.whole});
   if(closed.length*4>pages.size*3)throw new Error(`only ${count(pages.size-closed.length,'page')} out of ${pages.size} could be read: it must be a fault`);
   const r=compare(data,state,readings,today), all=Object.values(r.state.prices);
   await writeFile('state.json',JSON.stringify(r.state,null,1)+'\n');
   console.log(`${count(pages.size-closed.length,'page')} out of ${pages.size} read, ${count(all.filter(x=>x.labels).length,'price')} out of ${all.length} followed, ${count(Object.values(r.state.rules).filter(x=>x.labels).length,'part')} of the rules out of ${data.cities.flatMap(partsOf).length}.
-No longer there: ${count(r.changed.length,'price')} and ${count(r.rules.length,'rule')}. ${count(r.gone.length,'page')} no longer exist. ${count(r.past.length,'city','cities')} with a day that has passed in the rules.
+No longer there: ${count(r.changed.length,'price')}, ${r.changed.filter(x=>x.now).length} with a new one in its place, and ${count(r.rules.length,'rule')}. ${count(r.gone.length,'page')} no longer exist. ${count(r.past.length,'city','cities')} with a day that has passed in the rules.
 Not read, or only in part:\n${closed.map(u=>`${readings.get(u).why??'in part'}  ${u}`).sort().join('\n')}
 Rules found for the first time, with the words around them:\n${r.first.join('\n')}`);
   report(r,GITHUB_REPOSITORY);

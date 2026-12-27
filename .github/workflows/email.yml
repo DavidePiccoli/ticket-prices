@@ -1,7 +1,8 @@
-# Sends a test notice, to see whether GitHub's emails arrive. It never starts by itself.
+# Sends a test email with two made-up prices, to see whether GitHub's emails arrive and the replies work. It never starts by itself.
 name: Send a test email
 on: workflow_dispatch
 permissions:
+  contents: read
   issues: write
 jobs:
   send:
@@ -9,10 +10,12 @@ jobs:
     timeout-minutes: 5
     env:
       GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
     steps:
-      - name: Open a notice like the real ones and close it
-        run: |
-          notice=$(gh issue create --title 'Test: the emails work' \
-            --body "If you’re reading this in an email, the notices about prices and rules will arrive too. There’s nothing to do: this one closes by itself. For @$GITHUB_REPOSITORY_OWNER")
-          gh issue close "$notice"
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Open a notice like the real ones
+        run: node ask.mjs test

@@ -139,7 +139,7 @@ test('cities and tickets removed from the database disappear from the memory of 
 
 // ---------------------------------------------------------------- "watch": another page, a link to follow, words to look for
 const one=(x,other={})=>({cities:[{id:'rome',name:'Rome',checked:'2027-01-01',items:[{id:'x',name:'X',url:'https://a.it/app',...x}],...other}]});
-const passes=(x,pages)=>{let s=NEW, r;pages.forEach((p,i)=>{r=on(one(x),s,`2027-01-0${i+1}`,p);s=r.state});return r};
+const passes=(x,pages,other)=>{let s=NEW, r;pages.forEach((p,i)=>{r=on(one(x,other),s,`2027-01-0${i+1}`,p);s=r.state});return r};
 test('with "watch" it reads another page, and still makes sure the app’s link leads somewhere',()=>{
   const x={price:1.5,watch:'https://b.it/fares'}, good={'https://a.it/app':'Welcome','https://b.it/fares':'Single €1.50'};
   assert.deepEqual([...toRead(one(x),'2027-01-01').keys()],['https://a.it/app','https://b.it/fares']);
@@ -175,8 +175,35 @@ test('a page that may stay old is watched, but a person is still asked to have a
   assert.deepEqual(on('2027-04-02').byHand,[{id:'rome',city:'Rome',names:['X']}]);
 });
 
+// ---------------------------------------------------------------- the new price, to be accepted or rejected
+const APP='https://a.it/app', at=(...texts)=>texts.map(t=>({[APP]:t}));
+const read=(x,was,now,cur)=>passes(x,at(was,now,now),cur&&{cur}).changed.map(c=>c.now);
+test('when a price changes it reads the new one, after the same words as before',()=>{
+  for(const[price,was,now,next,cur]of[[1.5,'Single ticket €1.50. Day €8.50','Single ticket €1.60. Day €9',1.6],[1.5,'Biglietto singolo 1,50 €','Biglietto singolo 1,7 €',1.7],[1.5,'Single ticket €1.50','Single ticket €2',2],[10,'Day ticket €10','Day ticket €10.50',10.5],[10,'Tageskarte 10,00','Tageskarte 11,00',11],
+    [46,'Enkeltbillett voksen 46 kr','Enkeltbillett voksen 48 kr',48,'NOK'],[44,'Enkelbiljett 44:-','Enkelbiljett 45:-',45,'SEK'],[2750,'Napijegy 2 750 Ft Tovább','Napijegy 2 950 Ft Tovább',2950,'HUF'],[2750,'Napijegy 2.750 HUF','Napijegy 3.000 HUF',3000,'HUF'],[950,'Vonaljegy 950 Ft','Vonaljegy 1 050 Ft',1050,'HUF'],
+    [82,'Zones 1-2 82.00 136.00','Zones 1-2 84.00 139.00',84,'CHF'],[1.5,'30 minutes: 1,00 € 90 minutes: 1,50 €','30 minutes: 1,50 € 90 minutes: 2,00 €',2]])
+    assert.deepEqual(read({price},was,now,cur),[next],now);
+  assert.deepEqual(read({price:1.5},'Single ticket €1.50. Night bus €1.50','Single ticket €1.60. Night bus €1.60'),[1.6],'both places say the same');
+  assert.deepEqual(read({price:[35,'2027-01-20',40]},'Monthly pass 35 €','Monthly pass 42 €'),[42],'an increase that had been announced turns out to be another one');
+  assert.deepEqual(read({price:1.5,watch:'https://a.it/app',about:1},'Bus to the airport €1.50','Bus to the airport €1.60'),[1.6]);
+});
+test('when it isn’t sure of the new price it says nothing: a person has to look',()=>{
+  for(const[now,why]of[['New fares: adults €1.60','the words before it have gone'],['Single ticket free','there’s no amount'],['Single ticket 100 minutes','it isn’t a price'],['Single ticket 1.6.2027','it’s a day'],['Single ticket €3','twice as much is probably something else'],['Single ticket €0.75','half as well'],['Single ticket €1.60. For groups: Single ticket €1.40','two prices for the same words']])
+    assert.deepEqual(read({price:1.5},'Single ticket €1.50',now),[undefined],why);
+  for(const now of['Single ticket 1.6.2027','Single ticket 2 zones','Single ticket 1.55.10'])assert.deepEqual(read({price:1.5},'Single ticket 1.50 €',now),[undefined],`${now}: it isn’t an amount of money`);
+  assert.deepEqual(read({price:8.5},'Day €8.50 – Tag 8,50 €','Day €9 – Tag 9,50 €'),[undefined],'one place says €9 and the other €9.50');
+  assert.deepEqual(read({price:2.12,about:1,watch:{text:['Base € 1,21']}},'Base € 1,21','Base € 1,25'),[undefined],'the price is worked out from others');
+});
+test('it keeps the new price until it reads another one, or the old one comes back',()=>{
+  const x={price:1.5}, first=at('Single ticket €1.50','Single ticket €1.60','Single ticket €1.60'), after=(...pages)=>passes(x,[...first,...pages]).changed.map(c=>c.now);
+  assert.equal(passes(x,first).state.prices['rome/x'].now,1.6,'it’s in the memory: that’s where the reply takes it from');
+  assert.deepEqual(after({[APP]:{why:'unreachable'}}),[1.6]);assert.deepEqual(after(...at('We are updating this page')),[1.6]);
+  assert.deepEqual(after(...at('Single ticket €1.70')),[1.7]);assert.deepEqual(after(...at('Single ticket €1.50')),[]);
+  const s=passes(x,first).state;assert.deepEqual(on(one({price:1.8}),on(one({price:1.8}),s,'2027-01-04',at('New page')[0]).state,'2027-01-05',at('New page')[0]).changed.map(c=>c.now),[undefined],'somebody has corrected the price: what was read before no longer counts');
+});
+
 // ---------------------------------------------------------------- the rules: a program can follow the times and the amounts in them
-const APP='https://a.it/app', at=(...texts)=>texts.map(t=>({[APP]:t})), rules=r=>r.rules.map(x=>`${x.name}, ${x.says}, ${x.since}`);
+const rules=r=>r.rules.map(x=>`${x.name}, ${x.says}, ${x.since}`);
 test('the times and the amounts written in a rule are followed like the prices',()=>{
   const x={price:1.5,name:'BIT',note:'100 minutes from first validation. On board it costs €3.'};
   const first=passes(x,at('BIT € 1,50 valido 100 minuti'));
@@ -383,6 +410,11 @@ test('it writes only once for each price, and closes the notice when everything 
   assert.match(fewer.join(),/^issue edit 7 /);assert.equal(fewer.length,1,'one has been corrected: no need to say it');
   assert.match(withNotice(open,EMPTY).join(),/^issue close 7 /);
 });
+test('the prices with a new one to accept or reject aren’t in this notice: they have their own email',()=>{
+  const read={...LINE,name:'Roma 24h',now:9};
+  assert.deepEqual(withNotice([],{...EMPTY,changed:[read]}),[]);
+  const t=notice({...EMPTY,changed:[LINE,read]},'who/prices');assert.match(t,/BIT/);assert.doesNotMatch(t,/Roma 24h/);assert.match(t,/can’t read the new ones/);
+});
 
 // ---------------------------------------------------------------- the whole program, a few days in a row
 test('from the first day to the notice on GitHub',{skip:absent('google-chrome')},async t=>{
@@ -393,10 +425,13 @@ test('from the first day to the notice on GitHub',{skip:absent('google-chrome')}
   const pass=day=>promisify(execFile)(process.execPath,[join(import.meta.dirname,'watch.mjs')],{cwd:here,env:{...process.env,PATH:here+':'+process.env.PATH,NOW:day+'T05:00:00Z',PAUSE:0,GITHUB_REPOSITORY:'who/prices'}});
   const state=()=>JSON.parse(readFileSync(join(here,'state.json'),'utf8')).prices['rome/bit'], gh=()=>readFileSync(join(here,'gh.txt'),'utf8');
   assert.match((await pass('2027-01-02')).stdout,/1 page out of 1 read, 1 price out of 1 followed, 1 part of the rules out of 2\./);assert.ok(state().labels);
-  pages['/t/bit']=bit('2.00');await pass('2027-01-03');assert.equal(state().since,'2027-01-03');assert.doesNotMatch(gh(),/create/);
+  pages['/t/bit']=`${LONG}New fares: adults €2.00, valid 100 minutes`;await pass('2027-01-03');assert.equal(state().since,'2027-01-03');assert.doesNotMatch(gh(),/create/);
   await pass('2027-01-04');assert.match(gh(),/issue create .*Rome.*BIT.*€1\.50/s);
-  open([{number:7,title:'Prices to check',body:'- x'}]);pages['/t/bit']=bit('1.50');await pass('2027-01-05');assert.equal(state().since,undefined);assert.match(gh(),/issue close 7/);
+  open([{number:7,title:'Prices to check',body:'- x'}]);pages['/t/bit']=bit('2.00');await pass('2027-01-05');assert.equal(state().now,2);assert.match(gh(),/issue close 7/,'now that it can read the new price, ask.mjs writes about it');
+  writeFileSync(join(here,'rejected.json'),'{"rome/bit":"2027-01-05"}');await pass('2027-01-06');assert.deepEqual(state(),{why:'absent'},'somebody has rejected it: it isn’t asked again');
+  assert.deepEqual(Object.keys(JSON.parse(readFileSync(join(here,'state.json'),'utf8'))).sort(),['checked','pages','prices','rules'],'the rejected prices stay in their own file');
+  pages['/t/bit']=bit('1.50');await pass('2027-01-07');assert.ok(state().labels,'the old price is back: it follows it again');
   // if no page can be read, silence would look like “all fine”
   const before=readFileSync(join(here,'state.json'),'utf8');pages['/t/bit']={status:503};
-  await assert.rejects(pass('2027-01-06'),e=>/^::error .*only 0 pages out of 1/m.test(e.stdout));assert.equal(readFileSync(join(here,'state.json'),'utf8'),before);
+  await assert.rejects(pass('2027-01-08'),e=>/^::error .*only 0 pages out of 1/m.test(e.stdout));assert.equal(readFileSync(join(here,'state.json'),'utf8'),before);
 });

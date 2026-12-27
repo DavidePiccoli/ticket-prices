@@ -5,7 +5,7 @@
 Every day a program opens the official pages and looks for what the app says: the prices, how long the tickets last, the transfers. It can’t check everything, so the last column of each table says what’s left for you:
 
 - **Check…** is something to compare with the official page. The sentence after it says why the program can’t do it.
-- **✓ Nothing to check** means that the program looks at it every day. If something is no longer on its page, you get an email.
+- **✓ Nothing to check** means that the program looks at it every day. If something changes you get an email, with the new price to accept or reject.
 - **Check now** means that something is no longer on its page, so it may have changed. You only see this when it happens.
 
 How to check a ticket:

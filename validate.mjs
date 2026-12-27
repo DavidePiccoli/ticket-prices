@@ -46,7 +46,7 @@ function examine(thing,rules,where,say){
 
 // ---------------------------------------------------------------- reading
 // iPhones turn straight quotes into curly ones as you type: around a date they can only be a slip
-const straighten=s=>s.replace(/[“”„](\d{4}-\d\d-\d\d)[“”]/g,'"$1"');
+export const straighten=s=>s.replace(/[“”„](\d{4}-\d\d-\d\d)[“”]/g,'"$1"');
 // Where JSON stops making sense. Not every message says it: then it's the end of the shortest piece of text that already has the wrong sign in it.
 function position(text,message){
   const wrong=n=>{try{JSON.parse(text.slice(0,n));return false}catch(e){return e.message.startsWith('Unexpected token')}};
@@ -95,6 +95,10 @@ export const ride=c=>({key:'one.ride',name:'one ride',rule:c.ride,points:pointsO
 export const target=x=>typeof x.watch==='object'?{url:x.url,link:'',...x.watch}:{url:x.watch??x.url,link:''};
 // the name of a page in the memory of the daily check: its address, or the link that leads to it
 export const keyOf=t=>t.link?`${t.url} → ${t.link}`:t.url;
+// What that memory says about something that has gone from its page no longer counts if somebody has corrected it since, or has looked at it and left it as it is.
+export const recall=(m,was,looked)=>!m?.since?m:m.was!==was?{labels:m.labels}:looked>m.since?undefined:m;
+// of a price. state.rejected: the day somebody rejected its new price, see answer.mjs
+export const priceMemory=(state,c,x)=>{const key=`${c.id}/${x.key}`, no=state.rejected?.[key];return recall(state.prices?.[key],JSON.stringify(x.price),no>c.checked?no:c.checked)};
 
 // cities and rates: the texts of the files. previous: what is published now. confirmed(file): has somebody confirmed the big price changes in this file?
 export function validate({cities,rates,updated,previous=null,confirmed=()=>false}){

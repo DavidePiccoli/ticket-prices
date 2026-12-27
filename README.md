@@ -34,16 +34,37 @@ Once a day a program looks at the official pages again. GitHub starts it early i
 - how long a ticket lasts and the amounts written in its rule, like 100 minutes or €3;
 - what the page says about transfers, if it says it next to the ticket.
 
-When one of them has been missing from its page for two days, or something else has taken its place, GitHub sends you an email: **Prices to check**. In the table of that city it's marked **Check now**. GitHub also writes to you when a day written in a rule has passed, like “Until 31 December 2026”: that rule needs to be written again.
+If something has been missing from its page for two days, or something else has taken its place, GitHub sends you an email. In the table of that city it's marked **Check now**. The program never changes a price by itself: you decide.
 
-The program never changes anything. You decide:
+### When a price has changed
 
-- if it has changed, correct it as explained above;
-- if it's still right, just put today's date in `"checked"`.
+The email is called **New prices: yes or no?** For each ticket it has the price in the app, the new one and the link to the official page. Open the page, check, and reply to the email:
 
-The next day the line disappears from the notice.
+- `yes` accepts all the new prices, `no` rejects them all. `sì` works too;
+- to choose, write the numbers: `yes 1 3, no 2`.
 
-What the program can't check is in the last column of the tables, each thing with its reason:
+You can also write the same words under the notice on GitHub. Another email tells you what has been done.
+
+- **The prices you accept** are written in the file of the city by the program. The app has them within about ten minutes.
+- **The ones you reject** stay as they are, and you aren't asked again. If the right price is another one, correct it as explained above. If the price in the app isn't on the official page any more, the program can't follow it: the [list](PRICES.md) tells you to check it by hand.
+- **If a new price is right but starts later**, reply on that day. Nothing changes until you reply.
+
+Only the owner of this repository and the people they have invited can decide: what anybody else writes doesn't count. Replies are public, like the rest of this page, so write only those words.
+
+### When somebody has to have a look
+
+The email is called **Prices to check**. It arrives when:
+
+- a price has gone and the program can't read the new one, because the page has been written in another way or the price is worked out from others;
+- a part of a rule has gone;
+- a day written in a rule has passed, like “Until 31 December 2026”: that rule needs to be written again;
+- a page no longer exists.
+
+If something has changed, correct it as explained above. If it's still right, just put today's date in `"checked"`. The next day the line disappears from the notice.
+
+### What the program can't check
+
+It's in the last column of the tables, each thing with its reason:
 
 - a few prices. Every three months the notice reminds you of them;
 - how long some tickets last, some amounts and some transfers, because the official page is closed to programs or doesn't say it clearly. Once a year is enough;
@@ -113,7 +134,9 @@ The apps people have already installed look for the prices at this address. If y
 
 The notices go to the owner of this repository. If you help with it and want them too, open it on GitHub and choose **Watch**, **Custom**, **Issues**.
 
-They come from `notifications@github.com`, and Gmail often puts them under **Updates**. To see whether they arrive, open [Send a test email](../../actions/workflows/email.yml) and tap **Run workflow**.
+They come from `notifications@github.com`, and Gmail often puts them under **Updates**. To try them, open [Send a test email](../../actions/workflows/email.yml) and tap **Run workflow**: you get an email with two made-up prices. Reply to it like to a real one: nothing changes in the app.
+
+Reply from the address the email arrives at, otherwise GitHub may not recognise you.
 
 ## Keep your address private
 

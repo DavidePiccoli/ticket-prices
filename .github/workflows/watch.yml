@@ -1,4 +1,4 @@
-# Once a day: updates the exchange rates and looks at the official pages. When a price or a rule disappears from its page it opens the notice "Prices to check".
+# Once a day: updates the exchange rates and looks at the official pages. If a price has changed it opens a notice with the new one, to be accepted or rejected; everything else a person has to look at goes in the notice "Prices to check".
 name: Check prices
 on:
   schedule:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write # saves rates.json and state.json
-  issues: write # the notice
+  issues: write # the notices
   actions: write # starts "Publish prices"
 concurrency: check # one at a time
 jobs:
@@ -26,7 +26,7 @@ jobs:
         continue-on-error: true # without it only the price lists in PDF stay unread
         run: which pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
       - name: Test the programs
-        run: node --test --test-reporter=dot rates.test.mjs watch.test.mjs
+        run: node --test --test-reporter=dot rates.test.mjs watch.test.mjs ask.test.mjs
       - name: Update the exchange rates
         run: node rates.mjs
       - name: Look at the official pages
@@ -42,9 +42,13 @@ jobs:
           git pull -q --no-rebase --no-edit # somebody may have saved an edit in the meantime
           git push -q
           gh workflow run publish.yml
+      - name: Ask about the new prices
+        run: |
+          git pull -q --no-rebase --no-edit # the check takes some minutes: somebody may have corrected or accepted something
+          node ask.mjs
       - name: Say so if the check has stopped
         if: failure()
         run: |
           title='The price check has stopped'
           gh issue list --app github-actions --json title --jq '.[].title' | grep -qxF "$title" || gh issue create --title "$title" \
-            --body "Nobody looked at the official pages today. [Here is what happened]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID). The prices in the app stay as they were. For @$GITHUB_REPOSITORY_OWNER"
+            --body "The daily check stopped before the end. [Here is what happened]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID). The prices in the app stay as they were. For @$GITHUB_REPOSITORY_OWNER"
