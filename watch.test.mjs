@@ -221,6 +221,12 @@ test('what counts as one ride is looked for on the pages of all the tickets it�
   const bad=page('Ten trips €15. Each is good for 60 minutes and includes transfers'), second=on(data,first.state,'2027-01-02',bad), third=on(data,second.state,'2027-01-03',bad);
   assert.deepEqual(third.rules.map(x=>[x.name,x.says,x.url]),[['one ride','90 minutes','https://a.it/ten']]);
 });
+test('on a page only the prices of its own tickets lead to a sentence about transfers: another price can belong to a ticket the app doesn’t have',()=>{
+  const data={cities:[{id:'madrid',name:'Madrid',checked:'2027-01-01',ride:'One ride: a metro trip with all its changes.',items:[{id:'s',name:'Single',rides:1,price:1.5,url:'https://a.it/s'},{id:'ten',name:'10-trip ticket',rides:10,price:7.3,url:'https://a.it/ten'}]}]};
+  const other='The first trip costs €1.50, and when you change bus with the app you pay €0.30 more.', found=ten=>Object.values(on(data,NEW,'2027-01-01',{'https://a.it/s':'Single €1.50','https://a.it/ten':ten}).state.rules).map(r=>r.url);
+  assert.deepEqual(found(`Ten trips €7.30. ${'Where to buy it. '.repeat(20)}${other}`),[]);
+  assert.deepEqual(found(`Ten trips €7.30. You can change trains as you like. ${other}`),['https://a.it/ten']);
+});
 test('it remembers which pages it couldn’t read, and why: the list says so to whoever has to check them',()=>{
   const x={price:1.5,note:'100 minutes.',watch:'https://b.it/fares'}, day=(state,today,app)=>compare(one(x),state,new Map([[APP,app],['https://b.it/fares',whole('Single €1.50')]]),today).state;
   for(const why of['refused','forbidden','unreachable'])assert.deepEqual(day(NEW,'2027-01-01',{why}).pages,{[APP]:{why}});

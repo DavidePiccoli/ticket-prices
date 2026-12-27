@@ -2634,12 +2634,6 @@
    ],
    "unread": "2026-12-27"
   },
-  "madrid/one.ride/transfers": {
-   "url": "https://www.crtm.es/billetes-y-tarifas/buscador/sencillos-y-10-viajes/",
-   "labels": [
-    "viaje se cobra como un billete sencillo, es decir, #,#€ y al realizar el transbordo y validar de nuevo desde la App, el sistema reconocerá el anterior viaje y cobrará #,#€ para completar así"
-   ]
-  },
   "marseille/h24/24 hours": {
    "url": "https://www.rtm.fr/tarifs/pass-24h",
    "labels": [

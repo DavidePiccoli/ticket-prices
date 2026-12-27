@@ -108,11 +108,13 @@ test('the reason why a person has to check a price',()=>{
   assert.equal(why({labels:[]},NEWS),'','followed on another page that is kept up to date: nothing to do');assert.equal(why({labels:[]},{text:['Single 1,50']}),'');
 });
 test('the reason why a person has to check a part of a rule',()=>{
-  const why=(name,note,rules={},page)=>{const c=city('Rome');Object.assign(c.items[0],{name,note});c.items[1].watch={url:NEWS,remind:1};
+  const why=(name,note,rules={},page,watch)=>{const c=city('Rome');Object.assign(c.items[0],{name,note,watch});c.items[1].watch={url:NEWS,remind:1};
     return ticket(write(c,{prices:{'rome/bit':{labels:[]},'rome/r24':{labels:[]}},rules:Object.fromEntries(Object.entries(rules).map(([k,v])=>['rome/bit/'+k,{labels:[],...v}])),pages:page?{[BIT]:{why:page}}:{}}),name).split('\n  - ').slice(1)};
   assert.deepEqual(why('24-hour pass','From the driver it costs €3.'),['**Check that it lasts 24 hours.** The program can’t find “24 hours” on the official page: it may be written in another way.','**Check the €3.** The program can’t find “€3” on the official page.']);
   assert.deepEqual(why('BIT','75 minutes, transfers included.'),['**Check the 75 minutes.** The program can’t find “75 minutes” on the official page: it may be written in another way.','**Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page.']);
-  assert.deepEqual(why('BIT','75 minutes, transfers included.',{},'refused'),['**Check the 75 minutes and if transfers are included.** The official page doesn’t let programs in.']);
+  assert.deepEqual(why('BIT','75 minutes, transfers included.',{},'refused','https://www.trenitalia.com/lazio'),['**Check the 75 minutes and if transfers are included.** The official page doesn’t let programs in.']);
+  assert.match(why('BIT','75 minutes.',{},'refused')[0],/can’t find “75 minutes”/,'its price is followed there: the page isn’t closed to programs, it only didn’t open today');
+  assert.match(why('BIT','75 minutes.',{},'refused',{link:'Price list'})[0],/can’t find “75 minutes”/,'its price is behind a link of that page');
   assert.deepEqual(why('BIT','Airport not included. For one person only.'),['**Check if the airport is included.** The program can’t understand what the page says about the airport.','**Check “For one person only”.** The program can’t understand this: every website writes it in its own way.']);
   assert.equal(why('BIT','First to last day of the month. You need the transport card. Under 27s: €22.',{'€22':{url:BIT}})[0],'**Check “You need the transport card. Under 27s: €22”.** The program can’t understand this: every website writes it in its own way.','only the sentences about it');
   assert.deepEqual(why('BIT','75 minutes, transfers included.',{'75 minutes':{url:NEWS},transfers:{url:BIT}}),[`**Check the 75 minutes.** The program only finds this on [another page](${NEWS}), which may be out of date.`]);
@@ -137,12 +139,20 @@ test('a rule found on a page that may stay old isn’t among the sure ones: the 
   assert.deepEqual(why({why:'about'},DAY)[1],'**Check that it lasts 24 hours.** The official page may be out of date, so the program can’t be sure.','it can be an announcement, which stays as it is for ever');
 });
 test('what counts as one ride is in the lists like a ticket, with the page where it can be checked',()=>{
-  const rome=(text,rules,pages={})=>write(city('Rome',{ride:text}),{prices:{'rome/bit':{labels:[]},'rome/r24':{labels:[]}},rules:{'rome/bit/100 minutes':{url:BIT,labels:[]},'rome/r24/24 hours':{url:DAY,labels:[]},...rules},pages});
+  const rome=(text,rules,pages={},watch)=>{const c=city('Rome',{ride:text});c.items[0].watch=watch;return write(c,{prices:{'rome/bit':{labels:[]},'rome/r24':{labels:[]}},rules:{'rome/bit/100 minutes':{url:BIT,labels:[]},'rome/r24/24 hours':{url:DAY,labels:[]},...rules},pages})};
   const text='One ride: up to 90 minutes, transfers included.', item=`- **One ride:** up to 90 minutes, transfers included. [open the page](${BIT})`, minutes={'rome/one.ride/90 minutes':{url:BIT,labels:[]}};
   assert.equal(lists(rome(text,minutes))['You need to check'],`${item}\n  - **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page.`);
-  assert.equal(lists(rome(text,{},{[BIT]:{why:'refused'}}))['You need to check'],`${item}\n  - **Check the 90 minutes and if transfers are included.** The official page doesn’t let programs in.`);
+  assert.equal(lists(rome(text,{},{[BIT]:{why:'refused'}},'https://www.trenitalia.com/lazio'))['You need to check'].split('\n- ')[0],`${item}\n  - **Check the 90 minutes and if transfers are included.** The official page doesn’t let programs in.`);
   assert.ok(lists(rome(text,{...minutes,'rome/one.ride/transfers':{url:BIT,labels:['x']}}))['The program checks every day'].startsWith(item));
   assert.match(rome('One ride: a bus trip.'),/\n\nOne ride: a bus trip\.\n\nWhere to buy: /,'nothing in it to check');
+});
+test('the page to open for what counts as one ride: the one of the ticket that says the same things, or where the program has found all of it',()=>{
+  const FARES='https://a.it/fares', TAP='https://a.it/tap', at=(transfers,minutes)=>Object.fromEntries(Object.entries({transfers,'90 minutes':minutes}).filter(([,url])=>url).map(([k,url])=>['rome/one.ride/'+k,{url,labels:[]}]));
+  const page=(card,rules)=>{const c=city('Rome',{ride:'One ride: up to 90 minutes, transfers included.',tap:{price:1.5,note:card,url:TAP,watch:FARES}});
+    return write(c,{prices:{'rome/tap.price':{labels:[]},'rome/bit':{labels:[]},'rome/r24':{why:'about'}},rules,pages:{}}).match(/\*\*One ride:\*\* .* \[open the page\]\((.*)\)/)[1]};
+  assert.equal(page('Tap. Transfers included.',{}),TAP);assert.equal(page('Tap.',{}),BIT,'the page of a card often only says how to pay');
+  assert.equal(page('Tap.',at(FARES,FARES)),FARES);assert.equal(page('Tap.',at(FARES)),BIT,'the minutes aren’t there: no use sending somebody to look again');
+  assert.equal(page('Tap.',at(TAP)),TAP,'one of the pages the app opens talks about it');assert.equal(page('Tap.',at(DAY,DAY)),BIT,'that page may be out of date');
 });
 test('tickets with the same rule and the same things to check are a single point of the list',()=>{
   const x=(id,name,price,note='Airport metro included.')=>({id,kind:'ticket',name,price,rides:1,note,url:'https://a.it/'+id}), c=city('Rome');c.items=[x('a','Pass A',12),x('b','Pass B',18),x('c','Pass C',20,'Buses only.'),x('d','Pass D',25)];

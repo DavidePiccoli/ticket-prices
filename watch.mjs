@@ -189,11 +189,11 @@ const partsOf=c=>{
   const all=prices(c), pages=l=>new Map(l.flatMap(x=>[[keyOf(target(x)),target(x)],[x.url,{url:x.url,link:''}]])), rides=all.filter(x=>x.ride);
   return[...all.map(x=>[x,[x]]),[ride(c),rides]].flatMap(([{name,rule,points},about])=>points.filter(p=>!p.hand).map(p=>({...p,name,rule,points,about,pages:pages(about)})));
 };
-// Is it there? For a number like a price; for transfers there's a sentence about them. known: the sentence it was the last time
-const findPart=(text,p,c,today,known)=>{
+// Is it there? For a number like a price; for transfers there's a sentence about them, near the price of a ticket this page is about. known: the sentence it was the last time
+const findPart=(text,p,c,today,known,page)=>{
   const at=p=>p.n?places(text,p.n,c.cur,p.unit):[];
   if(p.n){const where=new Set(at(p));return{where,there:where.size>0}}
-  const said=known?.[0]??saying(text,[...p.about.flatMap(x=>valid(x.price,today)).flatMap(n=>places(text,n,c.cur)),...p.points.flatMap(at)]);
+  const said=known?.[0]??saying(text,[...p.about.filter(x=>[x.url,keyOf(target(x))].includes(page)).flatMap(x=>valid(x.price,today)).flatMap(n=>places(text,n,c.cur)),...p.points.flatMap(at)]);
   return{labels:[said],there:!!said&&flat(text).includes(said)};
 };
 
@@ -257,12 +257,12 @@ export function compare({cities},state,readings,today){
       if(!m||t.remind)alone.push(x.name);
     }
     for(const p of partsOf(c)){
-      const key=`${c.id}/${p.key}`, find=(text,known)=>findPart(text,p,c,today,known), old=state.rules?.[key], was=p.n?undefined:p.rule;
+      const key=`${c.id}/${p.key}`, find=u=>(text,known)=>findPart(text,p,c,today,known,u), old=state.rules?.[key], was=p.n?undefined:p.rule;
       const corrected=was&&old?.since&&old.was!==was, before=p.pages.has(old?.url)&&!corrected?old:undefined; // when somebody writes the rule again, the sentence to follow is the new one
-      const url=before?.url??[...p.pages.keys()].find(u=>find(readings.get(u)?.text??'').there), text=readings.get(url)?.text, m=url&&follow(before,was,c,readings.get(url),find);
+      const url=before?.url??[...p.pages.keys()].find(u=>find(u)(readings.get(u)?.text??'').there), text=readings.get(url)?.text, m=url&&follow(before,was,c,readings.get(url),find(url));
       if(!m)continue;
       next.rules[key]={url,...m};
-      if(!before){const[i]=find(text).where??[];first.push(`${key}: “${was?m.labels[0]:text.slice(Math.max(0,i-60),i+100)}”`)}
+      if(!before){const[i]=find(url)(text).where??[];first.push(`${key}: “${was?m.labels[0]:text.slice(Math.max(0,i-60),i+100)}”`)}
       if(m.sure)rules.push({...place,name:p.name,says:p.says,...was&&{was:m.labels[0]},url:p.pages.get(url).url,since:m.since});
     }
     if(alone.length&&daysBetween(c.checked,today)>90)byHand.push({...place,names:alone});

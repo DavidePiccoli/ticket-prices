@@ -22,7 +22,7 @@ How often:
 
 **Prices to check, 38 out of 344:** [Amsterdam](#amsterdam) 1 · [Belgrade](#belgrade) 1 · [Helsinki](#helsinki) 7 · [Kyiv](#kyiv) 4 · [Marseille](#marseille) 1 · [Monaco](#monaco) 1 · [Moscow](#moscow) 5 · [Nicosia](#nicosia) 1 · [Oslo](#oslo) 1 · [Podgorica](#podgorica) 1 · [Sofia](#sofia) 1 · [Tirana](#tirana) 2 · [Vienna](#vienna) 3 · [Zagreb](#zagreb) 9
 
-**How many things to check in each city:** [Amsterdam](#amsterdam) 4 · [Andorra la Vella](#andorra-la-vella) 1 · [Athens](#athens) 5 · [Barcelona](#barcelona) 6 · [Belgrade](#belgrade) 2 · [Berlin](#berlin) 4 · [Bern](#bern) 1 · [Bratislava](#bratislava) 3 · [Brussels](#brussels) 3 · [Bucharest](#bucharest) 2 · [Budapest](#budapest) 5 · [Chișinău](#chi%C8%99in%C4%83u) 0 · [Copenhagen](#copenhagen) 3 · [Dublin](#dublin) 2 · [Helsinki](#helsinki) 8 · [Kyiv](#kyiv) 5 · [Lisbon](#lisbon) 1 · [Ljubljana](#ljubljana) 3 · [London](#london) 2 · [Luxembourg](#luxembourg) 2 · [Madrid](#madrid) 3 · [Marseille](#marseille) 4 · [Milan](#milan) 7 · [Minsk](#minsk) 1 · [Monaco](#monaco) 2 · [Moscow](#moscow) 5 · [Munich](#munich) 3 · [Nicosia](#nicosia) 3 · [Oslo](#oslo) 2 · [Paris](#paris) 6 · [Podgorica](#podgorica) 1 · [Porto](#porto) 5 · [Prague](#prague) 2 · [Pristina](#pristina) 3 · [Reykjavík](#reykjav%C3%ADk) 1 · [Riga](#riga) 2 · [Rome](#rome) 5 · [Rotterdam](#rotterdam) 1 · [San Marino](#san-marino) 2 · [Sarajevo](#sarajevo) 2 · [Skopje](#skopje) 1 · [Sofia](#sofia) 2 · [Stockholm](#stockholm) 1 · [Tallinn](#tallinn) 2 · [Tirana](#tirana) 3 · [Vaduz](#vaduz) 4 · [Valletta](#valletta) 1 · [Vienna](#vienna) 4 · [Vilnius](#vilnius) 1 · [Warsaw](#warsaw) 3 · [Zagreb](#zagreb) 10 · [Zurich](#zurich) 1
+**How many things to check in each city:** [Amsterdam](#amsterdam) 4 · [Andorra la Vella](#andorra-la-vella) 1 · [Athens](#athens) 5 · [Barcelona](#barcelona) 6 · [Belgrade](#belgrade) 2 · [Berlin](#berlin) 4 · [Bern](#bern) 1 · [Bratislava](#bratislava) 3 · [Brussels](#brussels) 3 · [Bucharest](#bucharest) 2 · [Budapest](#budapest) 5 · [Chișinău](#chi%C8%99in%C4%83u) 0 · [Copenhagen](#copenhagen) 3 · [Dublin](#dublin) 2 · [Helsinki](#helsinki) 8 · [Kyiv](#kyiv) 5 · [Lisbon](#lisbon) 1 · [Ljubljana](#ljubljana) 3 · [London](#london) 2 · [Luxembourg](#luxembourg) 2 · [Madrid](#madrid) 4 · [Marseille](#marseille) 4 · [Milan](#milan) 7 · [Minsk](#minsk) 1 · [Monaco](#monaco) 2 · [Moscow](#moscow) 5 · [Munich](#munich) 3 · [Nicosia](#nicosia) 3 · [Oslo](#oslo) 2 · [Paris](#paris) 6 · [Podgorica](#podgorica) 1 · [Porto](#porto) 5 · [Prague](#prague) 2 · [Pristina](#pristina) 3 · [Reykjavík](#reykjav%C3%ADk) 1 · [Riga](#riga) 2 · [Rome](#rome) 5 · [Rotterdam](#rotterdam) 1 · [San Marino](#san-marino) 2 · [Sarajevo](#sarajevo) 2 · [Skopje](#skopje) 1 · [Sofia](#sofia) 2 · [Stockholm](#stockholm) 1 · [Tallinn](#tallinn) 2 · [Tirana](#tirana) 3 · [Vaduz](#vaduz) 4 · [Valletta](#valletta) 1 · [Vienna](#vienna) 4 · [Vilnius](#vilnius) 1 · [Warsaw](#warsaw) 3 · [Zagreb](#zagreb) 10 · [Zurich](#zurich) 1
 
 ## Amsterdam
 
@@ -178,7 +178,7 @@ Where to buy: In the öV Plus app or at the ticket machines at every stop.
 **You need to check:**
 
 - **One ride:** up to 60 minutes in zones 100 and 101, transfers included. [open the page](https://www.mylibero.ch/de/tickets/einzelbillette)
-  - **Check if transfers are included.** The official page doesn’t open for the program.
+  - **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page.
 
 **The program checks every day:**
 
@@ -196,8 +196,8 @@ Where to buy: With a contactless card right on board: 30 minutes, 60 minutes or 
 
 **You need to check:**
 
-- **One ride:** up to 30 minutes within the city, transfers included. [open the page](https://dpb.sk/sk/sprava/dpb-spustil-novinku-tapni-sa-inovovany-system-na-nakup-cestovnych-listkov-priamo-vo-vozidle)
-  - **Check if transfers are included.** The official page doesn’t let programs in.
+- **One ride:** up to 30 minutes within the city, transfers included. [open the page](https://www.idsbk.sk/en/ticket-prices/single-tickets/)
+  - **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page.
 - **Contactless card**, [€1.09](https://dpb.sk/sk/sprava/dpb-spustil-novinku-tapni-sa-inovovany-system-na-nakup-cestovnych-listkov-priamo-vo-vozidle)<br>This is the 30-minute ticket, from the TAPni machine on board. The same machine also sells the 60-minute ticket and the 24-hour pass. With the same card you never pay more than the 24-hour pass.
   - **Check the 24 hours.** The official page doesn’t let programs in.
 - **7-day pass**, [€16.20](https://www.idsbk.sk/en/ticket-prices/day-tickets/)<br>Unlimited travel for 168 hours.
@@ -476,6 +476,8 @@ Where to buy: At the metro ticket machines, on a Tarjeta Multi card that you pay
 
 **You need to check:**
 
+- **One ride:** a metro trip with all its changes, or one bus. Metro plus bus counts as two. [open the page](https://www.metromadrid.es/en/viaja-en-metro/titulos-y-tarifas/tarifas)
+  - **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page.
 - **10-trip ticket**, [€7.30](https://www.crtm.es/billetes-y-tarifas/buscador/sencillos-y-10-viajes/)<br>Zone A metro and EMT buses; several people can share it.
   - **Check “several people can share it”.** The program can’t understand this: every website writes it in its own way.
 - **Tourist pass, 1 day**, [€10.30](https://www.crtm.es/billetes-y-tarifas/buscador/billete-turistico/)<br>**Tourist pass, 2 days**, [€17.50](https://www.crtm.es/billetes-y-tarifas/buscador/billete-turistico/)<br>**Tourist pass, 3 days**, [€23.10](https://www.crtm.es/billetes-y-tarifas/buscador/billete-turistico/)<br>**Tourist pass, 5 days**, [€33.40](https://www.crtm.es/billetes-y-tarifas/buscador/billete-turistico/)<br>**Tourist pass, 7 days**, [€43.20](https://www.crtm.es/billetes-y-tarifas/buscador/billete-turistico/)<br>Zone A, airport supplement included.
@@ -485,7 +487,6 @@ Where to buy: At the metro ticket machines, on a Tarjeta Multi card that you pay
 
 **The program checks every day:**
 
-- **One ride:** a metro trip with all its changes, or one bus. Metro plus bus counts as two. [open the page](https://www.metromadrid.es/en/press-release/2026-05-25/the-community-of-madrid-launches-direct-payment-by-bank-card-at-metro-turnstiles-in-june)
 - **Contactless card**, [€1.50](https://www.metromadrid.es/en/press-release/2026-05-25/the-community-of-madrid-launches-direct-payment-by-bank-card-at-metro-turnstiles-in-june)<br>One metro ride in zone A.
 - **Single metro ticket**, [€1.50](https://www.metromadrid.es/en/viaja-en-metro/titulos-y-tarifas/tarifas)<br>Zone A. Until 31 December 2026 it costs from €1.50 to €2, depending on the stations.
 - **Airport: Barajas**, [€4.50](https://www.metromadrid.es/en/viaja-en-metro/titulos-y-tarifas/tarifas)<br>Metro L8: the ride plus a €3 supplement, already included in the tourist pass.
@@ -510,7 +511,7 @@ Where to buy: Tap your contactless card at the gates and on board. Multi-trip ti
 
 **The program checks every day:**
 
-- **One ride:** up to 59 minutes on metro, trams and buses, transfers included. [open the page](https://www.rtm.fr/tarifs)
+- **One ride:** up to 59 minutes on metro, trams and buses, transfers included. [open the page](https://www.rtm.fr/tarifs/carte-10-voyages)
 - **24-hour pass**, [€6.70](https://www.rtm.fr/tarifs/pass-24h)<br>Unlimited travel from first validation.
 
 Also in the app: The 72-hour and 7-day passes were discontinued on 1 November 2026. [RTM price list](https://www.rtm.fr/tarifs)
@@ -560,7 +561,7 @@ Where to buy: Tickets are sold at metro ticket offices, at kiosks and on board. 
 **You need to check:**
 
 - **Single ride by bus, tram or trolleybus**, [BYN 1.20](https://minsktrans.by/oplata-proezda/tarify/)<br>One vehicle, no transfers.
-  - **Check if transfers are included.** The official page doesn’t open for the program.
+  - **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page.
 
 **The program checks every day:**
 
@@ -629,7 +630,7 @@ Where to buy: In the MVGO app, even without signing up, or at ticket machines. P
 
 **The program checks every day:**
 
-- **One ride:** a one-way trip within zone M, transfers included. [open the page](https://www.mvv-muenchen.de/fileadmin/mediapool/downloads/tickets/preislisten/2027_A4_quer_MVVtarife_Web.pdf)
+- **One ride:** a one-way trip within zone M, transfers included. [open the page](https://www.mvv-muenchen.de/tickets-abos-preise/rund-um-tickets/ticket-und-preisuebersicht/)
 - **Single ticket, zone M**, [€4.20](https://www.mvv-muenchen.de/fileadmin/mediapool/downloads/tickets/preislisten/2027_A4_quer_MVVtarife_Web.pdf)<br>Metro, S-Bahn, trams and buses.
 - **Day pass, zone M**, [€10.10, from 1 January 2027 €10.80](https://www.mvv-muenchen.de/preise27)<br>Valid until 6 am the next day.
 - **Weekly pass, zone M**, [€23.80, from 1 January 2027 €25.80](https://www.mvv-muenchen.de/preise27)<br>Seven days from any day you like.
@@ -833,7 +834,7 @@ Where to buy: In the Rīgas satiksme app, although several reviews say it only a
 
 **The program checks every day:**
 
-- **One ride:** up to 90 minutes, transfers included. [open the page](https://www.rigassatiksme.lv/lv/biletes/bilesu-klasts-un-cenas-1/laika-bilete/)
+- **One ride:** up to 90 minutes, transfers included. [open the page](https://www.liveriga.com/en/visit/about-riga/getting-around/public-transportation)
 - **90-minute ticket**, [€1.50](https://www.rigassatiksme.lv/lv/biletes/bilesu-klasts-un-cenas-1/laika-bilete/)<br>Trams, buses and trolleybuses.
 - **24-hour pass**, [€5](https://www.rigassatiksme.lv/lv/biletes/bilesu-klasts-un-cenas-1/dienas-bilete/)<br>Unlimited travel.
 - **Monthly pass**, [€30](https://www.rigassatiksme.lv/lv/biletes/bilesu-klasts-un-cenas-1/menesa-bilete/)<br>All public transport in the city.
@@ -847,7 +848,7 @@ Where to buy: With a contactless card there's nothing to buy. Other tickets are 
 
 **You need to check:**
 
-- **One ride:** up to 100 minutes, transfers included. [open the page](https://www.atac.roma.it/en/tickets-and-passes/tap-go)
+- **One ride:** up to 100 minutes, transfers included. [open the page](https://www.atac.roma.it/en/tickets-and-passes/bit)
   - **Check if transfers are included.** The official page doesn’t let programs in.
 - **Contactless card**, [€1.50](https://www.atac.roma.it/en/tickets-and-passes/tap-go)<br>Tap your card or phone on the reader, every time you change too. One card per person, and always the same one: a card and a phone count as two.
   - **Check if transfers are included.** The official page doesn’t let programs in.
@@ -942,7 +943,7 @@ Where to buy: In the SkopjeBus app, which replaces the old Skopska one, or with 
 **You need to check:**
 
 - **1-day pass**, [MKD 120](https://skopjebus.mk/en/price-list/)<br>Unlimited travel.
-  - **Check that it lasts 1 day.** The official page doesn’t let programs in.
+  - **Check that it lasts 1 day.** The program can’t find “1 day” on the official page: it may be written in another way.
 
 **The program checks every day:**
 
@@ -1102,7 +1103,7 @@ Where to buy: Tickets in the WienMobil app cost less than paper ones. There are 
 
 **The program checks every day:**
 
-- **One ride:** up to 80 minutes in one direction, transfers included. [open the page](https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027)
+- **One ride:** up to 80 minutes in one direction, transfers included. [open the page](https://www.wien.info/en/travel-info/transport/tickets-361360)
 - **Airport: Schwechat, train**, [about €5.50](https://www.wien.info/en/travel-info/arrival-departure/airport-to-center/express-train-s7-345644)<br>If you already have a Vienna pass, you pay only €2.30. Until October 2027 the S7 only runs as far as St. Marx: change there.
 - **Airport: Schwechat, CAT**, [€14.90](https://www.cityairporttrain.com/en/info-service/vienna-airport-transfer/)<br>The express train is replaced by a bus until October 2027. A return ticket costs €24.90.
 

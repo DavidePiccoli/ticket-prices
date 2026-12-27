@@ -17,6 +17,7 @@ const link=(text,url)=>`[${text}](${url.replaceAll('(','%28').replaceAll(')','%2
 // Why somebody has to check something, in whole sentences. The daily check writes in its memory how it went, see watch.mjs: if it follows something on a page that's kept up to date, there's no reason.
 const NOT_YET='The program hasn’t looked for this yet.', SHUT={refused:'doesn’t let programs in',forbidden:'asks programs not to read it',unreachable:'doesn’t open for the program',gone:'no longer exists'};
 const own=x=>x.unofficial?'page':'official page', where=(x,url)=>url===x.url?`the ${own(x)}`:link('another page',url), closed=(x,why)=>`The ${own(x)} ${SHUT[why]}.`;
+const address=key=>key.split(' → ')[0]; // of a page in the memory of the check, without the link that has to be followed there
 function found(x,m,url,sure,shut,words){ // m: what the check remembers of it. shut: why it can't read the page of the ticket
   const page=where(x,url), elsewhere=url!==x.url;
   if(m.since)return`This was on ${page}, but it’s been missing since ${day(m.since)}. It may have changed.`;
@@ -34,7 +35,7 @@ function whyPrice(x,m,shut,gone){ // gone: the page that no longer exists, if th
   return url===x.url?closed(x,m.why):`The program looks for it on ${where(x,url)}, which ${SHUT[gone?'gone':m.why]}.`;
 }
 const HAND={airport:'The program can’t understand what the page says about the airport.','who can use it':'The program can’t understand this: every website writes it in its own way.'};
-const whyPart=(x,p,m,kept,shut)=>HAND[p.says]??(m?found(x,m,m.url.split(' → ')[0],kept.has(m.url),shut):shut?closed(x,shut)
+const whyPart=(x,p,m,kept,shut)=>HAND[p.says]??(m?found(x,m,address(m.url),kept.has(m.url),shut):shut?closed(x,shut)
   :p.n?`The program can’t find “${p.says}” on the ${own(x)}${p.unit?': it may be written in another way':''}.`:`The program can’t find anything about transfers next to the price on the ${own(x)}.`);
 // what to check: “the price”, “that it lasts 24 hours”, “the €3”; for who can use a ticket there's no short way to say it, so it's the rule itself
 const WHAT={transfers:'if transfers are included',airport:'if the airport is included'};
@@ -44,16 +45,19 @@ const what=(p,x)=>WHAT[p.says]??(p.hand?`“${sentences(x.rule,p.says)||x.name}�
 function points(c,state={}){
   const all=prices(c), memory=x=>state.prices?.[`${c.id}/${x.key}`], part=p=>state.rules?.[`${c.id}/${p.key}`];
   const kept=new Set(all.filter(x=>memory(x)?.labels&&!target(x).remind).map(x=>keyOf(target(x)))); // the pages that are kept up to date, as far as we know
-  const checks=(x,parts)=>{const shut=state.pages?.[x.url]?.why;return parts.map(p=>[what(p,x),HAND[p.says]||memory(x)?whyPart(x,p,part(p),kept,shut):NOT_YET]).filter(([,why])=>why)}, gone=parts=>parts.some(p=>part(p)?.since);
-  const one=ride(c), same=x=>x.points.filter(p=>one.points.some(q=>q.says===p.says)).length, about=all.filter(x=>x.ride).sort((a,b)=>same(b)-same(a))[0]??all[0]; // the ticket to open to check what counts as one ride
+  const page=u=>state.pages?.[u], open=[...kept].map(address), shut=x=>open.includes(x.url)?undefined:page(x.url)?.why; // where a price is followed the page isn't closed, even if today it didn't open
+  const checks=(x,parts)=>parts.map(p=>[what(p,x),HAND[p.says]||memory(x)?whyPart(x,p,part(p),kept,shut(x)):NOT_YET]).filter(([,why])=>why), gone=parts=>parts.some(p=>part(p)?.since);
+  // what counts as one ride has no page of its own. It opens where the program has found all of it, or else the page of the ticket that says the same things; the one of a card comes last, because it often only says how to pay
+  const one=ride(c), seen=one.points.map(p=>part(p)?.url), same=x=>x.points.filter(p=>one.points.some(q=>q.says===p.says)).length, card=x=>x.key.startsWith('tap.');
+  const about=all.filter(x=>x.ride).sort((a,b)=>same(b)-same(a)||seen.includes(b.url)-seen.includes(a.url)||card(a)-card(b))[0]??all[0], trip={...about,name:'',rule:c.ride,...seen.every(u=>kept.has(u))&&seen.length&&{url:address(seen[0])}};
   const tickets=all.map((x,i)=>{
-    const page=u=>state.pages?.[u], lost=[x.url,target(x).url].find(u=>page(u)?.since), why=whyPrice(x,memory(x),page(x.url)?.why,lost);
+    const lost=[x.url,target(x).url].find(u=>page(u)?.since), why=whyPrice(x,memory(x),shut(x),lost);
     return{x,why,rule:x.rule?.replace(/^As above\b/,`As “${all[i-1]?.name}”`),checks:[...why?[['the price',why]]:[],...checks(x,x.points)],now:!!(lost||memory(x)?.since)||gone(x.points)};
   });
   return[
     c.doubt&&{text:`**Worth checking:** ${c.doubt}`,todo:true},
     c.free&&{text:`**Free:** ${c.free.note} ${link('open the page',c.free.url)}`,checks:[['if it’s still free','There’s no price here for the program to look for.']]},
-    one.points.length&&about&&{text:`${c.ride.replace(/^One ride:/,'**One ride:**')} ${link('open the page',about.url)}`,checks:checks({...about,name:'',rule:c.ride},one.points),now:gone(one.points)},
+    one.points.length&&about&&{text:`${c.ride.replace(/^One ride:/,'**One ride:**')} ${link('open the page',trip.url)}`,checks:checks(trip,one.points),now:gone(one.points)},
     // tickets with the same rule and the same things to check are a single point
     ...[...Map.groupBy(tickets,t=>t.why?t:JSON.stringify([t.rule,t.checks]))].map(([,l])=>({...l[0],prices:l[0].why?1:0,
       text:[...l.map(({x})=>`**${x.key.startsWith('air.')?'Airport: ':''}${x.name}**, ${link(howMuch(x,c.cur),x.url)}`),l[0].rule].filter(Boolean).join('<br>')}))].filter(Boolean);
