@@ -6,13 +6,13 @@ import {pathToFileURL} from 'node:url';
 import {isDeepStrictEqual} from 'node:util';
 import {keyOf,numbersIn,prices,ride,sentences,target,validate} from './validate.mjs';
 
-// ---------------------------------------------------------------- the list for people: in every city first what somebody has to check, and why, then what the daily check follows by itself
+// ---------------------------------------------------------------- the list for people: in every city a table with the tickets, their prices and what somebody has to check, and why
 const day=s=>new Date(s).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
 const money=(n,cur='EUR')=>n?n.toLocaleString('en-GB',{style:'currency',currency:cur,minimumFractionDigits:Number.isInteger(n)?0:2}).replace('\u00a0',' '):'free';
 export const howMuch=(x,cur)=>(x.about?'about ':'')+(Array.isArray(x.price)?`${money(x.price[0],cur)}, from ${day(x.price[1])} ${money(x.price[2],cur)}`:money(x.price,cur));
 // the address GitHub gives to a title inside a page
 export const anchor=title=>encodeURIComponent(title.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s/g,'-'));
-const link=(text,url)=>`[${text}](${url.replaceAll('(','%28').replaceAll(')','%29')})`, and=l=>[l.slice(0,-1).join(', '),l.at(-1)].filter(Boolean).join(' and ');
+const cell=s=>s.replaceAll('|','\\|'), link=(text,url)=>`[${text}](${url.replaceAll('(','%28').replaceAll(')','%29')})`, and=l=>[l.slice(0,-1).join(', '),l.at(-1)].filter(Boolean).join(' and ');
 
 // Why somebody has to check something, in whole sentences. The daily check writes in its memory how it went, see watch.mjs: if it follows something on a page that's kept up to date, there's no reason.
 const NOT_YET='The program hasn’t looked for this yet.', SHUT={refused:'doesn’t let programs in',forbidden:'asks programs not to read it',unreachable:'doesn’t open for the program',gone:'no longer exists'};
@@ -41,64 +41,62 @@ const whyPart=(x,p,m,kept,shut)=>HAND[p.says]??(m?found(x,m,address(m.url),kept.
 const WHAT={transfers:'if transfers are included',airport:'if the airport is included'};
 const what=(p,x)=>WHAT[p.says]??(p.hand?`“${sentences(x.rule,p.says)||x.name}”`:p.unit&&numbersIn(x.name).some(n=>n.says===p.says)?`that it lasts ${p.says}`:`the ${p.says}`);
 
-// The points of the lists of a city: a text, what somebody has to check in it with the reasons, and whether it has gone from its page.
-function points(c,state={}){
+// The rows of the table of a city: name and rule, price with its page, what somebody has to check: [what, why, whether it has gone from its page].
+function rows(c,state={}){
   const all=prices(c), memory=x=>state.prices?.[`${c.id}/${x.key}`], part=p=>state.rules?.[`${c.id}/${p.key}`];
   const kept=new Set(all.filter(x=>memory(x)?.labels&&!target(x).remind).map(x=>keyOf(target(x)))); // the pages that are kept up to date, as far as we know
   const page=u=>state.pages?.[u], open=[...kept].map(address), shut=x=>open.includes(x.url)?undefined:page(x.url)?.why; // where a price is followed the page isn't closed, even if today it didn't open
-  const checks=(x,parts)=>parts.map(p=>[what(p,x),HAND[p.says]||memory(x)?whyPart(x,p,part(p),kept,shut(x)):NOT_YET]).filter(([,why])=>why), gone=parts=>parts.some(p=>part(p)?.since);
+  const checks=(x,parts)=>parts.map(p=>[what(p,x),HAND[p.says]||memory(x)?whyPart(x,p,part(p),kept,shut(x)):NOT_YET,part(p)?.since]).filter(([,why])=>why);
   // what counts as one ride has no page of its own. It opens where the program has found all of it, or else the page of the ticket that says the same things; the one of a card comes last, because it often only says how to pay
   const one=ride(c), seen=one.points.map(p=>part(p)?.url), same=x=>x.points.filter(p=>one.points.some(q=>q.says===p.says)).length, card=x=>x.key.startsWith('tap.');
   const about=all.filter(x=>x.ride).sort((a,b)=>same(b)-same(a)||seen.includes(b.url)-seen.includes(a.url)||card(a)-card(b))[0]??all[0], trip={...about,name:'',rule:c.ride,...seen.every(u=>kept.has(u))&&seen.length&&{url:address(seen[0])}};
-  const tickets=all.map((x,i)=>{
-    const lost=[x.url,target(x).url].find(u=>page(u)?.since), why=whyPrice(x,memory(x),shut(x),lost);
-    return{x,why,rule:x.rule?.replace(/^As above\b/,`As “${all[i-1]?.name}”`),checks:[...why?[['the price',why]]:[],...checks(x,x.points)],now:!!(lost||memory(x)?.since)||gone(x.points)};
-  });
   return[
-    c.doubt&&{text:`**Worth checking:** ${c.doubt}`,todo:true},
-    c.free&&{text:`**Free:** ${c.free.note} ${link('open the page',c.free.url)}`,checks:[['if it’s still free','There’s no price here for the program to look for.']]},
-    one.points.length&&about&&{text:`${c.ride.replace(/^One ride:/,'**One ride:**')} ${link('open the page',trip.url)}`,checks:checks(trip,one.points),now:gone(one.points)},
-    // tickets with the same rule and the same things to check are a single point
-    ...[...Map.groupBy(tickets,t=>t.why?t:JSON.stringify([t.rule,t.checks]))].map(([,l])=>({...l[0],prices:l[0].why?1:0,
-      text:[...l.map(({x})=>`**${x.key.startsWith('air.')?'Airport: ':''}${x.name}**, ${link(howMuch(x,c.cur),x.url)}`),l[0].rule].filter(Boolean).join('<br>')}))].filter(Boolean);
+    c.free&&{text:`**Free:** ${c.free.note}`,price:link('open the page',c.free.url),checks:[['if it’s still free','There’s no price here for the program to look for.']]},
+    one.points.length&&about&&{text:c.ride.replace(/^One ride:/,'**One ride:**'),price:link('open the page',trip.url),checks:checks(trip,one.points)},
+    ...all.map(x=>{
+      const lost=[x.url,target(x).url].find(u=>page(u)?.since), why=whyPrice(x,memory(x),shut(x),lost);
+      return{text:`**${x.key.startsWith('air.')?'Airport: ':''}${x.name}**${x.rule?`<br>${x.rule}`:''}`,price:link(howMuch(x,c.cur),x.url),byHand:!!why,
+        checks:[...why?[['the price',why,lost||memory(x)?.since]]:[],...checks(x,x.points)]};
+    })].filter(Boolean);
 }
+// the same reason is written once: “Check the price and that it lasts 24 hours.”
+const last=checks=>[...Map.groupBy(checks,([,why])=>why)].map(([why,l])=>`**Check${l.some(([,,gone])=>gone)?' now:':''} ${and(l.map(([what])=>what))}.** ${why}`).join('<br>')||'✓ Nothing to check';
 export function list({cities},repo,state={}){
   const sentence=([text,url,label])=>text+(url?' '+link(label,url):''), all=cities.map(c=>{
-    const l=points(c,state), now=l.filter(x=>x.now), todo=l.filter(x=>!x.now&&(x.todo||x.checks.length));
-    return{c,now,todo,rest:l.filter(x=>!now.includes(x)&&!todo.includes(x)),prices:l.filter(x=>x.prices).length};
+    const l=rows(c,state), many=f=>l.filter(f).length;
+    return{c,l,prices:many(x=>x.byHand),todo:many(x=>x.checks.length)+(c.doubt?1:0),now:many(x=>x.checks.some(([,,gone])=>gone))};
   }), amounts=cities.flatMap(prices).length, byHand=all.reduce((n,r)=>n+r.prices,0);
-  const index=(l,n)=>l.map(r=>`[${r.c.name}](#${anchor(r.c.name)}) ${n(r)}`).join(' · ');
-  const lines=(title,l)=>l.length&&`**${title}:**\n\n${l.map(({text,checks=[]})=>`- ${text}${[...Map.groupBy(checks,([,why])=>why)].map(([why,w])=>`\n  - **Check ${and(w.map(([what])=>what))}.** ${why}`).join('')}`).join('\n')}`;
+  const index=(l,n)=>l.map(r=>`[${r.c.name}](#${anchor(r.c.name)}) ${n(r)}`).join(' · '), now=all.filter(r=>r.now);
   return`# Prices and rules
 
 ${state.checked?`**Last automatic check: ${day(state.checked)}.** There’s one every day, sometimes a few hours late. If this date is more than two days old, it has stopped`:'**The automatic check hasn’t run yet.** To start it'}: open [Check prices](https://github.com/${repo}/actions/workflows/watch.yml) and tap **Run workflow**.
 
-Every day a program opens the official pages and looks for what the app says: the prices, how long the tickets last, the transfers. It can’t check everything, so here every city has its lists:
+Every day a program opens the official pages and looks for what the app says: the prices, how long the tickets last, the transfers. It can’t check everything, so the last column of each table says what’s left for you:
 
-- **You need to check:** under each ticket there’s what to check, and why the program can’t do it.
-- **The program checks every day:** if something is no longer on its page, you get an email.
-- **Check now:** something is no longer on its page, so it may have changed. You only see this list when it happens.
+- **Check…** is something to compare with the official page. The sentence after it says why the program can’t do it.
+- **✓ Nothing to check** means that the program looks at it every day. If something is no longer on its page, you get an email.
+- **Check now** means that something is no longer on its page, so it may have changed. You only see this when it happens.
 
 How to check a ticket:
 
 1. Tap the price: its page opens.
-2. Look on that page for the things written in bold after “Check”, and compare them with what’s written here.
-3. If something is different, come back here, tap **edit** next to the city and correct it. The app has it within about ten minutes.
+2. Look on that page for what’s in bold in the last column, and compare it with what’s written here.
+3. If something is different, come back here, tap **edit** above the table and correct it. The app has it within about ten minutes.
 4. When you have finished a city, tap **edit** and put today’s date in \`"checked"\`, even if everything was right.
 
 How often:
 
-- **The first time** compare everything in the city, also what the program checks: it sees that a price is on the page, but it can’t tell if it’s the price of that ticket.
-- **After that** only check what’s under “You need to check”: the prices every three months, when an email reminds you, the rest once a year.
-
+- **The first time** compare every row, also the ones with ✓: the program sees that a price is on the page, but it can’t tell if it’s the price of that ticket.
+- **After that** only do what the last column says: the prices every three months, when an email reminds you, the rest once a year.
+${now.length?`\n**To check now:** ${index(now,r=>r.now)}\n`:''}
 **Prices to check, ${byHand} out of ${amounts}${byHand?`:** ${index(all.filter(r=>r.prices),r=>r.prices)}`:'**'}
 
-**How many things to check in each city:** ${index(all,r=>r.now.length+r.todo.length)}
+**How many things to check in each city:** ${index(all,r=>r.todo)}
 
-${all.map(({c,now,todo,rest})=>[`## ${c.name}`,
+${all.map(({c,l})=>[`## ${c.name}`,
     `Last checked: ${day(c.checked)} · [edit](https://github.com/${repo}/edit/main/cities/${c.id}.json)`,
-    !ride(c).points.length&&c.ride,`Where to buy: ${c.where}`,
-    lines('Check now',now),lines('You need to check',todo),lines('The program checks every day',rest),
+    !ride(c).points.length&&c.ride,`Where to buy: ${c.where}`,c.doubt&&`**Worth checking:** ${c.doubt}`,
+    ['| Ticket and rule | Price | What you need to check, and why |','|:--|:--|:--|',...l.map(x=>`| ${[x.text,x.price,last(x.checks)].map(cell).join(' | ')} |`)].join('\n'),
     ...[c.more,c.tip].filter(Boolean).map(v=>`Also in the app: ${sentence(v)}`)].filter(Boolean).join('\n\n')).join('\n\n')}
 `;
 }

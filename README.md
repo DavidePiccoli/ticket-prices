@@ -7,7 +7,7 @@ Public transport prices and ticket rules in 52 European cities. The app reads th
 You can do it from your phone.
 
 1. Open the [list of prices and rules](PRICES.md) and find the city.
-2. Go through what's under **You need to check**: for each ticket it says what to check, and why the program can't do it. Tap the price to open its page. The first time compare the rest of the city too.
+2. Look at the last column of its table: for each ticket it says what you need to check, and why the program can't do it. Tap the price to open its page. The first time compare the rows with ✓ too.
 3. Tap **edit** next to the city and correct what has changed:
    - a price is the number after `"price"`. For decimals use the dot: `1.80`;
    - a rule is a text. The one after `"note"` belongs to a ticket: how long it lasts, transfers, who can buy it. `"ride"` says what counts as one ride, `"where"` where tickets are sold.
@@ -34,7 +34,7 @@ Once a day a program looks at the official pages again. GitHub starts it early i
 - how long a ticket lasts and the amounts written in its rule, like 100 minutes or €3;
 - what the page says about transfers, if it says it next to the ticket.
 
-When one of them has been missing from its page for two days, or something else has taken its place, GitHub sends you an email: **Prices to check**. In the list you find it under **Check now**. GitHub also writes to you when a day written in a rule has passed, like “Until 31 December 2026”: that rule needs to be written again.
+When one of them has been missing from its page for two days, or something else has taken its place, GitHub sends you an email: **Prices to check**. In the table of that city it's marked **Check now**. GitHub also writes to you when a day written in a rule has passed, like “Until 31 December 2026”: that rule needs to be written again.
 
 The program never changes anything. You decide:
 
@@ -43,7 +43,7 @@ The program never changes anything. You decide:
 
 The next day the line disappears from the notice.
 
-What the program can't check is in the list under **You need to check**, each thing with its reason:
+What the program can't check is in the last column of the tables, each thing with its reason:
 
 - a few prices. Every three months the notice reminds you of them;
 - how long some tickets last, some amounts and some transfers, because the official page is closed to programs or doesn't say it clearly. Once a year is enough;
