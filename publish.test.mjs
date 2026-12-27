@@ -90,7 +90,7 @@ test('the list at the top says in which cities there’s something to check, how
   const all={doubt:'It usually changes in March.',free:{note:'Buses are free.',url:'https://a.it/free'},air:[{name:'Ciampino',price:2.7,note:'€2 on board.',url:'https://a.it/air',go:'Stops'}]}, rome=city('Rome',all), milan=city('Milan'), oslo=city('Oslo');
   rome.items[0].note='100 minutes, transfers included. Not valid to the airport. For one person only.';
   const followed=id=>({[id+'/bit']:{labels:[]},[id+'/r24']:{labels:[]}}), rules=id=>({[id+'/bit/100 minutes']:{url:BIT,labels:[]},[id+'/r24/24 hours']:{url:DAY,labels:[]}});
-  const top=(cities,state)=>list(published(cities),'who/prices',state).split('\n## ')[0].split('once a year.\n\n')[1].trim().replaceAll('\u00a0',' ').split('\n');
+  const top=(cities,state)=>list(published(cities),'who/prices',state).split('\n## ')[0].split('once a year.\n\n')[1].trim().replaceAll('\u00a0',' ').split('\n\nIn brackets:')[0].split('\n');
   const state={prices:{...followed('milan'),...followed('oslo')},rules:{...rules('milan'),...rules('oslo')},pages:{}}, ROME='3 prices, 2 durations, 1 transfer rule, 1 airport rule, 1 rule on who can use it, 1 other amount, 1 rule on free travel, 1 doubt';
   assert.deepEqual(top({rome,milan,oslo},state),[`**To check: 11 things in 1 city** (${ROME})`,'',`- [Rome](#rome): **11** (${ROME})`,'','Nothing to check in [Milan](#milan) and [Oslo](#oslo).']);
   delete state.prices['milan/r24'];delete state.rules['oslo/bit/100 minutes'];
@@ -133,6 +133,13 @@ test('a rule written since the last check hasn’t been looked for yet, even if 
   const why=rules=>checks(write(city('Rome'),{prices:{'rome/bit':{labels:[]},'rome/r24':{labels:[]}},rules,pages:{}}),'BIT');
   assert.deepEqual(why({}),['**Check the 100 minutes.** The program hasn’t looked for this yet.']);
   assert.deepEqual(why({'rome/bit/100 minutes':{why:'absent'}}),['**Check the 100 minutes.** The program can’t find “100 minutes” on the official page: it may be written in another way.']);
+});
+test('under the list there’s what every word in brackets means',()=>{
+  const top=write(city('Rome')).split('\n## ')[0], legend=top.split('\n\nIn brackets:\n\n')[1].trim().split('\n');
+  assert.ok(top.indexOf('\n- [Rome](#rome)')<top.indexOf('\n\nIn brackets:'),'under the list, not above');
+  assert.deepEqual(legend.map(l=>l.match(/^- \*\*(.+?)\*\*: .+\.$/)?.[1]),['price','duration','transfer rule','airport rule','rule on who can use it','other amount','rule on free travel','doubt']);
+  const followed=write(city('Rome'),{prices:{'rome/bit':{labels:[]},'rome/r24':{labels:[]}},rules:{'rome/bit/100 minutes':{url:BIT,labels:[]},'rome/r24/24 hours':{url:DAY,labels:[]}},pages:{}});
+  assert.doesNotMatch(followed,/In brackets/,'without a list there’s nothing to explain');
 });
 test('what has gone from its page is marked “Check now”, and the top says in which cities',()=>{
   const since='2027-01-02', c=city('Rome');c.items[1].watch={url:NEWS,link:'Price list'};
@@ -194,7 +201,7 @@ test('at the top the list says when the last automatic check was, how to read th
   const data=published({rome:city('Rome')}), top=state=>list(data,'who/prices',state).split('\n## ')[0];
   assert.match(top({checked:'2026-12-27',prices:{}}),/^# Prices and rules\n\n\*\*Last automatic check: 27 December 2026\.\*\*.*\[Check prices\]\(https:\/\/github\.com\/who\/prices\/actions\/workflows\/watch\.yml\)/);
   assert.match(top(),/The automatic check hasn’t run yet/);
-  for(const words of[/\n- \*\*Check…\*\* /,/\n- \*\*✓ Nothing to check\*\* /,/\n- \*\*Check now\*\* /,/\n- \*\*Worth checking\*\* /,/\n1\. Tap the price/,/\n4\. .*`"checked"`/,/every three months/,/once a year/])assert.match(top(),words);
+  for(const words of[/\n- \*\*Check…\*\* /,/\n- \*\*✓ Nothing to check\*\* /,/\n- \*\*Check now\*\* /,/\n1\. Tap the price/,/\n4\. .*`"checked"`/,/every three months/,/once a year/])assert.match(top(),words);
 });
 test('the memory of the daily check ends up in the published list',t=>{
   const b=base(t);b.write('Price check',{'state.json':{prices:{'rome/bit':{labels:['BIT €']}},pages:{}}});

@@ -7,7 +7,6 @@ Every day a program opens the official pages and looks for what the app says: th
 - **Check…** is something to compare with the official page. The sentence after it says why the program can’t do it.
 - **✓ Nothing to check** means that the program looks at it every day. If something changes you get an email, with the new price to accept or reject.
 - **Check now** means that something is no longer on its page, so it may have changed. You only see this when it happens.
-- **Worth checking** is a doubt about the city, like a day when prices may change. It’s above the table.
 
 How to check a ticket:
 
@@ -76,6 +75,17 @@ How often:
 - [Zurich](#zurich): **2** (1 duration, 1 transfer rule)
 
 Nothing to check in [Chișinău](#chi%C8%99in%C4%83u).
+
+In brackets:
+
+- **price**: the price of the ticket.
+- **duration**: how long it lasts.
+- **transfer rule**: whether transfers are included.
+- **airport rule**: whether it’s valid for the airport.
+- **rule on who can use it**: who can use it, for example one person only, or only with a personal card.
+- **other amount**: another amount written in the rule, like the price of the paper ticket in Vienna.
+- **rule on free travel**: whether public transport is still free.
+- **doubt**: a doubt about the city, which you find above its table under “Worth checking”.
 
 ## Amsterdam
 

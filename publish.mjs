@@ -43,9 +43,16 @@ const whyPart=(x,p,m,kept,shut)=>HAND[p.says]??(!m?NOT_YET:m.url?found(x,m,addre
 const WHAT={transfers:'if transfers are included',airport:'if the airport is included'};
 const what=(p,x)=>WHAT[p.says]??(p.hand?`“${sentences(x.rule,p.says)||x.name}”`:p.unit&&numbersIn(x.name).some(n=>n.says===p.says)?`that it lasts ${p.says}`:`the ${p.says}`);
 
-// the kinds of things to check, as the list at the top counts them
-const KINDS={price:['price','prices'],duration:['duration','durations'],transfers:['transfer rule','transfer rules'],airport:['airport rule','airport rules'],'who can use it':['rule on who can use it','rules on who can use it'],
-  amount:['other amount','other amounts'],free:['rule on free travel','rules on free travel'],doubt:['doubt','doubts']};
+// the kinds of things to check, as the list at the top counts and explains them
+const KINDS={
+  price:['price','prices','the price of the ticket'],
+  duration:['duration','durations','how long it lasts'],
+  transfers:['transfer rule','transfer rules','whether transfers are included'],
+  airport:['airport rule','airport rules','whether it’s valid for the airport'],
+  'who can use it':['rule on who can use it','rules on who can use it','who can use it, for example one person only, or only with a personal card'],
+  amount:['other amount','other amounts','another amount written in the rule, like the price of the paper ticket in Vienna'],
+  free:['rule on free travel','rules on free travel','whether public transport is still free'],
+  doubt:['doubt','doubts','a doubt about the city, which you find above its table under “Worth checking”']};
 const count=(n,one,many)=>`${n} ${n===1?one:many}`, kind=p=>p.unit?'duration':p.n?'amount':p.says;
 
 // The rows of the table of a city: name and rule, price with its page, what somebody has to check: [what, why, whether it has gone from its page, its kind].
@@ -87,7 +94,6 @@ Every day a program opens the official pages and looks for what the app says: th
 - **Check…** is something to compare with the official page. The sentence after it says why the program can’t do it.
 - **✓ Nothing to check** means that the program looks at it every day. If something changes you get an email, with the new price to accept or reject.
 - **Check now** means that something is no longer on its page, so it may have changed. You only see this when it happens.
-- **Worth checking** is a doubt about the city, like a day when prices may change. It’s above the table.
 
 How to check a ticket:
 
@@ -102,7 +108,7 @@ How often:
 - **After that** only do what the last column says: the prices every three months, when an email reminds you, the rest once a year.
 
 ${[left.length&&`**To check: ${count(things.length,'thing','things')} in ${count(left.length,'city','cities')}** ${sorted(things)}`,left.map(r=>`- ${name(r)}: **${r.todo.length}** ${sorted(r.todo)}`).join('\n'),
-    done.length&&`Nothing to check in ${and(done.map(name))}.`].filter(Boolean).join('\n\n')}
+    done.length&&`Nothing to check in ${and(done.map(name))}.`,left.length&&`In brackets:\n\n${Object.values(KINDS).map(([one,,means])=>`- **${one}**: ${means}.`).join('\n')}`].filter(Boolean).join('\n\n')}
 
 ${all.map(({c,l})=>[`## ${c.name}`,
     `Last checked: ${day(c.checked)} · [edit](https://github.com/${repo}/edit/main/cities/${c.id}.json)`,
