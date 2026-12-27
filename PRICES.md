@@ -2,7 +2,7 @@
 
 This page is written again at every edit. To correct a price, tap **edit** next to the city.
 
-✓ means that a program looks at that price again every day and lets you know if it changes: 305 prices out of 344. “In part” means that it does, but on a page that may be out of date: every three months it also asks you to have a look. Only a person can check the others.
+✓ means that a program looks at that price again every day and lets you know if it changes: 306 prices out of 344. “In part” means that it does, but on a page that may be out of date: every three months it also asks you to have a look. Only a person can check the others.
 
 [Amsterdam](#amsterdam) · [Andorra la Vella](#andorra-la-vella) · [Athens](#athens) · [Barcelona](#barcelona) · [Belgrade](#belgrade) · [Berlin](#berlin) · [Bern](#bern) · [Bratislava](#bratislava) · [Brussels](#brussels) · [Bucharest](#bucharest) · [Budapest](#budapest) · [Chișinău](#chi%C8%99in%C4%83u) · [Copenhagen](#copenhagen) · [Dublin](#dublin) · [Helsinki](#helsinki) · [Kyiv](#kyiv) · [Lisbon](#lisbon) · [Ljubljana](#ljubljana) · [London](#london) · [Luxembourg](#luxembourg) · [Madrid](#madrid) · [Marseille](#marseille) · [Milan](#milan) · [Minsk](#minsk) · [Monaco](#monaco) · [Moscow](#moscow) · [Munich](#munich) · [Nicosia](#nicosia) · [Oslo](#oslo) · [Paris](#paris) · [Podgorica](#podgorica) · [Porto](#porto) · [Prague](#prague) · [Pristina](#pristina) · [Reykjavík](#reykjav%C3%ADk) · [Riga](#riga) · [Rome](#rome) · [Rotterdam](#rotterdam) · [San Marino](#san-marino) · [Sarajevo](#sarajevo) · [Skopje](#skopje) · [Sofia](#sofia) · [Stockholm](#stockholm) · [Tallinn](#tallinn) · [Tirana](#tirana) · [Vaduz](#vaduz) · [Valletta](#valletta) · [Vienna](#vienna) · [Vilnius](#vilnius) · [Warsaw](#warsaw) · [Zagreb](#zagreb) · [Zurich](#zurich)
 
@@ -263,7 +263,7 @@ Last checked: 23 December 2026 · [edit](https://github.com/DavidePiccoli/ticket
 | Slovenia pass, 1 day | €18 | [open](https://www.lpp.si/vozovnica-slovenija/) | ✓ |
 | Slovenia pass, 7 days | €36 | [open](https://www.lpp.si/vozovnica-slovenija/) | ✓ |
 | Monthly pass, zone 1 | €37 | [open](https://www.lpp.si/en/public-transport/price-list/) | ✓ |
-| Brnik | €4 | [open](https://www.lju-airport.si/en/transport/bus/) | No: the words “Hide full route 4,00 EUR” or “Hide full route 3,00 EUR” aren’t on [this page](https://arriva.si/en/timetables/?departure=Brnik%2Fairport+Ljubljana&departure_id=165195&departure=Brnik%2Fairport+Ljubljana&destination=Ljubljana+AP&destination_id=138922) |
+| Brnik | €4 | [open](https://www.lju-airport.si/en/transport/bus/) | ✓ [this page](https://arriva.si/en/timetables/?departure=Brnik%2Fairport+Ljubljana&departure_id=165195&departure=Brnik%2Fairport+Ljubljana&destination=Ljubljana+AP&destination_id=138922) still says “Hide full route 4,00 EUR” or “Hide full route 3,00 EUR” |
 
 ## London
 
