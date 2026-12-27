@@ -60,20 +60,24 @@
   "andorra-la-vella/z1": {
    "labels": [
     "zones. Tarifes des de l'# de setembre Zona # Zona # Tarifa senzilla: "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "andorra-la-vella/z2": {
    "labels": [
     "il?lim. Tarifes des de l'# de setembre Zona # Zona # Tarifa senzilla: "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "andorra-la-vella/z3": {
    "labels": [
     "# Tarifes des de l'# de setembre Zona # Zona # Tarifa senzilla: "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "andorra-la-vella/m": {
-   "labels": []
+   "labels": [],
+   "unread": "2026-12-27"
   },
   "athens/tap.price": {
    "labels": [
@@ -95,7 +99,7 @@
   "athens/h24": {
    "labels": [
     "DAILY TICKET Full price: ",
-    "&bull;#-hour €",
+    "•#-hour €",
     "amounting to "
    ]
   },
@@ -216,17 +220,20 @@
    "labels": [
     "#-# # Min. #.# #.# ",
     "#-# # Min. #.# #.# #.# #.# # # Min. #.# #.# #.# #.# # # Min. "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "bern/g": {
    "labels": [
     "Min. #.# #.# "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "bern/m": {
    "labels": [
     "Monatsabo Bern Zone #. Klasse #. Klasse #. Klasse #-# "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "bratislava/tap.price": {
    "labels": [
@@ -280,33 +287,39 @@
    "labels": [
     "you pay € ",
     "least € "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "brussels/tap.cap": {
    "labels": [
     "maximum of € "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "brussels/c10": {
    "labels": [
     "Fare € #,# € "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "brussels/s": {
    "labels": [
     "card Fare € "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "brussels/g": {
    "labels": [
     "papier) ",
     "inbegrepen) "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "brussels/gb": {
    "labels": [
     "Fare € #,# € #,# € "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "brussels/m": {
    "labels": [
@@ -314,12 +327,14 @@
     "T.V.A.C. Abo. + # mois ",
     "MIVB # maand ",
     "+ # maand "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "brussels/mb": {
    "labels": [
     "online Fare € "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "brussels/air.Zaventem": {
    "labels": [
@@ -327,7 +342,8 @@
     "card for €",
     "payment: € ",
     "card : € "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "bucharest/s": {
    "labels": [
@@ -731,7 +747,8 @@
     "(*) T.F.M. TFM network. Line # stations, section: Puerta de Arganda - Arganda del Rey (Zones B#, B# and B#) #,# MetroNorte Line # stations, section: La Granja - Hospital Infanta Sofía (Zone B#) ",
     "price of €",
     "Line #) €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "madrid/s": {
    "labels": [
@@ -739,7 +756,8 @@
     "(*) T.F.M. TFM network. Line # stations, section: Puerta de Arganda - Arganda del Rey (Zones B#, B# and B#) #,# MetroNorte Line # stations, section: La Granja - Hospital Infanta Sofía (Zone B#) ",
     "price of €",
     "Line #) €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "madrid/c10": {
    "labels": [
@@ -785,7 +803,8 @@
   "madrid/air.Barajas": {
    "labels": [
     "Aeropuerto T# stations "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "marseille/tap.price": {
    "labels": [
@@ -867,32 +886,38 @@
   "milan/air.Malpensa": {
    "labels": [
     "station is €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "minsk/s": {
    "labels": [
     "поездку автобусами, троллейбусами, трамваями "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "minsk/me": {
    "labels": [
     "#.#. метро "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "minsk/g1": {
    "labels": [
     "троллейбусами, пассажиром даты, "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "minsk/g3": {
    "labels": [
     "электропоездами пассажиром даты, "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "minsk/m": {
    "labels": [
     "электропоездами "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "monaco/tap.price": {
    "labels": [
@@ -947,7 +972,8 @@
    ]
   },
   "monaco/air.Nice, train": {
-   "labels": []
+   "labels": [],
+   "unread": "2026-12-27"
   },
   "moscow/t": {
    "labels": [
@@ -1228,12 +1254,12 @@
   },
   "pristina/s": {
    "labels": [
-    "drejtim kushton "
+    "digital ticket costs €"
    ]
   },
   "pristina/g": {
    "labels": [
-    "ditore digjitale kushton "
+    "digital day ticket costs €"
    ]
   },
   "pristina/w": {
@@ -1325,68 +1351,79 @@
     "supplemento di ",
     "• BIT (€ ",
     "a Tempo "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "rome/tap.cap": {
    "labels": [
     "timbratura Roma # H ( € ",
     "carte Roma # H "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "rome/bit": {
    "labels": [
     "supplemento di ",
     "• BIT (€ ",
     "a Tempo "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "rome/r24": {
    "labels": [
     "timbratura Roma # H ( € ",
     "carte Roma # H "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "rome/r48": {
    "labels": [
     "timbratura Roma # H ( € #,#): valido # ore dalla prima timbratura e per un numero illimitato di viaggi nel territorio di Roma Capitale Roma # H ( € ",
     "carte Roma # H #.# \",\" Roma # H "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "rome/r72": {
    "labels": [
     "Capitale Roma # H ( € #,#): valido # ore dalla prima timbratura e per un numero illimitato di viaggi nel territorio di Roma Capitale Roma # H ( € ",
     "\",\" Roma # H #.# \",\" Roma # H "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "rome/cis": {
    "labels": [
     "Settimanale (€",
     "Settimanale # ZONA #.# \",\" # ZONE ",
     "Integrata Settimanale "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "rome/mens": {
    "labels": [
     "Abbonamento personale (€ ",
     "Abbonamento con validità mensile "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "rome/ann": {
    "labels": [
     "acquisto (€ "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "rome/air.Fiumicino": {
    "labels": [
     "ticket costs €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "rome/air.Ciampino": {
    "labels": [
     "supplemento di ",
     "• BIT (€ ",
     "a Tempo "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "rotterdam/tap.price": {
    "labels": []
@@ -1410,34 +1447,28 @@
    "labels": []
   },
   "san-marino/s": {
-   "labels": [],
-   "unread": "2026-12-27"
+   "labels": []
   },
   "san-marino/c12": {
-   "labels": [],
-   "unread": "2026-12-27"
+   "labels": []
   },
   "san-marino/f1": {
    "labels": [
     "One-way: € "
-   ],
-   "unread": "2026-12-27"
+   ]
   },
   "san-marino/f2": {
    "labels": [
     "Round-trip: € "
-   ],
-   "unread": "2026-12-27"
+   ]
   },
   "san-marino/fg": {
    "labels": [
     "Day pass: €"
-   ],
-   "unread": "2026-12-27"
+   ]
   },
   "san-marino/m": {
-   "labels": [],
-   "unread": "2026-12-27"
+   "labels": []
   },
   "sarajevo/s": {
    "labels": [
@@ -1463,7 +1494,8 @@
    "labels": [
     "електронски ",
     "#,# сите линии "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "skopje/c": {
    "labels": [
@@ -1473,18 +1505,21 @@
     "сите линии #,# #,# ",
     "еден правец ",
     "деца два правци "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "skopje/g": {
    "labels": [
     "дневен билет сите линии "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "skopje/m": {
    "labels": [
     "#(еден) Месечен билет градски линии ",
     "#(еден) Месечен билет градски линии #.#,# "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "skopje/air.Airport bus": {
    "labels": [
@@ -1661,43 +1696,50 @@
    "labels": [
     "fare of €",
     "(Winter) €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "valletta/c12": {
    "labels": [
     "Travel Cards €",
     "card costs €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "valletta/f4": {
    "labels": [
     "Started From €",
     "Offers €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "valletta/e7": {
    "labels": [
     "and costs €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "valletta/f7": {
    "labels": [
     "Days # days Unlimited Travel – Non-shareable Available through: Sales Offices Ticket Machines Retail Outlets tallinja app Get Started €",
     "Services €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "valletta/air.Bus X4": {
    "labels": [
     "fare of €",
     "(Winter) €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "valletta/air.TD direct routes": {
    "labels": [
     "Routes (N) €",
     "Services (S) €",
     "Routes (TD) €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "vienna/s": {
    "why": "absent"
@@ -1765,7 +1807,8 @@
   "vilnius/air.Vilnius, train": {
    "labels": [
     "Station costs €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "warsaw/m75": {
    "labels": [
@@ -1914,7 +1957,7 @@
     "term is ",
     "means for ",
     "line, for ",
-    "): &bull; "
+    "Tickets ): • "
    ]
   },
   "athens/h24/24 hours": {
@@ -1923,7 +1966,7 @@
     "Piraeus Port ",
     "line. Valid for ",
     "for # X ",
-    "€#.# &bull;",
+    "#-minute €#.# •",
     "days (# x ",
     "BUS LINES "
    ]
@@ -1931,14 +1974,14 @@
   "athens/g5/5 days": {
    "url": "https://www.oasa.gr/en/tickets/prices-of-products/",
    "labels": [
-    "Airport and metro line # for the route part Koropi &ndash; Airport. ",
+    "Airport and metro line # for the route part Koropi – Airport. ",
     "& X# The "
    ]
   },
   "athens/t3/3 days": {
    "url": "https://www.oasa.gr/en/tickets/prices-of-products/",
    "labels": [
-    "line, and metro line # for the route part Koropi &ndash; Airport. ",
+    "line, and metro line # for the route part Koropi – Airport. ",
     "Airport The ",
     "bus lines. "
    ]
@@ -2037,7 +2080,8 @@
    "url": "https://www.mylibero.ch/de/tickets/einzelbillette",
    "labels": [
     "Min. #.# #.# #.# #.# #-# "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "bratislava/tap.price/30 minutes": {
    "url": "https://www.idsbk.sk/en/ticket-prices/single-tickets/",
@@ -2131,39 +2175,45 @@
     "ritten #,# EUR Brupass ",
     "dag #,# EUR MIVB ",
     "Groep -# jaar "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "brussels/g/€8.50": {
    "url": "https://www.stib-mivb.be/transport-rules-and-fares → Download the fares decree",
    "labels": [
     "bancaire EMV ",
     "betalen met "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "brussels/gb/1 day": {
    "url": "https://www.stib-mivb.be/buy/brupass-and-brupass-xl-tickets-and-season-tickets",
    "labels": [
     "journeys Brupass "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "brussels/air.Zaventem/€8.40": {
    "url": "https://www.stib-mivb.be/travel/other-mobility-solutions/airport-line",
    "labels": [
     "ticket for €",
     "tickets: € "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "brussels/one.ride/60 minutes": {
    "url": "https://www.stib-mivb.be/buy/your-bank-card-is-your-ticket",
    "labels": [
     "vehicles within "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "brussels/one.ride/transfers": {
    "url": "https://www.stib-mivb.be/buy/your-bank-card-is-your-ticket",
    "labels": [
     "If you change vehicles within # minutes of the first validation, you can get on and off for free"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "bucharest/s/120 minutes": {
    "url": "https://tpbi.ro/en/tickets-and-integrated-subscriptions/",
@@ -2515,7 +2565,8 @@
     "(*) T.F.M. TFM network. Line # stations, section: Puerta de Arganda - Arganda del Rey (Zones B#, B# and B#) #,# MetroNorte Line # stations, section: La Granja - Hospital Infanta Sofía (Zone B#) ",
     "price of €",
     "Line #) €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "madrid/s/€2": {
    "url": "https://www.metromadrid.es/en/viaja-en-metro/titulos-y-tarifas/tarifas",
@@ -2524,7 +2575,8 @@
     "(*) T.F.M. TFM network. Line # stations, section: Puerta de Arganda - Arganda del Rey (Zones B#, B# and B#) ",
     "maximum of €",
     "Line #) €#,# - €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "madrid/t1/1 day": {
    "url": "https://www.crtm.es/billetes-y-tarifas/buscador/billete-turistico/",
@@ -2579,6 +2631,13 @@
     "and # ) €# + €",
     "Transportes) €#,# + €",
     "and # ) €#,# + €"
+   ],
+   "unread": "2026-12-27"
+  },
+  "madrid/one.ride/transfers": {
+   "url": "https://www.crtm.es/billetes-y-tarifas/buscador/sencillos-y-10-viajes/",
+   "labels": [
+    "viaje se cobra como un billete sencillo, es decir, #,#€ y al realizar el transbordo y validar de nuevo desde la App, el sistema reconocerá el anterior viaje y cobrará #,#€ para completar así"
    ]
   },
   "marseille/h24/24 hours": {
@@ -2666,14 +2725,16 @@
    "labels": [
     "стоимость ",
     "сутки* с выбранной На "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "minsk/g3/3 days": {
    "url": "https://minsktrans.by/oplata-proezda/tarify/ → СТОИМОСТЬ проездных документов на городские перевозки",
    "labels": [
     "суток с даты продажи ",
     "суток* с выбранной На "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "monaco/h24/24 hours": {
    "url": "https://www.cam.mc/en/commuting",
@@ -2915,13 +2976,13 @@
   "pristina/s/€0.80": {
    "url": "https://trafikurban-pr.com/2022/cmimet/",
    "labels": [
-    "Prishtinës, kushton "
+    "Pristina, costs €"
    ]
   },
   "pristina/g/€1.20": {
    "url": "https://trafikurban-pr.com/2022/cmimet/",
    "labels": [
-    "ditore fizike kushton "
+    "physical day ticket costs €"
    ]
   },
   "pristina/w/€6": {
@@ -2978,7 +3039,8 @@
    "url": "https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html",
    "labels": [
     "#,#): dura "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "rome/r24/24 hours": {
    "url": "https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html",
@@ -2986,7 +3048,8 @@
     "timbratura Roma ",
     "timbratura Roma # H ( € #,#): valido ",
     "carte Roma "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "rome/r48/48 hours": {
    "url": "https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html",
@@ -2994,7 +3057,8 @@
     "timbratura Roma # H ( € #,#): valido # ore dalla prima timbratura e per un numero illimitato di viaggi nel territorio di Roma Capitale Roma ",
     "timbratura Roma # H ( € #,#): valido # ore dalla prima timbratura e per un numero illimitato di viaggi nel territorio di Roma Capitale Roma # H ( € #,#): valido ",
     "carte Roma # H #.# \",\" Roma "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "rome/r72/72 hours": {
    "url": "https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html",
@@ -3002,19 +3066,22 @@
     "Capitale Roma # H ( € #,#): valido # ore dalla prima timbratura e per un numero illimitato di viaggi nel territorio di Roma Capitale Roma ",
     "Capitale Roma # H ( € #,#): valido # ore dalla prima timbratura e per un numero illimitato di viaggi nel territorio di Roma Capitale Roma # H ( € #,#): valido ",
     "\",\" Roma # H #.# \",\" Roma "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "rome/ann/365 days": {
    "url": "https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html",
    "labels": [
     "validità di "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "rome/one.ride/100 minutes": {
    "url": "https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html",
    "labels": [
     "#,#): dura "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "rotterdam/tap.price/€1.16": {
    "url": "https://www.ret.nl/en/home/travel-products/fares.html",
@@ -3050,7 +3117,8 @@
     "#.#,# #(еден) Месечен билет сите линии ",
     "#(еден) Месечен билет сите линии #.#,# ",
     "Колективни #(еден) Месечен билет сите линии "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "sofia/s60/60 minutes": {
    "url": "https://www.metropolitan.bg/en/information-for-citizens/trip-cards-sofia-metro",
@@ -3184,7 +3252,8 @@
     "Routes (N) €",
     "Services (S) €",
     "Routes (TD) €"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "valletta/f4/4 days": {
    "url": "https://www.publictransport.com.mt/fares-and-tickets/",
@@ -3194,7 +3263,8 @@
     "Flex # Days ",
     "Offers €#.# ",
     "Options "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "valletta/e7/7 days": {
    "url": "https://www.publictransport.com.mt/fares-and-tickets/",
@@ -3211,7 +3281,8 @@
     "card offers ",
     "Services €#.# ",
     "#-Days Offer "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "valletta/f7/7 days": {
    "url": "https://www.publictransport.com.mt/fares-and-tickets/",
@@ -3228,20 +3299,23 @@
     "card offers ",
     "Services €#.# ",
     "#-Days Offer "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "valletta/one.ride/2 hours": {
    "url": "https://www.publictransport.com.mt/fares-and-tickets/",
    "labels": [
     "Services is valid for ",
     "within a "
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "valletta/one.ride/transfers": {
    "url": "https://www.publictransport.com.mt/fares-and-tickets/",
    "labels": [
     "s The # Single Day Journeys card costs €# and offers # journeys with free transfers within a #-hour period on all Day Routes making it perfect for multiple short trips in a day"
-   ]
+   ],
+   "unread": "2026-12-27"
   },
   "vienna/s/€3.30": {
    "url": "https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027",
@@ -3467,5 +3541,195 @@
    ]
   }
  },
- "pages": {}
+ "pages": {
+  "https://bus.ad/tarifes/": {
+   "why": "unreachable"
+  },
+  "https://beg.aero/eng/transports/public/public-transportation-line-72": {
+   "why": "refused"
+  },
+  "https://beg.aero/eng/transports/public/a1-mini-bus": {
+   "why": "refused"
+  },
+  "https://www.bahn.de/angebot/regio/deutschland-ticket": {
+   "why": "refused"
+  },
+  "https://www.mylibero.ch/de/tickets/einzelbillette": {
+   "why": "unreachable"
+  },
+  "https://www.mylibero.ch/de/tickets/tageskarte-bern": {
+   "why": "unreachable"
+  },
+  "https://www.mylibero.ch/de/libero-abo/bern": {
+   "why": "unreachable"
+  },
+  "https://dpb.sk/sk/sprava/dpb-spustil-novinku-tapni-sa-inovovany-system-na-nakup-cestovnych-listkov-priamo-vo-vozidle": {
+   "why": "refused"
+  },
+  "https://www.bts.aero/en/parking-and-transport/transport-to-the-airport/": {
+   "why": "refused"
+  },
+  "https://www.stib-mivb.be/buy/your-bank-card-is-your-ticket": {
+   "why": "unreachable"
+  },
+  "https://www.stib-mivb.be/buy/brupass-and-brupass-xl-tickets-and-season-tickets": {
+   "why": "unreachable"
+  },
+  "https://www.stib-mivb.be/home/client-support/fares-and-transport-tickets": {
+   "why": "unreachable"
+  },
+  "https://www.stib-mivb.be/transport-rules-and-fares": {
+   "why": "unreachable"
+  },
+  "https://www.stib-mivb.be/travel/other-mobility-solutions/airport-line": {
+   "why": "unreachable"
+  },
+  "https://www.bucharestairports.ro/en/transport/bus": {
+   "why": "refused"
+  },
+  "https://www.hsl.fi/en/customer-service/support-and-instructions/instructions-for-contactless-payment": {
+   "why": "refused"
+  },
+  "https://www.hsl.fi/en/tickets-and-fares/single-tickets/single-ticket-prices-in-the-hsl-area": {
+   "why": "refused"
+  },
+  "https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area": {
+   "why": "refused"
+  },
+  "https://www.hsl.fi/en/travelling/visitors/airport-train": {
+   "why": "refused"
+  },
+  "https://kyivcity.gov.ua/dorohy_transport_ta_parkovky/miskyi_transport/skilki_koshtuye_kvitokprozniy_ta_de_yogo_kupiti/": {
+   "why": "refused"
+  },
+  "https://kyivcity.gov.ua/news/iz_15_lipnya_vartist_razovogo_prozdu_v_komunalnomu_transporti_stanovitime_30_grn_dlya_postiynikh_pasazhiriv_diyatime_sistema_znizhok/": {
+   "why": "refused"
+  },
+  "https://tfl.gov.uk/how-to-pay/pay-as-you-go/fare-capping": {
+   "why": "refused"
+  },
+  "https://tfl.gov.uk/how-to-pay/check-travel-costs/bus-and-tram-fares": {
+   "why": "refused"
+  },
+  "https://www.metromadrid.es/en/viaja-en-metro/titulos-y-tarifas/tarifas": {
+   "why": "refused"
+  },
+  "https://www.lametropolemobilite.fr/achat-tarifs/": {
+   "why": "refused"
+  },
+  "https://www.malpensaexpress.it/en/biglietti/modalita-di-acquisto/acquista-online/": {
+   "why": "refused"
+  },
+  "https://www.malpensaexpress.it/en/tickets/travel-documents/prices/": {
+   "why": "refused"
+  },
+  "https://minsktrans.by/oplata-proezda/tarify/": {
+   "why": "unreachable"
+  },
+  "https://metropoliten.by/information/fare/tarif/": {
+   "why": "unreachable"
+  },
+  "https://www.sncf-connect.com/en-en/train/route/nice/monaco": {
+   "why": "refused"
+  },
+  "https://www.visitmonaco.com/en/faq": {
+   "why": "unreachable"
+  },
+  "https://transport.mos.ru/mostrans/oplata_proezda/": {
+   "why": "unreachable"
+  },
+  "https://www.iledefrance-mobilites.fr/en/titres-et-tarifs/detail/ticket-metro-train-rer": {
+   "why": "refused"
+  },
+  "https://www.iledefrance-mobilites.fr/en/tarifs-titres-de-transport-en-commun": {
+   "why": "refused"
+  },
+  "https://www.ratp.fr/en/titres-et-tarifs/weekly-navigo-travel-passes": {
+   "why": "refused"
+  },
+  "https://zpcg.me/en/red-voznje?start=Aerodrom&finish=Podgorica&date=": {
+   "why": "forbidden"
+  },
+  "https://www.rigassatiksme.lv/lv/biletes/bilesu-klasts-un-cenas-1/laika-bilete/": {
+   "why": "refused"
+  },
+  "https://www.rigassatiksme.lv/lv/biletes/bilesu-klasts-un-cenas-1/dienas-bilete/": {
+   "why": "refused"
+  },
+  "https://www.rigassatiksme.lv/lv/biletes/bilesu-klasts-un-cenas-1/menesa-bilete/": {
+   "why": "refused"
+  },
+  "https://www.rigassatiksme.lv/lv/biletes/bilesu-klasts-un-cenas-1/bilesu-iegade-22-marsruta-autobusa/": {
+   "why": "refused"
+  },
+  "https://www.atac.roma.it/en/tickets-and-passes/tap-go": {
+   "why": "refused"
+  },
+  "https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html": {
+   "why": "refused"
+  },
+  "https://www.atac.roma.it/en/tickets-and-passes/bit": {
+   "why": "refused"
+  },
+  "https://www.atac.roma.it/en/tickets-and-passes/roma24h": {
+   "why": "refused"
+  },
+  "https://www.atac.roma.it/en/tickets-and-passes/roma48h": {
+   "why": "refused"
+  },
+  "https://www.atac.roma.it/en/tickets-and-passes/roma72h": {
+   "why": "refused"
+  },
+  "https://www.atac.roma.it/en/tickets-and-passes/cis": {
+   "why": "refused"
+  },
+  "https://www.atac.roma.it/en/tickets-and-passes/annual-roma": {
+   "why": "refused"
+  },
+  "https://www.trenitalia.com/en/connections/leonardo-express.html": {
+   "why": "refused"
+  },
+  "https://www.adr.it/web/aeroporti-di-roma-en/pax-cia-bus": {
+   "why": "refused"
+  },
+  "https://www.aass.sm/site/home/trasporti/servizio-autobus/servizio-autobus-a-chiamata-smuvi.html": {
+   "why": "unreachable"
+  },
+  "https://skopjebus.mk/en/price-list/": {
+   "why": "refused"
+  },
+  "https://sofia-airport.eu/en/access/transportation/": {
+   "why": "refused"
+  },
+  "https://www.tallinn.ee/en/pilet/public-transport-tickets-tallinn": {
+   "why": "refused"
+  },
+  "https://www.publictransport.com.mt/fares-and-tickets/": {
+   "why": "refused"
+  },
+  "https://www.wienerlinien.at/24-stunden-wien": {
+   "why": "refused"
+  },
+  "https://www.wienerlinien.at/7-tage-wien": {
+   "why": "refused"
+  },
+  "https://visitvilnius.lt/en/vilnius-airport-to-city-centre": {
+   "why": "refused"
+  },
+  "https://ltglink.lt/en/trip-planning/vilnius-airport": {
+   "why": "refused"
+  },
+  "https://www.wtp.waw.pl/en/ticket-tariff/": {
+   "why": "refused"
+  },
+  "https://www.wtp.waw.pl/en/ticket-tariff/long-term-tickets/": {
+   "why": "refused"
+  },
+  "https://www.zet.hr/cijene-prodaja-i-placanje/cijene-karata-grad-zagreb/400": {
+   "why": "unreachable"
+  },
+  "https://www.zet.hr/cijene-prodaja-i-placanje/cijene-karata-izdvojena-podrucja/56": {
+   "why": "unreachable"
+  }
+ }
 }
