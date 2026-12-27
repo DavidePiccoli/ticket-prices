@@ -46,5 +46,5 @@ jobs:
         if: failure()
         run: |
           title='The price check has stopped'
-          gh issue list --app github-actions --json title --jq '.[].title' | grep -qxF "$title" || gh issue create --title "$title" --assignee "$GITHUB_REPOSITORY_OWNER" \
-            --body "Nobody looked at the official pages today. [Here is what happened]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID). The prices in the app stay as they were."
+          gh issue list --app github-actions --json title --jq '.[].title' | grep -qxF "$title" || gh issue create --title "$title" \
+            --body "Nobody looked at the official pages today. [Here is what happened]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID). The prices in the app stay as they were. For @$GITHUB_REPOSITORY_OWNER"
