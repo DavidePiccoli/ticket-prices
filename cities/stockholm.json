@@ -68,7 +68,7 @@
     {
       "name": "Arlanda",
       "price": [200, "2027-01-07", 205],
-      "note": "Commuter train: a 43 kr ticket plus a 157 kr supplement, which goes up to 162 kr on 7 January 2027.",
+      "note": "Commuter train: a 43 kr ticket plus the airport supplement.",
       "url": "https://sl.se/en/fares-and-tickets/visitor-tickets/travel-to-and-from-arlanda-airport",
       "go": "Arlanda tickets"
     }

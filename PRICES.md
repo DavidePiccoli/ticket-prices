@@ -20,7 +20,7 @@ How often:
 - **The first time** compare every row, also the ones with ✓: the program sees that a price is on the page, but it can’t tell if it’s the price of that ticket.
 - **After that** only do what the last column says: the prices every three months, when an email reminds you, the rest once a year.
 
-**To check: 248 things in 51 cities** (40 prices, 58 durations, 39 transfer rules, 42 airport rules, 40 rules on who can use it, 17 other amounts, 4 rules on free travel, 8 doubts)
+**To check: 247 things in 51 cities** (40 prices, 58 durations, 39 transfer rules, 42 airport rules, 40 rules on who can use it, 16 other amounts, 4 rules on free travel, 8 doubts)
 
 - [Amsterdam](#amsterdam): **5** (1 price, 1 duration, 1 transfer rule, 2 airport rules)
 - [Andorra la Vella](#andorra-la-vella): **6** (4 durations, 1 transfer rule, 1 rule on who can use it)
@@ -63,7 +63,7 @@ How often:
 - [Sarajevo](#sarajevo): **2** (2 durations)
 - [Skopje](#skopje): **1** (1 duration)
 - [Sofia](#sofia): **3** (1 price, 2 rules on who can use it)
-- [Stockholm](#stockholm): **2** (2 other amounts)
+- [Stockholm](#stockholm): **1** (1 other amount)
 - [Tallinn](#tallinn): **2** (1 transfer rule, 1 rule on who can use it)
 - [Tirana](#tirana): **3** (2 prices, 1 transfer rule)
 - [Vaduz](#vaduz): **6** (6 durations)
@@ -318,7 +318,7 @@ Where to buy: In the Rejsebillet app, which has replaced DOT Billetter, or at st
 | **City Pass Small 72 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 220](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
 | **City Pass Small 96 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 280](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
 | **City Pass Small 120 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 340](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
-| **Airport: Kastrup**<br>Metro M2 or train. From 17 January 2027 the single ticket carries a 20 kr surcharge. | [DKK 30, from 17 January 2027 DKK 50](https://m.dk/en/travel-with-the-metro/tickets/) | ✓ Nothing to check |
+| **Airport: Kastrup**<br>Metro M2 or train, with a single ticket. | [DKK 30, from 17 January 2027 DKK 50](https://m.dk/en/travel-with-the-metro/tickets/) | ✓ Nothing to check |
 
 Also in the app: With the Rejsekort app you check in and check out, and the same ride costs 22 kr. [Metro tickets](https://m.dk/en/travel-with-the-metro/tickets/)
 
@@ -844,7 +844,7 @@ Where to buy: Your contactless card is all you need across the whole network. Da
 | **72-hour pass**<br>Unlimited travel. | [SEK 360](https://sl.se/en/fares-and-tickets/visitor-tickets/travelcards) | ✓ Nothing to check |
 | **7-day pass**<br>Unlimited travel. | [SEK 470](https://sl.se/en/fares-and-tickets/visitor-tickets/travelcards) | ✓ Nothing to check |
 | **30-day pass**<br>Unlimited travel. | [SEK 1,060](https://sl.se/en/fares-and-tickets/visitor-tickets/travelcards) | ✓ Nothing to check |
-| **Airport: Arlanda**<br>Commuter train: a 43 kr ticket plus a 157 kr supplement, which goes up to 162 kr on 7 January 2027. | [SEK 200, from 7 January 2027 SEK 205](https://sl.se/en/fares-and-tickets/visitor-tickets/travel-to-and-from-arlanda-airport) | **Check the 43 kr.** The program can’t find “43 kr” on the official page.<br>**Check the 162 kr.** The program hasn’t looked for this yet. |
+| **Airport: Arlanda**<br>Commuter train: a 43 kr ticket plus the airport supplement. | [SEK 200, from 7 January 2027 SEK 205](https://sl.se/en/fares-and-tickets/visitor-tickets/travel-to-and-from-arlanda-airport) | **Check the 43 kr.** The program can’t find “43 kr” on the official page. |
 
 ## Tallinn
 
