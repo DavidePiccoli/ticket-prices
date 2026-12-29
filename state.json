@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "prices": {
   "amsterdam/tap.price": {
    "labels": []
@@ -447,27 +447,37 @@
    "labels": [
     "#-#) # hours: DKK ",
     "Children: DKK "
-   ]
+   ],
+   "since": "2026-12-29",
+   "was": "100"
   },
   "copenhagen/c2": {
    "labels": [
     "#-#) # hours: DKK # # hours: DKK "
-   ]
+   ],
+   "since": "2026-12-29",
+   "was": "160"
   },
   "copenhagen/c3": {
    "labels": [
     "#-#) # hours: DKK # # hours: DKK # # hours: DKK "
-   ]
+   ],
+   "since": "2026-12-29",
+   "was": "220"
   },
   "copenhagen/c4": {
    "labels": [
     "#-#) # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK "
-   ]
+   ],
+   "since": "2026-12-29",
+   "was": "280"
   },
   "copenhagen/c5": {
    "labels": [
     "#-#) # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK "
-   ]
+   ],
+   "since": "2026-12-29",
+   "was": "340"
   },
   "copenhagen/air.Kastrup": {
    "labels": [
@@ -631,8 +641,7 @@
   "lisbon/me": {
    "labels": [
     "metropolitano: ",
-    "Por apenas ",
-    "... até "
+    "Por apenas "
    ]
   },
   "lisbon/air.Humberto Delgado": {
@@ -1708,7 +1717,8 @@
   "vienna/h24": {
    "labels": [
     "Stunden lang in der Kernzone Wien gültig. EUR ab "
-   ]
+   ],
+   "unread": "2026-12-29"
   },
   "vienna/g7": {
    "labels": [
@@ -1718,7 +1728,8 @@
   "vienna/g31": {
    "labels": [
     "gewähltem Datum # Tage lang in der Kernzone Wien gültig. EUR ab "
-   ]
+   ],
+   "unread": "2026-12-29"
   },
   "vienna/air.Schwechat, train": {
    "labels": [
@@ -1774,7 +1785,8 @@
     "Station costs €"
    ],
    "since": "2026-12-28",
-   "was": "0.9"
+   "was": "0.9",
+   "sure": 1
   },
   "warsaw/m75": {
    "labels": [
@@ -2338,28 +2350,32 @@
     "(zones #-#) ",
     "#-#) # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # ",
     "# # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # "
-   ]
+   ],
+   "since": "2026-12-29"
   },
   "copenhagen/c2/48 hours": {
    "url": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass",
    "labels": [
     "#-#) # hours: DKK # ",
     "#-#) # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # "
-   ]
+   ],
+   "since": "2026-12-29"
   },
   "copenhagen/c3/72 hours": {
    "url": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass",
    "labels": [
     "#-#) # hours: DKK # # hours: DKK # ",
     "#-#) # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # "
-   ]
+   ],
+   "since": "2026-12-29"
   },
   "copenhagen/c4/96 hours": {
    "url": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass",
    "labels": [
     "#-#) # hours: DKK # # hours: DKK # # hours: DKK # ",
     "#-#) # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # "
-   ]
+   ],
+   "since": "2026-12-29"
   },
   "copenhagen/c5/120 hours": {
    "url": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass",
@@ -2368,7 +2384,8 @@
     "#-#) # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # ",
     "#-#) # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # ",
     "for #, #, # or "
-   ]
+   ],
+   "since": "2026-12-29"
   },
   "copenhagen/one.ride/transfers": {
    "why": "absent"
@@ -2575,7 +2592,8 @@
     "Cena #:# #:# #:# # km ",
     "EUR #:# #:# #:# # km "
    ],
-   "since": "2026-12-28"
+   "since": "2026-12-28",
+   "sure": 1
   },
   "ljubljana/one.ride/90 minutes": {
    "url": "https://www.lpp.si/en/public-transport/price-list/ → PRICE LIST OF TICKETS",
@@ -3221,7 +3239,10 @@
    ]
   },
   "rome/one.ride/transfers": {
-   "why": "absent"
+   "url": "https://www.atac.roma.it/en/tickets-and-passes/tap-go",
+   "labels": [
+    "To avoid potential penalty fares, remember to \"tap\" your card each time you change means of transport"
+   ]
   },
   "rotterdam/tap.price/€1.16": {
    "url": "https://www.ret.nl/en/home/travel-products/fares.html",
@@ -3847,9 +3868,6 @@
   "https://www.rigassatiksme.lv/lv/biletes/bilesu-klasts-un-cenas-1/bilesu-iegade-22-marsruta-autobusa/": {
    "why": "refused"
   },
-  "https://www.atac.roma.it/en/tickets-and-passes/tap-go": {
-   "why": "refused"
-  },
   "https://www.atac.roma.it/en/tickets-and-passes/bit": {
    "why": "refused"
   },
@@ -3868,6 +3886,9 @@
   "https://www.atac.roma.it/en/tickets-and-passes/monthly-roma": {
    "why": "refused"
   },
+  "https://www.atac.roma.it/en/tickets-and-passes/annual-roma": {
+   "why": "refused"
+  },
   "https://www.adr.it/web/aeroporti-di-roma-en/pax-cia-bus": {
    "why": "refused"
   },
@@ -3881,6 +3902,9 @@
    "why": "refused"
   },
   "https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027": {
+   "why": "refused"
+  },
+  "https://www.wienerlinien.at/24-stunden-wien": {
    "why": "refused"
   },
   "https://visitvilnius.lt/en/articles/vilnius-airport-to-city-centre": {
