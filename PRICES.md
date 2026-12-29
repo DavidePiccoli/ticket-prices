@@ -1,6 +1,6 @@
 # Prices and rules
 
-**Last automatic check: 28 December 2026.** There’s one every day, sometimes a few hours late. If this date is more than two days old, it has stopped: open [Check prices](https://github.com/DavidePiccoli/ticket-prices/actions/workflows/watch.yml) and tap **Run workflow**.
+**Last automatic check: 29 December 2026.** There’s one every day, sometimes a few hours late. If this date is more than two days old, it has stopped: open [Check prices](https://github.com/DavidePiccoli/ticket-prices/actions/workflows/watch.yml) and tap **Run workflow**.
 
 Every day a program opens the official pages and looks for what the app says: the prices, how long the tickets last, the transfers. It can’t check everything, so the last column of each table says what’s left for you:
 
@@ -20,7 +20,7 @@ How often:
 - **The first time** compare every row, also the ones with ✓: the program sees that a price is on the page, but it can’t tell if it’s the price of that ticket.
 - **After that** only do what the last column says: the prices every three months, when an email reminds you, the rest once a year.
 
-**To check: 229 things in 51 cities** (38 prices, 47 durations, 36 transfer rules, 42 airport rules, 40 rules on who can use it, 14 other amounts, 4 rules on free travel, 8 doubts), **2 to check now**
+**To check: 239 things in 51 cities** (43 prices, 52 durations, 36 transfer rules, 42 airport rules, 40 rules on who can use it, 14 other amounts, 4 rules on free travel, 8 doubts), **12 to check now**
 
 - [Amsterdam](#amsterdam): **5** (1 price, 1 duration, 1 transfer rule, 2 airport rules)
 - [Andorra la Vella](#andorra-la-vella): **3** (1 duration, 1 transfer rule, 1 rule on who can use it)
@@ -33,7 +33,7 @@ How often:
 - [Brussels](#brussels): **3** (2 rules on who can use it, 1 doubt)
 - [Bucharest](#bucharest): **2** (1 price, 1 transfer rule)
 - [Budapest](#budapest): **7** (3 transfer rules, 2 airport rules, 2 rules on who can use it)
-- [Copenhagen](#copenhagen): **7** (1 transfer rule, 6 airport rules)
+- [Copenhagen](#copenhagen): **17** (5 prices, 5 durations, 1 transfer rule, 6 airport rules), **10 to check now**
 - [Dublin](#dublin): **4** (3 airport rules, 1 doubt)
 - [Helsinki](#helsinki): **15** (7 prices, 5 durations, 2 transfer rules, 1 airport rule)
 - [Kyiv](#kyiv): **7** (4 prices, 1 duration, 1 transfer rule, 1 rule on free travel)
@@ -313,11 +313,11 @@ Where to buy: In the Rejsebillet app, which has replaced DOT Billetter, or at st
 | **One ride:** two zones, enough for the centre, transfers included. | [open the page](https://m.dk/en/travel-with-the-metro/tickets/) | **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page. |
 | **Single ticket, 2 zones**<br>Metro, trains, buses and boats. | [DKK 24](https://m.dk/en/travel-with-the-metro/tickets/) | ✓ Nothing to check |
 | **Single ticket, 3 zones**<br>Needed for the airport. | [DKK 30](https://m.dk/en/travel-with-the-metro/tickets/) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
-| **City Pass Small 24 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 100](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
-| **City Pass Small 48 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 160](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
-| **City Pass Small 72 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 220](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
-| **City Pass Small 96 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 280](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
-| **City Pass Small 120 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 340](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
+| **City Pass Small 24 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 100](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check now: the price and that it lasts 24 hours.** This was on the official page, but it’s been missing since 29 December 2026. It may have changed.<br>**Check if the airport is included.** The program can’t understand what the page says about the airport. |
+| **City Pass Small 48 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 160](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check now: the price and that it lasts 48 hours.** This was on the official page, but it’s been missing since 29 December 2026. It may have changed.<br>**Check if the airport is included.** The program can’t understand what the page says about the airport. |
+| **City Pass Small 72 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 220](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check now: the price and that it lasts 72 hours.** This was on the official page, but it’s been missing since 29 December 2026. It may have changed.<br>**Check if the airport is included.** The program can’t understand what the page says about the airport. |
+| **City Pass Small 96 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 280](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check now: the price and that it lasts 96 hours.** This was on the official page, but it’s been missing since 29 December 2026. It may have changed.<br>**Check if the airport is included.** The program can’t understand what the page says about the airport. |
+| **City Pass Small 120 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 340](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check now: the price and that it lasts 120 hours.** This was on the official page, but it’s been missing since 29 December 2026. It may have changed.<br>**Check if the airport is included.** The program can’t understand what the page says about the airport. |
 | **Airport: Kastrup**<br>Metro M2 or train, with a single ticket. | [DKK 30, from 17 January 2027 DKK 50](https://m.dk/en/travel-with-the-metro/tickets/) | ✓ Nothing to check |
 
 Also in the app: With the Rejsekort app you check in and check out, and the same ride costs 22 kr. [Metro tickets](https://m.dk/en/travel-with-the-metro/tickets/)
@@ -729,8 +729,8 @@ Where to buy: With a contactless card there's nothing to buy. Other tickets are 
 
 | Ticket and rule | Price | What you need to check, and why |
 |:--|:--|:--|
-| **One ride:** up to 100 minutes, transfers included. | [open the page](https://www.atac.roma.it/en/tickets-and-passes/bit) | **Check if transfers are included.** The official page doesn’t let programs in. |
-| **Contactless card**<br>Tap your card or phone on the reader, every time you change too. One card per person, and always the same one: a card and a phone count as two. | [€1.50](https://www.atac.roma.it/en/tickets-and-passes/tap-go) | **Check if transfers are included.** The official page doesn’t let programs in.<br>**Check “One card per person, and always the same one: a card and a phone count as two”.** The program can’t understand this: every website writes it in its own way. |
+| **One ride:** up to 100 minutes, transfers included. | [open the page](https://www.atac.roma.it/en/tickets-and-passes/tap-go) | **Check if transfers are included.** The official page may be out of date, so the program can’t be sure. |
+| **Contactless card**<br>Tap your card or phone on the reader, every time you change too. One card per person, and always the same one: a card and a phone count as two. | [€1.50](https://www.atac.roma.it/en/tickets-and-passes/tap-go) | **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page.<br>**Check “One card per person, and always the same one: a card and a phone count as two”.** The program can’t understand this: every website writes it in its own way. |
 | **Contactless card, daily cap** | [€8.50](https://www.atac.roma.it/en/tickets-and-passes/tap-go) | ✓ Nothing to check |
 | **BIT**<br>100 minutes from first validation. Unlimited buses and trams, metro once only. | [€1.50](https://www.atac.roma.it/en/tickets-and-passes/bit) | ✓ Nothing to check |
 | **Roma 24h**<br>Unlimited travel for 24 hours from first validation. | [€8.50](https://www.atac.roma.it/en/tickets-and-passes/roma24h) | ✓ Nothing to check |
