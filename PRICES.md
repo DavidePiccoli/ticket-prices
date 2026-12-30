@@ -1,6 +1,6 @@
 # Prices and rules
 
-**Last automatic check: 29 December 2026.** There’s one every day, sometimes a few hours late. If this date is more than two days old, it has stopped: open [Check prices](https://github.com/DavidePiccoli/ticket-prices/actions/workflows/watch.yml) and tap **Run workflow**.
+**Last automatic check: 30 December 2026.** There’s one every day, sometimes a few hours late. If this date is more than two days old, it has stopped: open [Check prices](https://github.com/DavidePiccoli/ticket-prices/actions/workflows/watch.yml) and tap **Run workflow**.
 
 Every day a program opens the official pages and looks for what the app says: the prices, how long the tickets last, the transfers. It can’t check everything, so the last column of each table says what’s left for you:
 
@@ -534,7 +534,7 @@ Where to buy: On board, your contactless card is all you need. The Monapass app 
 | **Ticket on board**<br>In cash, from the driver. | [€2](https://www.cam.mc/en/commuting) | ✓ Nothing to check |
 | **24-hour pass**<br>Only in the Monapass app. | [€5.50](https://www.cam.mc/en/commuting) | ✓ Nothing to check |
 | **Airport: Nice, bus 80**<br>Direct from the airport, online or by card on board. From the driver, the ticket costs €21.80. | [€21.40](https://zou.maregionsud.fr/en/timetable-sheets/express) | ✓ Nothing to check |
-| **Airport: Nice, train**<br>Regional train, half an hour. Nice Saint-Augustin station is a 10-minute walk from Terminal 1. | [about €7](https://www.sncf-connect.com/en-en/train/route/nice/monaco) | **Check the price.** The official page doesn’t let programs in. The program only checks that [another page](https://www.visitmonaco.com/en/faq) still says “€6.90”, and that page may be out of date. |
+| **Airport: Nice, train**<br>Regional train, half an hour. Nice Saint-Augustin station is a 10-minute walk from Terminal 1. | [about €7](https://www.sncf-connect.com/en-en/train/route/nice/monaco) | **Check the price.** The program only checks that [another page](https://www.visitmonaco.com/en/faq) still says “€6.90”, and that page may be out of date. |
 
 ## Moscow
 
@@ -730,13 +730,13 @@ Where to buy: With a contactless card there's nothing to buy. Other tickets are 
 | Ticket and rule | Price | What you need to check, and why |
 |:--|:--|:--|
 | **One ride:** up to 100 minutes, transfers included. | [open the page](https://www.atac.roma.it/en/tickets-and-passes/tap-go) | **Check if transfers are included.** The official page may be out of date, so the program can’t be sure. |
-| **Contactless card**<br>Tap your card or phone on the reader, every time you change too. One card per person, and always the same one: a card and a phone count as two. | [€1.50](https://www.atac.roma.it/en/tickets-and-passes/tap-go) | **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page.<br>**Check “One card per person, and always the same one: a card and a phone count as two”.** The program can’t understand this: every website writes it in its own way. |
+| **Contactless card**<br>Tap your card or phone on the reader, every time you change too. One card per person, and always the same one: a card and a phone count as two. | [€1.50](https://www.atac.roma.it/en/tickets-and-passes/tap-go) | **Check if transfers are included.** The official page doesn’t open for the program.<br>**Check “One card per person, and always the same one: a card and a phone count as two”.** The program can’t understand this: every website writes it in its own way. |
 | **Contactless card, daily cap** | [€8.50](https://www.atac.roma.it/en/tickets-and-passes/tap-go) | ✓ Nothing to check |
 | **BIT**<br>100 minutes from first validation. Unlimited buses and trams, metro once only. | [€1.50](https://www.atac.roma.it/en/tickets-and-passes/bit) | ✓ Nothing to check |
 | **Roma 24h**<br>Unlimited travel for 24 hours from first validation. | [€8.50](https://www.atac.roma.it/en/tickets-and-passes/roma24h) | ✓ Nothing to check |
 | **Roma 48h**<br>Unlimited travel for 48 hours from first validation. | [€15](https://www.atac.roma.it/en/tickets-and-passes/roma48h) | ✓ Nothing to check |
 | **Roma 72h**<br>Unlimited travel for 72 hours from first validation. | [€22](https://www.atac.roma.it/en/tickets-and-passes/roma72h) | ✓ Nothing to check |
-| **CIS weekly pass**<br>7 days, until midnight on the seventh. Sold at ticket offices, ticket machines and authorised shops. | [€29](https://www.atac.roma.it/en/tickets-and-passes/cis) | **Check the 7 days.** The official page doesn’t let programs in. |
+| **CIS weekly pass**<br>7 days, until midnight on the seventh. Sold at ticket offices, ticket machines and authorised shops. | [€29](https://www.atac.roma.it/en/tickets-and-passes/cis) | **Check the 7 days.** The official page doesn’t open for the program. |
 | **Personal monthly pass**<br>Valid for one calendar month, not 30 days. In the app you need to register. | [€35](https://www.atac.roma.it/en/tickets-and-passes/monthly-roma) | **Check “In the app you need to register”.** The program can’t understand this: every website writes it in its own way. |
 | **Personal annual pass**<br>365 days from activation. In the app you need to register. | [€250](https://www.atac.roma.it/en/tickets-and-passes/annual-roma) | **Check “In the app you need to register”.** The program can’t understand this: every website writes it in its own way. |
 | **Airport: Fiumicino**<br>Leonardo Express to Termini in 32 minutes. ATAC tickets aren't valid: it has its own ticket. | [€14](https://www.trenitalia.com/en/connections/leonardo-express.html) | ✓ Nothing to check |
@@ -921,9 +921,9 @@ Where to buy: Tickets in the WienMobil app cost less than paper ones. There are 
 |:--|:--|:--|
 | **One ride:** up to 80 minutes in one direction, transfers included. | [open the page](https://www.wien.info/en/travel-info/transport/tickets-361360) | ✓ Nothing to check |
 | **Single ticket**<br>App price. From 2027 the paper version costs €3.30. | [€3, from 1 January 2027 €3.10](https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027) | **Check the price.** The program looks for “€ 3.30” on [another page](https://www.wien.info/en/travel-info/transport/tickets-361360) and can’t find it.<br>**Check the €3.30.** The official page may be out of date, so the program can’t be sure. |
-| **24-hour pass**<br>App price. From 2027 the paper version costs €10.60. | [€9.70, from 1 January 2027 €10.10](https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027) | **Check that it lasts 24 hours.** The official page may be out of date, so the program can’t be sure.<br>**Check the €10.60.** The official page doesn’t let programs in. |
-| **7-day pass**<br>App price. From 2027 the paper version costs €30. | [€25.20, from 1 January 2027 €26.10](https://www.wienerlinien.at/7-tage-wien) | **Check the €30.** The program can’t find “€30” on the official page. |
-| **31-day pass**<br>App price. From 2027 the paper version costs €77.60. | [€65.20, from 1 January 2027 €67.50](https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027) | **Check that it lasts 31 days.** The official page may be out of date, so the program can’t be sure.<br>**Check the €77.60.** The official page doesn’t let programs in. |
+| **24-hour pass**<br>App price. From 2027 the paper version costs €10.60. | [€9.70, from 1 January 2027 €10.10](https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027) | **Check that it lasts 24 hours.** The official page may be out of date, so the program can’t be sure.<br>**Check the €10.60.** The program can’t find “€10.60” on the official page. |
+| **7-day pass**<br>App price. From 2027 the paper version costs €30. | [€25.20, from 1 January 2027 €26.10](https://www.wienerlinien.at/7-tage-wien) | **Check the €30.** The official page doesn’t let programs in. |
+| **31-day pass**<br>App price. From 2027 the paper version costs €77.60. | [€65.20, from 1 January 2027 €67.50](https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027) | **Check that it lasts 31 days.** The official page may be out of date, so the program can’t be sure.<br>**Check the €77.60.** The program can’t find “€77.60” on the official page. |
 | **Airport: Schwechat, train**<br>If you already have a Vienna pass, you pay only €2.30, or €2.40 from 2027. Until October 2027 the S7 only runs as far as St. Marx: change there. | [about €5.50, from 1 January 2027 €5.70](https://www.wien.info/en/travel-info/arrival-departure/airport-to-center/express-train-s7-345644) | **Check the €2.40.** The program can’t find “€2.40” on the official page. |
 | **Airport: Schwechat, CAT**<br>The express train is replaced by a bus until October 2027. A return ticket costs €24.90. | [€14.90](https://www.cityairporttrain.com/en/info-service/vienna-airport-transfer/) | ✓ Nothing to check |
 
