@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "prices": {
   "amsterdam/tap.price": {
    "labels": []
@@ -60,20 +60,24 @@
   "andorra-la-vella/z1": {
    "labels": [
     "zones. Tarifes des de l'# de setembre Zona # Zona # Tarifa senzilla: "
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "andorra-la-vella/z2": {
    "labels": [
     "il?lim. Tarifes des de l'# de setembre Zona # Zona # Tarifa senzilla: "
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "andorra-la-vella/z3": {
    "labels": [
     "# Tarifes des de l'# de setembre Zona # Zona # Tarifa senzilla: "
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "andorra-la-vella/m": {
-   "labels": []
+   "labels": [],
+   "unread": "2026-12-30"
   },
   "athens/tap.price": {
    "labels": [
@@ -95,7 +99,7 @@
   "athens/h24": {
    "labels": [
     "DAILY TICKET Full price: ",
-    "&bull;#-hour €",
+    "•#-hour €",
     "amounting to "
    ]
   },
@@ -216,17 +220,20 @@
    "labels": [
     "#-# # Min. #.# #.# ",
     "#-# # Min. #.# #.# #.# #.# # # Min. #.# #.# #.# #.# # # Min. "
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "bern/g": {
    "labels": [
     "Min. #.# #.# "
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "bern/m": {
    "labels": [
     "Monatsabo Bern Zone #. Klasse #. Klasse #. Klasse #-# "
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "bratislava/tap.price": {
    "labels": [
@@ -449,35 +456,40 @@
     "Children: DKK "
    ],
    "since": "2026-12-29",
-   "was": "100"
+   "was": "100",
+   "sure": 1
   },
   "copenhagen/c2": {
    "labels": [
     "#-#) # hours: DKK # # hours: DKK "
    ],
    "since": "2026-12-29",
-   "was": "160"
+   "was": "160",
+   "sure": 1
   },
   "copenhagen/c3": {
    "labels": [
     "#-#) # hours: DKK # # hours: DKK # # hours: DKK "
    ],
    "since": "2026-12-29",
-   "was": "220"
+   "was": "220",
+   "sure": 1
   },
   "copenhagen/c4": {
    "labels": [
     "#-#) # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK "
    ],
    "since": "2026-12-29",
-   "was": "280"
+   "was": "280",
+   "sure": 1
   },
   "copenhagen/c5": {
    "labels": [
     "#-#) # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK "
    ],
    "since": "2026-12-29",
-   "was": "340"
+   "was": "340",
+   "sure": 1
   },
   "copenhagen/air.Kastrup": {
    "labels": [
@@ -1246,12 +1258,12 @@
   },
   "pristina/s": {
    "labels": [
-    "drejtim kushton "
+    "digital ticket costs €"
    ]
   },
   "pristina/g": {
    "labels": [
-    "ditore digjitale kushton "
+    "digital day ticket costs €"
    ]
   },
   "pristina/w": {
@@ -1475,7 +1487,8 @@
    "labels": [
     "електронски ",
     "#,# сите линии "
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "skopje/c": {
    "labels": [
@@ -1485,18 +1498,21 @@
     "сите линии #,# #,# ",
     "еден правец ",
     "деца два правци "
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "skopje/g": {
    "labels": [
     "дневен билет сите линии "
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "skopje/m": {
    "labels": [
     "#(еден) Месечен билет градски линии ",
     "#(еден) Месечен билет градски линии #.#,# "
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "skopje/air.Airport bus": {
    "labels": [
@@ -1673,43 +1689,50 @@
    "labels": [
     "fare of €",
     "(Winter) €"
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "valletta/c12": {
    "labels": [
     "Travel Cards €",
     "card costs €"
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "valletta/f4": {
    "labels": [
     "Started From €",
     "Offers €"
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "valletta/e7": {
    "labels": [
     "and costs €"
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "valletta/f7": {
    "labels": [
     "Days # days Unlimited Travel – Non-shareable Available through: Sales Offices Ticket Machines Retail Outlets tallinja app Get Started €",
     "Services €"
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "valletta/air.Bus X4": {
    "labels": [
     "fare of €",
     "(Winter) €"
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "valletta/air.TD direct routes": {
    "labels": [
     "Routes (N) €",
     "Services (S) €",
     "Routes (TD) €"
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "vienna/s": {
    "why": "absent"
@@ -1786,7 +1809,8 @@
    ],
    "since": "2026-12-28",
    "was": "0.9",
-   "sure": 1
+   "sure": 1,
+   "unread": "2026-12-30"
   },
   "warsaw/m75": {
    "labels": [
@@ -1938,13 +1962,15 @@
    "url": "https://bus.ad/tarifes/",
    "labels": [
     "bitllet: Zona # – # minuts de validesa Zona # – "
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "andorra-la-vella/z3/90 minutes": {
    "url": "https://bus.ad/tarifes/",
    "labels": [
     "validesa Zona # – # minuts de validesa Zona # – "
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "andorra-la-vella/m/30 days": {
    "why": "absent"
@@ -1953,7 +1979,8 @@
    "url": "https://bus.ad/tarifes/",
    "labels": [
     "bitllet: Zona # – "
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "andorra-la-vella/one.ride/transfers": {
    "why": "absent"
@@ -1965,7 +1992,7 @@
     "term is ",
     "means for ",
     "line, for ",
-    "): &bull; "
+    "Tickets ): • "
    ]
   },
   "athens/h24/24 hours": {
@@ -1974,7 +2001,7 @@
     "Piraeus Port ",
     "line. Valid for ",
     "for # X ",
-    "€#.# &bull;",
+    "#-minute €#.# •",
     "days (# x ",
     "BUS LINES "
    ]
@@ -1982,14 +2009,14 @@
   "athens/g5/5 days": {
    "url": "https://www.oasa.gr/en/tickets/prices-of-products/",
    "labels": [
-    "Airport and metro line # for the route part Koropi &ndash; Airport. ",
+    "Airport and metro line # for the route part Koropi – Airport. ",
     "& X# The "
    ]
   },
   "athens/t3/3 days": {
    "url": "https://www.oasa.gr/en/tickets/prices-of-products/",
    "labels": [
-    "line, and metro line # for the route part Koropi &ndash; Airport. ",
+    "line, and metro line # for the route part Koropi – Airport. ",
     "Airport The ",
     "bus lines. "
    ]
@@ -2106,7 +2133,8 @@
    "url": "https://www.mylibero.ch/de/tickets/einzelbillette",
    "labels": [
     "Min. #.# #.# #.# #.# #-# "
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "bern/one.ride/transfers": {
    "why": "absent"
@@ -2351,7 +2379,8 @@
     "#-#) # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # ",
     "# # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # "
    ],
-   "since": "2026-12-29"
+   "since": "2026-12-29",
+   "sure": 1
   },
   "copenhagen/c2/48 hours": {
    "url": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass",
@@ -2359,7 +2388,8 @@
     "#-#) # hours: DKK # ",
     "#-#) # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # "
    ],
-   "since": "2026-12-29"
+   "since": "2026-12-29",
+   "sure": 1
   },
   "copenhagen/c3/72 hours": {
    "url": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass",
@@ -2367,7 +2397,8 @@
     "#-#) # hours: DKK # # hours: DKK # ",
     "#-#) # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # "
    ],
-   "since": "2026-12-29"
+   "since": "2026-12-29",
+   "sure": 1
   },
   "copenhagen/c4/96 hours": {
    "url": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass",
@@ -2375,7 +2406,8 @@
     "#-#) # hours: DKK # # hours: DKK # # hours: DKK # ",
     "#-#) # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # "
    ],
-   "since": "2026-12-29"
+   "since": "2026-12-29",
+   "sure": 1
   },
   "copenhagen/c5/120 hours": {
    "url": "https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass",
@@ -2385,7 +2417,8 @@
     "#-#) # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # # hours: DKK # ",
     "for #, #, # or "
    ],
-   "since": "2026-12-29"
+   "since": "2026-12-29",
+   "sure": 1
   },
   "copenhagen/one.ride/transfers": {
    "why": "absent"
@@ -3110,7 +3143,7 @@
   "pristina/s/€0.80": {
    "url": "https://trafikurban-pr.com/2022/cmimet/",
    "labels": [
-    "Prishtinës, kushton "
+    "Pristina, costs €"
    ]
   },
   "pristina/g/1 day": {
@@ -3119,7 +3152,7 @@
   "pristina/g/€1.20": {
    "url": "https://trafikurban-pr.com/2022/cmimet/",
    "labels": [
-    "ditore fizike kushton "
+    "physical day ticket costs €"
    ]
   },
   "pristina/w/1 week": {
@@ -3242,7 +3275,8 @@
    "url": "https://www.atac.roma.it/en/tickets-and-passes/tap-go",
    "labels": [
     "To avoid potential penalty fares, remember to \"tap\" your card each time you change means of transport"
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "rotterdam/tap.price/€1.16": {
    "url": "https://www.ret.nl/en/home/travel-products/fares.html",
@@ -3293,7 +3327,8 @@
     "#.#,# #(еден) Месечен билет сите линии ",
     "#(еден) Месечен билет сите линии #.#,# ",
     "Колективни #(еден) Месечен билет сите линии "
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "sofia/s60/60 minutes": {
    "url": "https://www.metropolitan.bg/en/information-for-citizens/trip-cards-sofia-metro",
@@ -3455,13 +3490,15 @@
     "Routes (N) €",
     "Services (S) €",
     "Routes (TD) €"
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "valletta/c12/6 months": {
    "url": "https://www.publictransport.com.mt/fares-and-tickets/",
    "labels": [
     "expires within "
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "valletta/f4/4 days": {
    "url": "https://www.publictransport.com.mt/fares-and-tickets/",
@@ -3471,7 +3508,8 @@
     "Flex # Days ",
     "Offers €#.# ",
     "Options "
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "valletta/e7/7 days": {
    "url": "https://www.publictransport.com.mt/fares-and-tickets/",
@@ -3488,7 +3526,8 @@
     "card offers ",
     "Services €#.# ",
     "#-Days Offer "
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "valletta/f7/7 days": {
    "url": "https://www.publictransport.com.mt/fares-and-tickets/",
@@ -3505,40 +3544,42 @@
     "card offers ",
     "Services €#.# ",
     "#-Days Offer "
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "valletta/air.TD direct routes/€3.50": {
    "url": "https://www.publictransport.com.mt/fares-and-tickets/",
    "labels": [
     "Route TD# €"
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "valletta/one.ride/2 hours": {
    "url": "https://www.publictransport.com.mt/fares-and-tickets/",
    "labels": [
     "Services is valid for ",
     "within a "
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "valletta/one.ride/transfers": {
    "url": "https://www.publictransport.com.mt/fares-and-tickets/",
    "labels": [
     "s The # Single Day Journeys card costs €# and offers # journeys with free transfers within a #-hour period on all Day Routes making it perfect for multiple short trips in a day"
-   ]
+   ],
+   "unread": "2026-12-30"
   },
   "vienna/s/€3.30": {
    "url": "https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027",
    "labels": [
     "digitally and €"
-   ],
-   "unread": "2026-12-28"
+   ]
   },
   "vienna/h24/24 hours": {
    "url": "https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027",
    "labels": [
     "Travel cards "
-   ],
-   "unread": "2026-12-28"
+   ]
   },
   "vienna/h24/€10.60": {
    "why": "absent"
@@ -3557,8 +3598,7 @@
    "url": "https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027",
    "labels": [
     "Days VIENNA "
-   ],
-   "unread": "2026-12-28"
+   ]
   },
   "vienna/g31/€77.60": {
    "why": "absent"
@@ -3790,6 +3830,9 @@
   }
  },
  "pages": {
+  "https://bus.ad/tarifes/": {
+   "why": "unreachable"
+  },
   "https://beg.aero/eng/transports/public/public-transportation-line-72": {
    "why": "refused"
   },
@@ -3798,6 +3841,15 @@
   },
   "https://www.bahn.de/angebot/regio/deutschland-ticket": {
    "why": "refused"
+  },
+  "https://www.mylibero.ch/de/tickets/einzelbillette": {
+   "why": "unreachable"
+  },
+  "https://www.mylibero.ch/de/tickets/tageskarte-bern": {
+   "why": "unreachable"
+  },
+  "https://www.mylibero.ch/de/libero-abo/bern": {
+   "why": "unreachable"
   },
   "https://dpb.sk/sk/sprava/dpb-spustil-novinku-tapni-sa-inovovany-system-na-nakup-cestovnych-listkov-priamo-vo-vozidle": {
    "why": "refused"
@@ -3838,9 +3890,6 @@
   "https://www.lametropolemobilite.fr/achat-tarifs/": {
    "why": "refused"
   },
-  "https://www.sncf-connect.com/en-en/train/route/nice/monaco": {
-   "why": "refused"
-  },
   "https://transport.mos.ru/mostrans/oplata_proezda/": {
    "why": "unreachable"
   },
@@ -3868,26 +3917,29 @@
   "https://www.rigassatiksme.lv/lv/biletes/bilesu-klasts-un-cenas-1/bilesu-iegade-22-marsruta-autobusa/": {
    "why": "refused"
   },
+  "https://www.atac.roma.it/en/tickets-and-passes/tap-go": {
+   "why": "unreachable"
+  },
   "https://www.atac.roma.it/en/tickets-and-passes/bit": {
-   "why": "refused"
+   "why": "unreachable"
   },
   "https://www.atac.roma.it/en/tickets-and-passes/roma24h": {
-   "why": "refused"
+   "why": "unreachable"
   },
   "https://www.atac.roma.it/en/tickets-and-passes/roma48h": {
-   "why": "refused"
+   "why": "unreachable"
   },
   "https://www.atac.roma.it/en/tickets-and-passes/roma72h": {
-   "why": "refused"
+   "why": "unreachable"
   },
   "https://www.atac.roma.it/en/tickets-and-passes/cis": {
-   "why": "refused"
+   "why": "unreachable"
   },
   "https://www.atac.roma.it/en/tickets-and-passes/monthly-roma": {
-   "why": "refused"
+   "why": "unreachable"
   },
   "https://www.atac.roma.it/en/tickets-and-passes/annual-roma": {
-   "why": "refused"
+   "why": "unreachable"
   },
   "https://www.adr.it/web/aeroporti-di-roma-en/pax-cia-bus": {
    "why": "refused"
@@ -3895,19 +3947,28 @@
   "https://www.aass.sm/site/home/trasporti/servizio-autobus/servizio-autobus-a-chiamata-smuvi.html": {
    "why": "unreachable"
   },
+  "https://skopjebus.mk/en/price-list/": {
+   "why": "refused"
+  },
   "https://sofia-airport.eu/en/access/transportation/": {
    "why": "refused"
   },
   "https://www.tallinn.ee/en/pilet/public-transport-tickets-tallinn": {
    "why": "refused"
   },
-  "https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027": {
+  "https://www.publictransport.com.mt/fares-and-tickets/": {
    "why": "refused"
   },
   "https://www.wienerlinien.at/24-stunden-wien": {
    "why": "refused"
   },
+  "https://www.wienerlinien.at/7-tage-wien": {
+   "why": "refused"
+  },
   "https://visitvilnius.lt/en/articles/vilnius-airport-to-city-centre": {
+   "why": "refused"
+  },
+  "https://ltglink.lt/en/trip-planning/vilnius-airport": {
    "why": "refused"
   },
   "https://www.wtp.waw.pl/en/ticket-tariff/": {
