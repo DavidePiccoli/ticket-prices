@@ -1,6 +1,6 @@
 # Prices and rules
 
-**Last automatic check: 30 December 2026.** There’s one every day, sometimes a few hours late. If this date is more than two days old, it has stopped: open [Check prices](https://github.com/DavidePiccoli/ticket-prices/actions/workflows/watch.yml) and tap **Run workflow**.
+**Last automatic check: 31 December 2026.** There’s one every day, sometimes a few hours late. If this date is more than two days old, it has stopped: open [Check prices](https://github.com/DavidePiccoli/ticket-prices/actions/workflows/watch.yml) and tap **Run workflow**.
 
 Every day a program opens the official pages and looks for what the app says: the prices, how long the tickets last, the transfers. It can’t check everything, so the last column of each table says what’s left for you:
 
@@ -20,7 +20,7 @@ How often:
 - **The first time** compare every row, also the ones with ✓: the program sees that a price is on the page, but it can’t tell if it’s the price of that ticket.
 - **After that** only do what the last column says: the prices every three months, when an email reminds you, the rest once a year.
 
-**To check: 239 things in 51 cities** (43 prices, 52 durations, 36 transfer rules, 42 airport rules, 40 rules on who can use it, 14 other amounts, 4 rules on free travel, 8 doubts), **12 to check now**
+**To check: 230 things in 51 cities** (38 prices, 47 durations, 36 transfer rules, 42 airport rules, 40 rules on who can use it, 15 other amounts, 4 rules on free travel, 8 doubts), **3 to check now**
 
 - [Amsterdam](#amsterdam): **5** (1 price, 1 duration, 1 transfer rule, 2 airport rules)
 - [Andorra la Vella](#andorra-la-vella): **3** (1 duration, 1 transfer rule, 1 rule on who can use it)
@@ -33,7 +33,7 @@ How often:
 - [Brussels](#brussels): **3** (2 rules on who can use it, 1 doubt)
 - [Bucharest](#bucharest): **2** (1 price, 1 transfer rule)
 - [Budapest](#budapest): **7** (3 transfer rules, 2 airport rules, 2 rules on who can use it)
-- [Copenhagen](#copenhagen): **17** (5 prices, 5 durations, 1 transfer rule, 6 airport rules), **10 to check now**
+- [Copenhagen](#copenhagen): **7** (1 transfer rule, 6 airport rules)
 - [Dublin](#dublin): **4** (3 airport rules, 1 doubt)
 - [Helsinki](#helsinki): **15** (7 prices, 5 durations, 2 transfer rules, 1 airport rule)
 - [Kyiv](#kyiv): **7** (4 prices, 1 duration, 1 transfer rule, 1 rule on free travel)
@@ -68,8 +68,8 @@ How often:
 - [Tirana](#tirana): **3** (2 prices, 1 transfer rule)
 - [Vaduz](#vaduz): **4** (4 durations)
 - [Valletta](#valletta): **2** (1 airport rule, 1 rule on who can use it)
-- [Vienna](#vienna): **8** (1 price, 2 durations, 5 other amounts)
-- [Vilnius](#vilnius): **2** (1 price, 1 doubt), **1 to check now**
+- [Vienna](#vienna): **10** (2 prices, 2 durations, 6 other amounts), **2 to check now**
+- [Vilnius](#vilnius): **1** (1 doubt)
 - [Warsaw](#warsaw): **3** (2 transfer rules, 1 rule on who can use it)
 - [Zagreb](#zagreb): **21** (9 prices, 7 durations, 1 transfer rule, 1 rule on who can use it, 3 other amounts)
 - [Zurich](#zurich): **2** (1 duration, 1 transfer rule)
@@ -313,11 +313,11 @@ Where to buy: In the Rejsebillet app, which has replaced DOT Billetter, or at st
 | **One ride:** two zones, enough for the centre, transfers included. | [open the page](https://m.dk/en/travel-with-the-metro/tickets/) | **Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page. |
 | **Single ticket, 2 zones**<br>Metro, trains, buses and boats. | [DKK 24](https://m.dk/en/travel-with-the-metro/tickets/) | ✓ Nothing to check |
 | **Single ticket, 3 zones**<br>Needed for the airport. | [DKK 30](https://m.dk/en/travel-with-the-metro/tickets/) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
-| **City Pass Small 24 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 100](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check now: the price and that it lasts 24 hours.** This was on the official page, but it’s been missing since 29 December 2026. It may have changed.<br>**Check if the airport is included.** The program can’t understand what the page says about the airport. |
-| **City Pass Small 48 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 160](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check now: the price and that it lasts 48 hours.** This was on the official page, but it’s been missing since 29 December 2026. It may have changed.<br>**Check if the airport is included.** The program can’t understand what the page says about the airport. |
-| **City Pass Small 72 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 220](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check now: the price and that it lasts 72 hours.** This was on the official page, but it’s been missing since 29 December 2026. It may have changed.<br>**Check if the airport is included.** The program can’t understand what the page says about the airport. |
-| **City Pass Small 96 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 280](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check now: the price and that it lasts 96 hours.** This was on the official page, but it’s been missing since 29 December 2026. It may have changed.<br>**Check if the airport is included.** The program can’t understand what the page says about the airport. |
-| **City Pass Small 120 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 340](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check now: the price and that it lasts 120 hours.** This was on the official page, but it’s been missing since 29 December 2026. It may have changed.<br>**Check if the airport is included.** The program can’t understand what the page says about the airport. |
+| **City Pass Small 24 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 100](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
+| **City Pass Small 48 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 160](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
+| **City Pass Small 72 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 220](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
+| **City Pass Small 96 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 280](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
+| **City Pass Small 120 hours**<br>Zones 1-4, airport included, with no surcharge. | [DKK 340](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
 | **Airport: Kastrup**<br>Metro M2 or train, with a single ticket. | [DKK 30, from 17 January 2027 DKK 50](https://m.dk/en/travel-with-the-metro/tickets/) | ✓ Nothing to check |
 
 Also in the app: With the Rejsekort app you check in and check out, and the same ride costs 22 kr. [Metro tickets](https://m.dk/en/travel-with-the-metro/tickets/)
@@ -534,7 +534,7 @@ Where to buy: On board, your contactless card is all you need. The Monapass app 
 | **Ticket on board**<br>In cash, from the driver. | [€2](https://www.cam.mc/en/commuting) | ✓ Nothing to check |
 | **24-hour pass**<br>Only in the Monapass app. | [€5.50](https://www.cam.mc/en/commuting) | ✓ Nothing to check |
 | **Airport: Nice, bus 80**<br>Direct from the airport, online or by card on board. From the driver, the ticket costs €21.80. | [€21.40](https://zou.maregionsud.fr/en/timetable-sheets/express) | ✓ Nothing to check |
-| **Airport: Nice, train**<br>Regional train, half an hour. Nice Saint-Augustin station is a 10-minute walk from Terminal 1. | [about €7](https://www.sncf-connect.com/en-en/train/route/nice/monaco) | **Check the price.** The program only checks that [another page](https://www.visitmonaco.com/en/faq) still says “€6.90”, and that page may be out of date. |
+| **Airport: Nice, train**<br>Regional train, half an hour. Nice Saint-Augustin station is a 10-minute walk from Terminal 1. | [about €7](https://www.sncf-connect.com/en-en/train/route/nice/monaco) | **Check the price.** The official page doesn’t let programs in. The program only checks that [another page](https://www.visitmonaco.com/en/faq) still says “€6.90”, and that page may be out of date. |
 
 ## Moscow
 
@@ -730,13 +730,13 @@ Where to buy: With a contactless card there's nothing to buy. Other tickets are 
 | Ticket and rule | Price | What you need to check, and why |
 |:--|:--|:--|
 | **One ride:** up to 100 minutes, transfers included. | [open the page](https://www.atac.roma.it/en/tickets-and-passes/tap-go) | **Check if transfers are included.** The official page may be out of date, so the program can’t be sure. |
-| **Contactless card**<br>Tap your card or phone on the reader, every time you change too. One card per person, and always the same one: a card and a phone count as two. | [€1.50](https://www.atac.roma.it/en/tickets-and-passes/tap-go) | **Check if transfers are included.** The official page doesn’t open for the program.<br>**Check “One card per person, and always the same one: a card and a phone count as two”.** The program can’t understand this: every website writes it in its own way. |
+| **Contactless card**<br>Tap your card or phone on the reader, every time you change too. One card per person, and always the same one: a card and a phone count as two. | [€1.50](https://www.atac.roma.it/en/tickets-and-passes/tap-go) | **Check if transfers are included.** The official page doesn’t let programs in.<br>**Check “One card per person, and always the same one: a card and a phone count as two”.** The program can’t understand this: every website writes it in its own way. |
 | **Contactless card, daily cap** | [€8.50](https://www.atac.roma.it/en/tickets-and-passes/tap-go) | ✓ Nothing to check |
 | **BIT**<br>100 minutes from first validation. Unlimited buses and trams, metro once only. | [€1.50](https://www.atac.roma.it/en/tickets-and-passes/bit) | ✓ Nothing to check |
 | **Roma 24h**<br>Unlimited travel for 24 hours from first validation. | [€8.50](https://www.atac.roma.it/en/tickets-and-passes/roma24h) | ✓ Nothing to check |
 | **Roma 48h**<br>Unlimited travel for 48 hours from first validation. | [€15](https://www.atac.roma.it/en/tickets-and-passes/roma48h) | ✓ Nothing to check |
 | **Roma 72h**<br>Unlimited travel for 72 hours from first validation. | [€22](https://www.atac.roma.it/en/tickets-and-passes/roma72h) | ✓ Nothing to check |
-| **CIS weekly pass**<br>7 days, until midnight on the seventh. Sold at ticket offices, ticket machines and authorised shops. | [€29](https://www.atac.roma.it/en/tickets-and-passes/cis) | **Check the 7 days.** The official page doesn’t open for the program. |
+| **CIS weekly pass**<br>7 days, until midnight on the seventh. Sold at ticket offices, ticket machines and authorised shops. | [€29](https://www.atac.roma.it/en/tickets-and-passes/cis) | **Check the 7 days.** The official page doesn’t let programs in. |
 | **Personal monthly pass**<br>Valid for one calendar month, not 30 days. In the app you need to register. | [€35](https://www.atac.roma.it/en/tickets-and-passes/monthly-roma) | **Check “In the app you need to register”.** The program can’t understand this: every website writes it in its own way. |
 | **Personal annual pass**<br>365 days from activation. In the app you need to register. | [€250](https://www.atac.roma.it/en/tickets-and-passes/annual-roma) | **Check “In the app you need to register”.** The program can’t understand this: every website writes it in its own way. |
 | **Airport: Fiumicino**<br>Leonardo Express to Termini in 32 minutes. ATAC tickets aren't valid: it has its own ticket. | [€14](https://www.trenitalia.com/en/connections/leonardo-express.html) | ✓ Nothing to check |
@@ -921,10 +921,10 @@ Where to buy: Tickets in the WienMobil app cost less than paper ones. There are 
 |:--|:--|:--|
 | **One ride:** up to 80 minutes in one direction, transfers included. | [open the page](https://www.wien.info/en/travel-info/transport/tickets-361360) | ✓ Nothing to check |
 | **Single ticket**<br>App price. From 2027 the paper version costs €3.30. | [€3, from 1 January 2027 €3.10](https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027) | **Check the price.** The program looks for “€ 3.30” on [another page](https://www.wien.info/en/travel-info/transport/tickets-361360) and can’t find it.<br>**Check the €3.30.** The official page may be out of date, so the program can’t be sure. |
-| **24-hour pass**<br>App price. From 2027 the paper version costs €10.60. | [€9.70, from 1 January 2027 €10.10](https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027) | **Check that it lasts 24 hours.** The official page may be out of date, so the program can’t be sure.<br>**Check the €10.60.** The program can’t find “€10.60” on the official page. |
-| **7-day pass**<br>App price. From 2027 the paper version costs €30. | [€25.20, from 1 January 2027 €26.10](https://www.wienerlinien.at/7-tage-wien) | **Check the €30.** The official page doesn’t let programs in. |
-| **31-day pass**<br>App price. From 2027 the paper version costs €77.60. | [€65.20, from 1 January 2027 €67.50](https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027) | **Check that it lasts 31 days.** The official page may be out of date, so the program can’t be sure.<br>**Check the €77.60.** The program can’t find “€77.60” on the official page. |
-| **Airport: Schwechat, train**<br>If you already have a Vienna pass, you pay only €2.30, or €2.40 from 2027. Until October 2027 the S7 only runs as far as St. Marx: change there. | [about €5.50, from 1 January 2027 €5.70](https://www.wien.info/en/travel-info/arrival-departure/airport-to-center/express-train-s7-345644) | **Check the €2.40.** The program can’t find “€2.40” on the official page. |
+| **24-hour pass**<br>App price. From 2027 the paper version costs €10.60. | [€9.70, from 1 January 2027 €10.10](https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027) | **Check that it lasts 24 hours.** The official page may be out of date, so the program can’t be sure.<br>**Check the €10.60.** The official page doesn’t let programs in. |
+| **7-day pass**<br>App price. From 2027 the paper version costs €30. | [€25.20, from 1 January 2027 €26.10](https://www.wienerlinien.at/7-tage-wien) | **Check the €30.** The program can’t find “€30” on the official page. |
+| **31-day pass**<br>App price. From 2027 the paper version costs €77.60. | [€65.20, from 1 January 2027 €67.50](https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027) | **Check that it lasts 31 days.** The official page may be out of date, so the program can’t be sure.<br>**Check the €77.60.** The official page doesn’t let programs in. |
+| **Airport: Schwechat, train**<br>If you already have a Vienna pass, you pay only €2.30, or €2.40 from 2027. Until October 2027 the S7 only runs as far as St. Marx: change there. | [about €5.50, from 1 January 2027 €5.70](https://www.wien.info/en/travel-info/arrival-departure/airport-to-center/express-train-s7-345644) | **Check now: the price and the €2.30.** This was on the official page, but it’s been missing since 31 December 2026. It may have changed.<br>**Check the €2.40.** The program can’t find “€2.40” on the official page. |
 | **Airport: Schwechat, CAT**<br>The express train is replaced by a bus until October 2027. A return ticket costs €24.90. | [€14.90](https://www.cityairporttrain.com/en/info-service/vienna-airport-transfer/) | ✓ Nothing to check |
 
 Also in the app: The 48-hour and 72-hour tickets were discontinued in 2026. [2027 fares](https://www.wienerlinien.at/tarifanpassung-2027)
@@ -947,7 +947,7 @@ Where to buy: In the JUDU app, or with a contactless card on the validator. Driv
 | **3-day pass**<br>Unlimited travel. | [€13.50](https://judu.lt/en/for-public-transport-passengers/ticket-types-and-prices/) | ✓ Nothing to check |
 | **30-day pass**<br>Unlimited travel. | [€38](https://judu.lt/en/for-public-transport-passengers/ticket-types-and-prices/) | ✓ Nothing to check |
 | **Airport: Vilnius, bus**<br>Routes 1, 2, 88 and 3G, with a contactless card. | [€1.25](https://visitvilnius.lt/en/articles/vilnius-airport-to-city-centre) | ✓ Nothing to check |
-| **Airport: Vilnius, train**<br>Central station in 7-8 minutes, few trains a day. | [€0.90](https://visitvilnius.lt/en/articles/vilnius-airport-to-city-centre) | **Check now: the price.** This was on [another page](https://ltglink.lt/en/trip-planning/vilnius-airport), but it’s been missing since 28 December 2026. It may have changed. |
+| **Airport: Vilnius, train**<br>Central station in 7-8 minutes, few trains a day. | [€0.90](https://visitvilnius.lt/en/articles/vilnius-airport-to-city-centre) | ✓ Nothing to check |
 
 ## Warsaw
 
