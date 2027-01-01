@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "prices": {
   "amsterdam/tap.price": {
    "labels": []
@@ -167,8 +167,7 @@
   "belgrade/air.Minibus A1": {
    "labels": [
     "Cena karte: "
-   ],
-   "unread": "2026-12-31"
+   ]
   },
   "berlin/s": {
    "labels": [
@@ -177,8 +176,8 @@
   },
   "berlin/q4": {
    "labels": [
-    "Berlin AB ",
-    "#.#.#) Alle Angaben in Euro und ohne Gewähr. Ticket Regeltarif Ermäßigt #-Fahrten-Karte Einzelfahrausweis Potsdam AB #,# #,# #-Fahrten-Karte Einzelfahrausweis Potsdam ABC "
+    "Potsdam ABC ",
+    "Berlin AB "
    ]
   },
   "berlin/abc": {
@@ -198,7 +197,6 @@
   },
   "berlin/d": {
    "labels": [
-    "Deutschlandtickets auf ",
     "Januar # für ",
     "Deutschlandticket kostet "
    ]
@@ -746,7 +744,7 @@
   },
   "madrid/c10": {
    "labels": [
-    "(incluido ML#) #,#-#,#*€ ",
+    "(incluido ML#) #,#€ ",
     "Y ML# #,# € ",
     "B# Y B#). #,# € ",
     "TransBus #,# € ",
@@ -1008,7 +1006,9 @@
    "labels": [
     "Personen. ab ",
     "Münchner. ab "
-   ]
+   ],
+   "since": "2027-01-01",
+   "was": "[17.5,\"2027-01-01\",18.5]"
   },
   "munich/gr": {
    "labels": [
@@ -1022,7 +1022,6 @@
   },
   "munich/d": {
    "labels": [
-    "Deutschlandtickets auf ",
     "Januar # für ",
     "Deutschlandticket kostet "
    ]
@@ -1165,7 +1164,10 @@
   "porto/tap.cap": {
    "labels": [
     "recarreg&aacute;vel. Andante Tour #............"
-   ]
+   ],
+   "since": "2027-01-01",
+   "was": "7.75",
+   "now": 8.05
   },
   "porto/z2": {
    "labels": [
@@ -1185,12 +1187,18 @@
   "porto/t1": {
    "labels": [
     "recarreg&aacute;vel. Andante Tour #............"
-   ]
+   ],
+   "since": "2027-01-01",
+   "was": "7.75",
+   "now": 8.05
   },
   "porto/t3": {
    "labels": [
     "valida&ccedil;&atilde;o Andante Tour #............"
-   ]
+   ],
+   "since": "2027-01-01",
+   "was": "16.55",
+   "now": 17.2
   },
   "porto/m": {
    "labels": [
@@ -1413,7 +1421,9 @@
   "rotterdam/t": {
    "labels": [
     "Ticket € "
-   ]
+   ],
+   "since": "2027-01-01",
+   "was": "17.5"
   },
   "rotterdam/air.Rotterdam The Hague": {
    "labels": []
@@ -1714,7 +1724,8 @@
   "vienna/h24": {
    "labels": [
     "Stunden lang in der Kernzone Wien gültig. EUR ab "
-   ]
+   ],
+   "unread": "2027-01-01"
   },
   "vienna/g7": {
    "labels": [
@@ -1724,15 +1735,14 @@
   "vienna/g31": {
    "labels": [
     "gewähltem Datum # Tage lang in der Kernzone Wien gültig. EUR ab "
-   ]
+   ],
+   "unread": "2027-01-01"
   },
   "vienna/air.Schwechat, train": {
    "labels": [
     "Adults: €",
     "Railjet costs €"
-   ],
-   "since": "2026-12-31",
-   "was": "[5.5,\"2027-01-01\",5.7]"
+   ]
   },
   "vienna/air.Schwechat, CAT": {
    "labels": [
@@ -2866,7 +2876,10 @@
    ]
   },
   "munich/st/€21": {
-   "why": "absent"
+   "url": "https://www.mvv-muenchen.de/tickets-abos-preise/rund-um-tickets/ticket-und-preisuebersicht/",
+   "labels": [
+    "Personen, gültig bis # Uhr des Folgetages. Beliebig viele Fahrten im gewählten Geltungsbereich. ab "
+   ]
   },
   "munich/one.ride/transfers": {
    "url": "https://www.mvv-muenchen.de/tickets-abos-preise/rund-um-tickets/ticket-und-preisuebersicht/",
@@ -2984,20 +2997,23 @@
    "url": "https://www.metrodoporto.pt/pages/287",
    "labels": [
     "# Viaje ",
-    "recarreg&aacute;vel. Andante Tour #............#,# euros V&aacute;lido durante "
+    "recarreg&aacute;vel. Andante Tour #............#,# euros V&aacute;lido durante ",
+    "recarregável. Andante Tour #............#,# euros Válido durante "
    ]
   },
   "porto/t1/24 hours": {
    "url": "https://www.metrodoporto.pt/pages/287",
    "labels": [
     "# Viaje ",
-    "recarreg&aacute;vel. Andante Tour #............#,# euros V&aacute;lido durante "
+    "recarreg&aacute;vel. Andante Tour #............#,# euros V&aacute;lido durante ",
+    "recarregável. Andante Tour #............#,# euros Válido durante "
    ]
   },
   "porto/t3/72 hours": {
    "url": "https://www.metrodoporto.pt/pages/287",
    "labels": [
-    "valida&ccedil;&atilde;o Andante Tour #............#,# euros V&aacute;lido durante "
+    "valida&ccedil;&atilde;o Andante Tour #............#,# euros V&aacute;lido durante ",
+    "validação Andante Tour #............#,# euros Válido durante "
    ]
   },
   "porto/one.ride/1 hour": {
@@ -3246,7 +3262,7 @@
   "rotterdam/h2/2 hours": {
    "url": "https://www.ret.nl/en/webshop.html",
    "labels": [
-    "Maandkorting #% RET ",
+    "Kids Vrij RET ",
     "hour € #,# Read more RET "
    ]
   },
@@ -3256,7 +3272,13 @@
     "hour RET ",
     "day € #,# Read more RET ",
     "day RET ",
-    "child € #,# Read more RET "
+    "child € #,# Read more RET ",
+    "embedded videos. Maximum Storage Duration : ",
+    "_hjSession_# Collects statistics on the visitor's visits to the website, such as the number of visits, average time spent on the website and what pages have been read. Maximum Storage Duration : ",
+    "operator. Maximum Storage Duration : ",
+    "websites. Maximum Storage Duration : ",
+    "TESTCOOKIESENABLED Used to track user’s interaction with embedded content. Maximum Storage Duration : ",
+    "show_amber_modal_undefined Pending Maximum Storage Duration : "
    ]
   },
   "san-marino/fg/1 day": {
@@ -3558,8 +3580,7 @@
    "labels": [
     "Adults: €#.# (= €",
     "boundary for €"
-   ],
-   "since": "2026-12-31"
+   ]
   },
   "vienna/air.Schwechat, train/€2.40": {
    "why": "absent"
@@ -3787,9 +3808,6 @@
   "https://beg.aero/eng/transports/public/a1-mini-bus": {
    "why": "refused"
   },
-  "https://www.busevi.com/red-voznje/linija-a1-trg-slavija-kralja-milutina-aerodrom-nikola-tesla/": {
-   "why": "refused"
-  },
   "https://www.bahn.de/angebot/regio/deutschland-ticket": {
    "why": "refused"
   },
@@ -3868,7 +3886,7 @@
   "https://www.atac.roma.it/en/tickets-and-passes/bit": {
    "why": "refused"
   },
-  "https://www.atac.roma.it/en/tickets-and-passes/roma48h": {
+  "https://www.atac.roma.it/en/tickets-and-passes/roma24h": {
    "why": "refused"
   },
   "https://www.atac.roma.it/en/tickets-and-passes/roma72h": {
@@ -3902,6 +3920,9 @@
    "why": "refused"
   },
   "https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027": {
+   "why": "refused"
+  },
+  "https://www.wienerlinien.at/24-stunden-wien": {
    "why": "refused"
   },
   "https://visitvilnius.lt/en/articles/vilnius-airport-to-city-centre": {
