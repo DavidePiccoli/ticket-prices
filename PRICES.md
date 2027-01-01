@@ -1,6 +1,6 @@
 # Prices and rules
 
-**Last automatic check: 31 December 2026.** There’s one every day, sometimes a few hours late. If this date is more than two days old, it has stopped: open [Check prices](https://github.com/DavidePiccoli/ticket-prices/actions/workflows/watch.yml) and tap **Run workflow**.
+**Last automatic check: 1 January 2027.** There’s one every day, sometimes a few hours late. If this date is more than two days old, it has stopped: open [Check prices](https://github.com/DavidePiccoli/ticket-prices/actions/workflows/watch.yml) and tap **Run workflow**.
 
 Every day a program opens the official pages and looks for what the app says: the prices, how long the tickets last, the transfers. It can’t check everything, so the last column of each table says what’s left for you:
 
@@ -20,7 +20,7 @@ How often:
 - **The first time** compare every row, also the ones with ✓: the program sees that a price is on the page, but it can’t tell if it’s the price of that ticket.
 - **After that** only do what the last column says: the prices every three months, when an email reminds you, the rest once a year.
 
-**To check: 230 things in 51 cities** (38 prices, 47 durations, 36 transfer rules, 42 airport rules, 40 rules on who can use it, 15 other amounts, 4 rules on free travel, 8 doubts), **3 to check now**
+**To check: 232 things in 51 cities** (42 prices, 47 durations, 36 transfer rules, 42 airport rules, 40 rules on who can use it, 13 other amounts, 4 rules on free travel, 8 doubts), **6 to check now**
 
 - [Amsterdam](#amsterdam): **5** (1 price, 1 duration, 1 transfer rule, 2 airport rules)
 - [Andorra la Vella](#andorra-la-vella): **3** (1 duration, 1 transfer rule, 1 rule on who can use it)
@@ -47,18 +47,18 @@ How often:
 - [Minsk](#minsk): **1** (1 transfer rule)
 - [Monaco](#monaco): **2** (1 price, 1 rule on who can use it)
 - [Moscow](#moscow): **8** (5 prices, 3 durations)
-- [Munich](#munich): **4** (2 airport rules, 1 rule on who can use it, 1 other amount)
+- [Munich](#munich): **4** (1 price, 2 airport rules, 1 rule on who can use it), **1 to check now**
 - [Nicosia](#nicosia): **3** (1 price, 2 rules on who can use it)
 - [Oslo](#oslo): **3** (1 price, 1 duration, 1 doubt)
 - [Paris](#paris): **8** (2 transfer rules, 4 airport rules, 2 rules on who can use it)
 - [Podgorica](#podgorica): **1** (1 price)
-- [Porto](#porto): **6** (1 duration, 1 transfer rule, 2 airport rules, 1 rule on who can use it, 1 doubt)
+- [Porto](#porto): **9** (3 prices, 1 duration, 1 transfer rule, 2 airport rules, 1 rule on who can use it, 1 doubt), **3 to check now**
 - [Prague](#prague): **3** (1 duration, 1 transfer rule, 1 rule on who can use it)
 - [Pristina](#pristina): **3** (3 durations)
 - [Reykjavík](#reykjav%C3%ADk): **2** (1 duration, 1 transfer rule)
 - [Riga](#riga): **2** (2 durations)
 - [Rome](#rome): **6** (1 duration, 2 transfer rules, 3 rules on who can use it)
-- [Rotterdam](#rotterdam): **2** (1 other amount, 1 doubt)
+- [Rotterdam](#rotterdam): **3** (1 price, 1 other amount, 1 doubt), **1 to check now**
 - [San Marino](#san-marino): **2** (1 duration, 1 rule on free travel)
 - [Sarajevo](#sarajevo): **2** (2 durations)
 - [Skopje](#skopje): **1** (1 duration)
@@ -68,7 +68,7 @@ How often:
 - [Tirana](#tirana): **3** (2 prices, 1 transfer rule)
 - [Vaduz](#vaduz): **4** (4 durations)
 - [Valletta](#valletta): **2** (1 airport rule, 1 rule on who can use it)
-- [Vienna](#vienna): **10** (2 prices, 2 durations, 6 other amounts), **2 to check now**
+- [Vienna](#vienna): **8** (1 price, 2 durations, 5 other amounts)
 - [Vilnius](#vilnius): **1** (1 doubt)
 - [Warsaw](#warsaw): **3** (2 transfer rules, 1 rule on who can use it)
 - [Zagreb](#zagreb): **21** (9 prices, 7 durations, 1 transfer rule, 1 rule on who can use it, 3 other amounts)
@@ -562,9 +562,9 @@ Where to buy: In the MVGO app, even without signing up, or at ticket machines. P
 |:--|:--|:--|
 | **One ride:** a one-way trip within zone M, transfers included. | [open the page](https://www.mvv-muenchen.de/tickets-abos-preise/rund-um-tickets/ticket-und-preisuebersicht/) | ✓ Nothing to check |
 | **Single ticket, zone M**<br>Metro, S-Bahn, trams and buses. | [€4.20](https://www.mvv-muenchen.de/fileadmin/mediapool/downloads/tickets/preislisten/2027_A4_quer_MVVtarife_Web.pdf) | ✓ Nothing to check |
-| **Streifenkarte, 5 rides**<br>Ten strips, two for each ride in zone M. This is the app price: from 2027 the paper version costs €21. | [€18.70, from 1 January 2027 €19.50](https://www.mvv-muenchen.de/preise27) | **Check the €21.** The program can’t find “€21” on the official page. |
+| **Streifenkarte, 5 rides**<br>Ten strips, two for each ride in zone M. This is the app price: from 2027 the paper version costs €21. | [€18.70, from 1 January 2027 €19.50](https://www.mvv-muenchen.de/preise27) | ✓ Nothing to check |
 | **Day pass, zone M**<br>Valid until 6 am the next day. | [€10.10, from 1 January 2027 €10.80](https://www.mvv-muenchen.de/preise27) | ✓ Nothing to check |
-| **Day pass, zones M-5**<br>As above, plus the airport. | [€17.50, from 1 January 2027 €18.50](https://www.mvv-muenchen.de/fileadmin/mediapool/downloads/tickets/preislisten/2027_A4_quer_MVVtarife_Web.pdf) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
+| **Day pass, zones M-5**<br>As above, plus the airport. | [€17.50, from 1 January 2027 €18.50](https://www.mvv-muenchen.de/fileadmin/mediapool/downloads/tickets/preislisten/2027_A4_quer_MVVtarife_Web.pdf) | **Check now: the price.** This was on [another page](https://www.mvv-muenchen.de/tickets-abos-preise/rund-um-tickets/ticket-und-preisuebersicht/), but it’s been missing since 1 January 2027. It may have changed.<br>**Check if the airport is included.** The program can’t understand what the page says about the airport. |
 | **Group day pass, zones M-5**<br>Up to 5 adults together, airport included. | [€32.60, from 1 January 2027 €33.90](https://www.mvv-muenchen.de/preise27) | **Check if the airport is included.** The program can’t understand what the page says about the airport.<br>**Check “Up to 5 adults together, airport included”.** The program can’t understand this: every website writes it in its own way. |
 | **Weekly pass, zone M**<br>Seven days from any day you like. | [€23.80, from 1 January 2027 €25.80](https://www.mvv-muenchen.de/preise27) | ✓ Nothing to check |
 | **Deutschlandticket**<br>Buses, metro and regional trains all over Germany for the current month. It's a subscription: remember to cancel it. | [€63, from 1 January 2027 €66.80](https://www.bahn.de/angebot/regio/deutschland-ticket) | ✓ Nothing to check |
@@ -648,12 +648,12 @@ Where to buy: At the metro ticket machines, on an Andante card. With the Anda ap
 |:--|:--|:--|
 | **One ride:** up to 1 hour in two zones, enough for the centre, transfers included. | [open the page](https://andante.pt/comprar-a/) | **Check the 1 hour.** The official page may be out of date, so the program can’t be sure.<br>**Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page. |
 | **Contactless card**<br>Only on validators with the contactless symbol, and always at the fare for longer trips, Z4. | [€2.30, from 1 January 2027 €2.40](https://andante.pt/comprar-a/) | ✓ Nothing to check |
-| **Contactless card, daily cap** | [€7.75](https://andante.pt/comprar-a/) | ✓ Nothing to check |
+| **Contactless card, daily cap** | [€7.75](https://andante.pt/comprar-a/) | **Check now: the price.** On [another page](https://www.metrodoporto.pt/pages/287) it’s been €8.05 since 1 January 2027. If it’s still like that at the next check, you’ll get an email. |
 | **Andante Z2**<br>Two zones, one hour. | [€1.40, from 1 January 2027 €1.45](https://andante.pt/noticias/andante-mantem-o-valor-dos-passes-em-2027/) | ✓ Nothing to check |
 | **Andante Z3**<br>Three zones, for going beyond the centre. | [€1.85, from 1 January 2027 €1.90](https://andante.pt/noticias/andante-mantem-o-valor-dos-passes-em-2027/) | ✓ Nothing to check |
 | **Andante 24, Z2**<br>Unlimited travel for 24 hours in two zones. | [€5.35, from 1 January 2027 €5.55](https://andante.pt/noticias/andante-mantem-o-valor-dos-passes-em-2027/) | ✓ Nothing to check |
-| **Andante Tour 1**<br>The whole network for 24 hours, airport included. | [€7.75](https://www.metrodoporto.pt/pages/287) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
-| **Andante Tour 3**<br>The whole network for 72 hours, airport included. | [€16.55](https://www.metrodoporto.pt/pages/287) | **Check if the airport is included.** The program can’t understand what the page says about the airport. |
+| **Andante Tour 1**<br>The whole network for 24 hours, airport included. | [€7.75](https://www.metrodoporto.pt/pages/287) | **Check now: the price.** On the official page it’s been €8.05 since 1 January 2027. If it’s still like that at the next check, you’ll get an email.<br>**Check if the airport is included.** The program can’t understand what the page says about the airport. |
+| **Andante Tour 3**<br>The whole network for 72 hours, airport included. | [€16.55](https://www.metrodoporto.pt/pages/287) | **Check now: the price.** On the official page it’s been €17.20 since 1 January 2027. If it’s still like that at the next check, you’ll get an email.<br>**Check if the airport is included.** The program can’t understand what the page says about the airport. |
 | **Metropolitan monthly pass**<br>Calendar month, the whole Porto area. You need the personal photo card. | [€40](https://andante.pt/noticias/andante-mantem-o-valor-dos-passes-em-2027/) | **Check “You need the personal photo card”.** The program can’t understand this: every website writes it in its own way. |
 | **Airport: Francisco Sá Carneiro**<br>Metro, line E, with an Andante Z4. | [€2.30, from 1 January 2027 €2.40](https://andante.pt/comprar-a/) | ✓ Nothing to check |
 
@@ -759,7 +759,7 @@ Where to buy: Your contactless card is all you need: tap it when you get on and 
 | **Contactless card**<br>Always use the same card, tapping on and off. You pay €1.16 plus €0.178 per kilometre, and from 2027 €1.21 plus €0.186: the price here is for 5 km. | [about €2.05, from 1 January 2027 €2.14](https://www.ret.nl/en/home/travel-products/fares.html) | **Check the €1.21.** The program can’t find “€1.21” on the official page. |
 | **2-hour ticket**<br>RET metro, trams and buses. | [€5.50](https://www.ret.nl/en/home/travel-products/fares.html) | ✓ Nothing to check |
 | **1-day pass**<br>RET metro, trams and buses. | [€12](https://www.ret.nl/en/home/travel-products/fares.html) | ✓ Nothing to check |
-| **Tourist Day Ticket**<br>Also covers The Hague, Delft and the surrounding area. | [€17.50](https://www.ret.nl/en/webshop.html) | ✓ Nothing to check |
+| **Tourist Day Ticket**<br>Also covers The Hague, Delft and the surrounding area. | [€17.50](https://www.ret.nl/en/webshop.html) | **Check now: the price.** This was on the official page, but it’s been missing since 1 January 2027. It may have changed. |
 | **Airport: Rotterdam The Hague**<br>Bus 33 to the centre, with a contactless card. You pay by the kilometre: the price here is for 7 km. | [about €2.40, from 1 January 2027 €2.51](https://www.ret.nl/en/home/travel-products/fares.html) | ✓ Nothing to check |
 
 ## San Marino
@@ -924,7 +924,7 @@ Where to buy: Tickets in the WienMobil app cost less than paper ones. There are 
 | **24-hour pass**<br>App price. From 2027 the paper version costs €10.60. | [€9.70, from 1 January 2027 €10.10](https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027) | **Check that it lasts 24 hours.** The official page may be out of date, so the program can’t be sure.<br>**Check the €10.60.** The official page doesn’t let programs in. |
 | **7-day pass**<br>App price. From 2027 the paper version costs €30. | [€25.20, from 1 January 2027 €26.10](https://www.wienerlinien.at/7-tage-wien) | **Check the €30.** The program can’t find “€30” on the official page. |
 | **31-day pass**<br>App price. From 2027 the paper version costs €77.60. | [€65.20, from 1 January 2027 €67.50](https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027) | **Check that it lasts 31 days.** The official page may be out of date, so the program can’t be sure.<br>**Check the €77.60.** The official page doesn’t let programs in. |
-| **Airport: Schwechat, train**<br>If you already have a Vienna pass, you pay only €2.30, or €2.40 from 2027. Until October 2027 the S7 only runs as far as St. Marx: change there. | [about €5.50, from 1 January 2027 €5.70](https://www.wien.info/en/travel-info/arrival-departure/airport-to-center/express-train-s7-345644) | **Check now: the price and the €2.30.** This was on the official page, but it’s been missing since 31 December 2026. It may have changed.<br>**Check the €2.40.** The program can’t find “€2.40” on the official page. |
+| **Airport: Schwechat, train**<br>If you already have a Vienna pass, you pay only €2.30, or €2.40 from 2027. Until October 2027 the S7 only runs as far as St. Marx: change there. | [about €5.50, from 1 January 2027 €5.70](https://www.wien.info/en/travel-info/arrival-departure/airport-to-center/express-train-s7-345644) | **Check the €2.40.** The program can’t find “€2.40” on the official page. |
 | **Airport: Schwechat, CAT**<br>The express train is replaced by a bus until October 2027. A return ticket costs €24.90. | [€14.90](https://www.cityairporttrain.com/en/info-service/vienna-airport-transfer/) | ✓ Nothing to check |
 
 Also in the app: The 48-hour and 72-hour tickets were discontinued in 2026. [2027 fares](https://www.wienerlinien.at/tarifanpassung-2027)
