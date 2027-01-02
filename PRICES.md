@@ -1,6 +1,6 @@
 # Prices and rules
 
-**Last automatic check: 1 January 2027.** There’s one every day, sometimes a few hours late. If this date is more than two days old, it has stopped: open [Check prices](https://github.com/DavidePiccoli/ticket-prices/actions/workflows/watch.yml) and tap **Run workflow**.
+**Last automatic check: 2 January 2027.** There’s one every day, sometimes a few hours late. If this date is more than two days old, it has stopped: open [Check prices](https://github.com/DavidePiccoli/ticket-prices/actions/workflows/watch.yml) and tap **Run workflow**.
 
 Every day a program opens the official pages and looks for what the app says: the prices, how long the tickets last, the transfers. It can’t check everything, so the last column of each table says what’s left for you:
 
@@ -20,7 +20,7 @@ How often:
 - **The first time** compare every row, also the ones with ✓: the program sees that a price is on the page, but it can’t tell if it’s the price of that ticket.
 - **After that** only do what the last column says: the prices every three months, when an email reminds you, the rest once a year.
 
-**To check: 232 things in 51 cities** (42 prices, 47 durations, 36 transfer rules, 42 airport rules, 40 rules on who can use it, 13 other amounts, 4 rules on free travel, 8 doubts), **6 to check now**
+**To check: 231 things in 51 cities** (42 prices, 47 durations, 36 transfer rules, 42 airport rules, 40 rules on who can use it, 12 other amounts, 4 rules on free travel, 8 doubts), **5 to check now**
 
 - [Amsterdam](#amsterdam): **5** (1 price, 1 duration, 1 transfer rule, 2 airport rules)
 - [Andorra la Vella](#andorra-la-vella): **3** (1 duration, 1 transfer rule, 1 rule on who can use it)
@@ -38,7 +38,7 @@ How often:
 - [Helsinki](#helsinki): **15** (7 prices, 5 durations, 2 transfer rules, 1 airport rule)
 - [Kyiv](#kyiv): **7** (4 prices, 1 duration, 1 transfer rule, 1 rule on free travel)
 - [Lisbon](#lisbon): **2** (1 transfer rule, 1 rule on who can use it)
-- [Ljubljana](#ljubljana): **4** (2 durations, 1 rule on who can use it, 1 other amount), **1 to check now**
+- [Ljubljana](#ljubljana): **3** (2 durations, 1 rule on who can use it)
 - [London](#london): **3** (1 transfer rule, 1 other amount, 1 doubt)
 - [Luxembourg](#luxembourg): **2** (1 duration, 1 rule on free travel)
 - [Madrid](#madrid): **9** (1 transfer rule, 6 airport rules, 2 rules on who can use it)
@@ -405,7 +405,7 @@ Where to buy: On the bus you can tap your contactless card, but you pay again ev
 | **Slovenia pass, 1 day**<br>Buses and trains all over the country. | [€18](https://www.lpp.si/vozovnica-slovenija/) | **Check that it lasts 1 day.** The program can’t find “1 day” on the official page: it may be written in another way. |
 | **Slovenia pass, 7 days**<br>Buses and trains all over the country. | [€36](https://www.lpp.si/vozovnica-slovenija/) | **Check that it lasts 7 days.** The program can’t find “7 days” on the official page: it may be written in another way. |
 | **Monthly pass, zone 1**<br>It's personal: the one you can lend to other people costs €42.50. | [€37](https://www.lpp.si/en/public-transport/price-list/) | **Check “It's personal: the one you can lend to other people costs €42.50”.** The program can’t understand this: every website writes it in its own way. |
-| **Airport: Brnik**<br>Regular bus to the main station: €3 at weekends and on public holidays. Few departures in the evening. Shared shuttles cost more. | [€4](https://www.lju-airport.si/en/transport/bus/) | **Check now: the €3.** This was on [another page](https://arriva.si/en/timetables/?departure=Brnik%2Fairport+Ljubljana&departure_id=165195&departure=Brnik%2Fairport+Ljubljana&destination=Ljubljana+AP&destination_id=138922), but it’s been missing since 28 December 2026. It may have changed. |
+| **Airport: Brnik**<br>Regular bus to the main station: €3 at weekends and on public holidays. Few departures in the evening. Shared shuttles cost more. | [€4](https://www.lju-airport.si/en/transport/bus/) | ✓ Nothing to check |
 
 ## London
 
@@ -534,7 +534,7 @@ Where to buy: On board, your contactless card is all you need. The Monapass app 
 | **Ticket on board**<br>In cash, from the driver. | [€2](https://www.cam.mc/en/commuting) | ✓ Nothing to check |
 | **24-hour pass**<br>Only in the Monapass app. | [€5.50](https://www.cam.mc/en/commuting) | ✓ Nothing to check |
 | **Airport: Nice, bus 80**<br>Direct from the airport, online or by card on board. From the driver, the ticket costs €21.80. | [€21.40](https://zou.maregionsud.fr/en/timetable-sheets/express) | ✓ Nothing to check |
-| **Airport: Nice, train**<br>Regional train, half an hour. Nice Saint-Augustin station is a 10-minute walk from Terminal 1. | [about €7](https://www.sncf-connect.com/en-en/train/route/nice/monaco) | **Check the price.** The official page doesn’t let programs in. The program only checks that [another page](https://www.visitmonaco.com/en/faq) still says “€6.90”, and that page may be out of date. |
+| **Airport: Nice, train**<br>Regional train, half an hour. Nice Saint-Augustin station is a 10-minute walk from Terminal 1. | [about €7](https://www.sncf-connect.com/en-en/train/route/nice/monaco) | **Check the price.** The program only checks that [another page](https://www.visitmonaco.com/en/faq) still says “€6.90”, and that page may be out of date. |
 
 ## Moscow
 
@@ -648,12 +648,12 @@ Where to buy: At the metro ticket machines, on an Andante card. With the Anda ap
 |:--|:--|:--|
 | **One ride:** up to 1 hour in two zones, enough for the centre, transfers included. | [open the page](https://andante.pt/comprar-a/) | **Check the 1 hour.** The official page may be out of date, so the program can’t be sure.<br>**Check if transfers are included.** The program can’t find anything about transfers next to the price on the official page. |
 | **Contactless card**<br>Only on validators with the contactless symbol, and always at the fare for longer trips, Z4. | [€2.30, from 1 January 2027 €2.40](https://andante.pt/comprar-a/) | ✓ Nothing to check |
-| **Contactless card, daily cap** | [€7.75](https://andante.pt/comprar-a/) | **Check now: the price.** On [another page](https://www.metrodoporto.pt/pages/287) it’s been €8.05 since 1 January 2027. If it’s still like that at the next check, you’ll get an email. |
+| **Contactless card, daily cap** | [€7.75](https://andante.pt/comprar-a/) | **Check now: the price.** On [another page](https://www.metrodoporto.pt/pages/287) it’s been €8.05 since 1 January 2027. Reply to the email to accept it or reject it. |
 | **Andante Z2**<br>Two zones, one hour. | [€1.40, from 1 January 2027 €1.45](https://andante.pt/noticias/andante-mantem-o-valor-dos-passes-em-2027/) | ✓ Nothing to check |
 | **Andante Z3**<br>Three zones, for going beyond the centre. | [€1.85, from 1 January 2027 €1.90](https://andante.pt/noticias/andante-mantem-o-valor-dos-passes-em-2027/) | ✓ Nothing to check |
 | **Andante 24, Z2**<br>Unlimited travel for 24 hours in two zones. | [€5.35, from 1 January 2027 €5.55](https://andante.pt/noticias/andante-mantem-o-valor-dos-passes-em-2027/) | ✓ Nothing to check |
-| **Andante Tour 1**<br>The whole network for 24 hours, airport included. | [€7.75](https://www.metrodoporto.pt/pages/287) | **Check now: the price.** On the official page it’s been €8.05 since 1 January 2027. If it’s still like that at the next check, you’ll get an email.<br>**Check if the airport is included.** The program can’t understand what the page says about the airport. |
-| **Andante Tour 3**<br>The whole network for 72 hours, airport included. | [€16.55](https://www.metrodoporto.pt/pages/287) | **Check now: the price.** On the official page it’s been €17.20 since 1 January 2027. If it’s still like that at the next check, you’ll get an email.<br>**Check if the airport is included.** The program can’t understand what the page says about the airport. |
+| **Andante Tour 1**<br>The whole network for 24 hours, airport included. | [€7.75](https://www.metrodoporto.pt/pages/287) | **Check now: the price.** On the official page it’s been €8.05 since 1 January 2027. Reply to the email to accept it or reject it.<br>**Check if the airport is included.** The program can’t understand what the page says about the airport. |
+| **Andante Tour 3**<br>The whole network for 72 hours, airport included. | [€16.55](https://www.metrodoporto.pt/pages/287) | **Check now: the price.** On the official page it’s been €17.20 since 1 January 2027. Reply to the email to accept it or reject it.<br>**Check if the airport is included.** The program can’t understand what the page says about the airport. |
 | **Metropolitan monthly pass**<br>Calendar month, the whole Porto area. You need the personal photo card. | [€40](https://andante.pt/noticias/andante-mantem-o-valor-dos-passes-em-2027/) | **Check “You need the personal photo card”.** The program can’t understand this: every website writes it in its own way. |
 | **Airport: Francisco Sá Carneiro**<br>Metro, line E, with an Andante Z4. | [€2.30, from 1 January 2027 €2.40](https://andante.pt/comprar-a/) | ✓ Nothing to check |
 
@@ -921,9 +921,9 @@ Where to buy: Tickets in the WienMobil app cost less than paper ones. There are 
 |:--|:--|:--|
 | **One ride:** up to 80 minutes in one direction, transfers included. | [open the page](https://www.wien.info/en/travel-info/transport/tickets-361360) | ✓ Nothing to check |
 | **Single ticket**<br>App price. From 2027 the paper version costs €3.30. | [€3, from 1 January 2027 €3.10](https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027) | **Check the price.** The program looks for “€ 3.30” on [another page](https://www.wien.info/en/travel-info/transport/tickets-361360) and can’t find it.<br>**Check the €3.30.** The official page may be out of date, so the program can’t be sure. |
-| **24-hour pass**<br>App price. From 2027 the paper version costs €10.60. | [€9.70, from 1 January 2027 €10.10](https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027) | **Check that it lasts 24 hours.** The official page may be out of date, so the program can’t be sure.<br>**Check the €10.60.** The official page doesn’t let programs in. |
-| **7-day pass**<br>App price. From 2027 the paper version costs €30. | [€25.20, from 1 January 2027 €26.10](https://www.wienerlinien.at/7-tage-wien) | **Check the €30.** The program can’t find “€30” on the official page. |
-| **31-day pass**<br>App price. From 2027 the paper version costs €77.60. | [€65.20, from 1 January 2027 €67.50](https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027) | **Check that it lasts 31 days.** The official page may be out of date, so the program can’t be sure.<br>**Check the €77.60.** The official page doesn’t let programs in. |
+| **24-hour pass**<br>App price. From 2027 the paper version costs €10.60. | [€9.70, from 1 January 2027 €10.10](https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027) | **Check that it lasts 24 hours.** The official page may be out of date, so the program can’t be sure.<br>**Check the €10.60.** The program can’t find “€10.60” on the official page. |
+| **7-day pass**<br>App price. From 2027 the paper version costs €30. | [€25.20, from 1 January 2027 €26.10](https://www.wienerlinien.at/7-tage-wien) | **Check the €30.** The official page doesn’t let programs in. |
+| **31-day pass**<br>App price. From 2027 the paper version costs €77.60. | [€65.20, from 1 January 2027 €67.50](https://www.wienerlinien.at/web/wl-en/new-fares-from-1-january-2027) | **Check that it lasts 31 days.** The official page may be out of date, so the program can’t be sure.<br>**Check the €77.60.** The program can’t find “€77.60” on the official page. |
 | **Airport: Schwechat, train**<br>If you already have a Vienna pass, you pay only €2.30, or €2.40 from 2027. Until October 2027 the S7 only runs as far as St. Marx: change there. | [about €5.50, from 1 January 2027 €5.70](https://www.wien.info/en/travel-info/arrival-departure/airport-to-center/express-train-s7-345644) | **Check the €2.40.** The program can’t find “€2.40” on the official page. |
 | **Airport: Schwechat, CAT**<br>The express train is replaced by a bus until October 2027. A return ticket costs €24.90. | [€14.90](https://www.cityairporttrain.com/en/info-service/vienna-airport-transfer/) | ✓ Nothing to check |
 
